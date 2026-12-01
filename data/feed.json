@@ -1,6 +1,299 @@
 {
-  "generatedAt": "2026-11-27T10:39:44.143Z",
+  "generatedAt": "2026-12-01T12:19:27.579Z",
   "cards": [
+    {
+      "title": "Recreating a Debounced Function Every Render Resets Its Timer",
+      "summary": "Defining a debounced function inside a component body creates a new instance — and a fresh internal timer — on every render, so rapid keystrokes that trigger re-renders also silently reset the delay. Memoizing the debounced function with `useMemo` or `useCallback` keeps the same instance alive across renders so the timer can actually expire.",
+      "estimatedReadSeconds": 115,
+      "difficulty": "intermediate",
+      "tags": [
+        "react",
+        "javascript"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "A debounce works by holding a reference to one pending timer and cancelling it each time the function is called before the delay expires. When React re-renders a component it runs the function body again from scratch, so `const handleInput = debounce(fn, 300)` produces a completely new object with no pending timer — erasing whatever the previous instance was tracking. Each keystroke that causes a render therefore starts the 300 ms countdown over, and the callback never fires during continuous typing. Wrapping the creation in `useMemo` with a stable dependency gives you the same debounced object every render.",
+      "code": "import { useMemo, useEffect } from 'react';\nimport { debounce } from 'lodash';\n\nfunction SearchBox({ onSearch }) {\n  // ❌ new debounced fn on every render — timer always resets\n  // const handleInput = debounce(onSearch, 300);\n\n  // ✅ same instance kept for the component's lifetime\n  const handleInput = useMemo(\n    () => debounce(onSearch, 300),\n    [onSearch]\n  );\n\n  // Clean up the pending timer when the component unmounts\n  useEffect(() => () => handleInput.cancel(), [handleInput]);\n\n  return <input onChange={e => handleInput(e.target.value)} />;\n}",
+      "id": "7d01381720c5",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "setImmediate Fires After I/O Callbacks — setTimeout(fn, 0) Does Not",
+      "summary": "Both schedule a callback \"as soon as possible,\" but they land in different event-loop phases, so their order is not interchangeable — and inside an I/O callback the difference is deterministic.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "node",
+        "event-loop",
+        "async"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "Node's event loop runs phases in a fixed order: timers → pending callbacks → idle/prepare → I/O poll → check → close callbacks. `setTimeout(fn, 0)` fires in the timers phase at the top of the next loop iteration; `setImmediate` fires in the check phase, which comes after the I/O poll. Inside an I/O callback the timers phase has already passed for the current iteration, so `setImmediate` always wins. Outside of an I/O callback — say, at the top level of a script — both phases are eligible on the very next tick and the order depends on how long `setTimeout` takes to register, making it non-deterministic.",
+      "code": "const fs = require('fs');\n\nfs.readFile(__filename, () => {\n  setTimeout(() => console.log('timeout'), 0);\n  setImmediate(() => console.log('immediate'));\n  // Always: immediate → timeout\n});\n\n// At the top level, order is non-deterministic:\nsetTimeout(() => console.log('timeout'), 0);\nsetImmediate(() => console.log('immediate'));",
+      "id": "9bcaed30704c",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "`__slots__` Replaces the Per-Instance `__dict__` with a Fixed Attribute Array",
+      "summary": "Every regular Python instance allocates a dictionary for arbitrary attributes; `__slots__` eliminates that dict and stores named attributes in a compact C-level array, cutting per-instance memory by roughly half.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "memory",
+        "classes"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "Without `__slots__`, each object carries a `__dict__` that costs around 200–400 bytes before you store anything, because a dict pre-allocates hash-table buckets. Declaring `__slots__ = ('x', 'y')` on a class tells the interpreter to create two descriptor slots instead, so the instance itself is just a small header plus those two pointers. The tradeoff is that you can no longer attach arbitrary attributes to instances, and if a subclass omits its own `__slots__ = ()`, it silently reintroduces `__dict__` through inheritance, undoing the savings.",
+      "code": "class Point:\n    __slots__ = ('x', 'y')\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(3, 4)\n# p.z = 9  # AttributeError — no __dict__\n\nimport sys\nprint(sys.getsizeof(p))        # ~56 bytes\nprint(sys.getsizeof(object())) # ~16 bytes baseline, no dict overhead",
+      "id": "94f3df80af87",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "`sync.Once` Runs Initialization Exactly Once Across All Goroutines",
+      "summary": "When multiple goroutines race to set up shared state, `sync.Once` guarantees the setup function executes exactly once and all callers block until it finishes — no double-checked locking required.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "concurrency",
+        "initialization"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "A naive \"if uninitialized, then initialize\" guard has a race window: two goroutines can both read the nil check before either writes. `sync.Once` solves this with an internal mutex and an atomic done flag — the first caller to invoke `Do` runs the function while all concurrent callers block on the mutex; once the function returns, subsequent calls (including future ones) skip the function immediately by reading the done flag atomically. The done check is a fast atomic load on every call after the first, so there is no meaningful overhead on the hot path.",
+      "code": "package main\n\nimport (\n\t\"database/sql\"\n\t\"os\"\n\t\"sync\"\n)\n\nvar (\n\tdb   *sql.DB\n\tonce sync.Once\n)\n\nfunc GetDB() *sql.DB {\n\tonce.Do(func() {\n\t\tvar err error\n\t\tdb, err = sql.Open(\"postgres\", os.Getenv(\"DSN\"))\n\t\tif err != nil {\n\t\t\tpanic(err)\n\t\t}\n\t})\n\treturn db\n}",
+      "id": "405a1c375b01",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "`thenApply` Wraps the Result — `thenCompose` Flattens a Nested Future",
+      "summary": "If your callback itself returns a `CompletableFuture`, `thenApply` gives you a double-wrapped `CompletableFuture<CompletableFuture<T>>`; `thenCompose` unwraps the inner future so the chain stays flat.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "async",
+        "completablefuture"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "`thenApply` behaves like `Stream.map`: it synchronously transforms the resolved value with a plain function. When the transformation is itself async — a downstream HTTP call, a DB query — that function returns a new `CompletableFuture`, which `thenApply` just wraps as an opaque value, leaving you with a nested type you cannot easily block on or chain further. `thenCompose` acts as `flatMap`: it registers a callback that produces a future, then subscribes to that inner future and surfaces its result directly, keeping the chain linear and the type clean.",
+      "code": "CompletableFuture<String> userId = fetchUserId();\n\n// Wrong: resolves to CompletableFuture<CompletableFuture<Profile>>\nvar nested = userId.thenApply(id -> fetchProfile(id));\n\n// Right: resolves to CompletableFuture<Profile>\nCompletableFuture<Profile> profile =\n    userId.thenCompose(id -> fetchProfile(id));\n\nprofile.thenAccept(System.out::println);",
+      "id": "47a5ce289730",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "Databases Write to a Log Before Touching Data Pages — That's How Crash Recovery Works",
+      "summary": "A write-ahead log (WAL) is an append-only file that records every intended change before the database modifies its actual data pages, so a crash at any point leaves the database in a recoverable state.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "beginner",
+      "tags": [
+        "system_design",
+        "database",
+        "reliability"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "When you commit a transaction, the engine flushes the WAL record to disk first; the data files are updated later during a background checkpoint. If the process dies before that checkpoint, the data files are still consistent at the previous checkpoint — on restart, the engine replays WAL entries forward to recover committed transactions it never persisted to the main files. This same stream of changes is what streaming replication sends to replicas: each replica subscribes to the primary's WAL and replays entries in order, staying in sync without any extra locking on the primary.",
+      "code": "-- Postgres: current WAL write position on the primary\nSELECT pg_current_wal_lsn();\n\n-- How far behind each replica is, in bytes\nSELECT\n  client_addr,\n  sent_lsn,\n  replay_lsn,\n  (sent_lsn - replay_lsn) AS lag_bytes\nFROM pg_stat_replication;",
+      "id": "cc28579e8890",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "Fan-Out on Write Precomputes Feeds — Fan-Out on Read Assembles Them on Demand",
+      "summary": "Social timelines and notification inboxes can be built two ways: push each new post into every follower's inbox at write time, or store one copy and join followers' feeds at read time — each approach breaks at a different scale ceiling.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "system_design",
+        "scalability",
+        "feeds"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Fan-out on write gives O(1) feed reads — just query the inbox table for the current user — but every post write is O(followers), so a single celebrity with a million followers turns one POST into a million inserts and can saturate your write path. Fan-out on read does one write but reassembles the feed from every followed account on each GET, which is fast when follower counts are small but collapses under read traffic as following lists grow. Production systems typically hybrid: pre-compute inboxes for ordinary users, but skip inbox writes for accounts above a follower threshold and stitch their posts in at read time, since high-follower accounts post rarely but are read constantly.",
+      "code": "-- Fan-out on write: insert into each follower's inbox\nINSERT INTO inbox (recipient_id, post_id, created_at)\nSELECT follower_id, $1, NOW()\nFROM follows WHERE followee_id = $2;\n\n-- Read path is cheap\nSELECT post_id FROM inbox\nWHERE recipient_id = $1\nORDER BY created_at DESC LIMIT 20;\n\n-- Skip inbox writes for high-follower accounts;\n-- merge their posts in at read time instead.",
+      "id": "296610d3df63",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "You call setState twice in a single click handler. How many times does the component re-render?",
+      "summary": "Tests whether the candidate understands React's automatic state batching — updates inside the same handler are grouped into one render, not fired individually.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "state",
+        "rendering",
+        "interview"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "React batches state updates that happen inside the same event handler into a single re-render. Calling setState twice in a click handler produces one render, not two. Since React 18, this batching extends to updates inside promises, setTimeout, and native event handlers — previously only React synthetic events were batched. The final render reflects both updated values. If the second update depends on the first, you must use the functional updater form: `setState(prev => prev + 1)`. Without it, both calls see the same state snapshot, so `setCount(count + 1)` twice still increments by one, not two. This is why the updater form is the default recommendation when deriving new state from old.",
+      "followUps": [
+        "How does batching behave differently inside a setTimeout in React 17 vs React 18?",
+        "If both updates use the functional form, in what order are the updater functions applied?",
+        "Can you opt out of batching and force a synchronous re-render between two state updates?"
+      ],
+      "id": "6a40ccd03a38",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "You override equals() on a class and use instances as HashMap keys, but lookups return null even though the key is in the map. What did you forget?",
+      "summary": "Tests understanding of the equals/hashCode contract — HashMap uses hashCode to pick a bucket first, so equal objects with different hash codes are invisible to lookup.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "collections",
+        "hashmap",
+        "interview"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": true,
+      "body": "HashMap uses hashCode() to choose a bucket, then equals() to find the matching key within that bucket. If you override equals() without overriding hashCode(), two objects that are logically equal can land in different buckets. The lookup hashes the new key, goes to the wrong bucket, and never finds the existing entry. The contract states: if `a.equals(b)` is true, then `a.hashCode()` must equal `b.hashCode()`. The reverse is not required — collisions are fine. The fix is to always override both methods together, using the same fields in each. IDEs generate them as a pair, and records give you both for free. A subtler version of this bug: using a mutable field in hashCode, then changing it after insertion — the entry is stranded in the old bucket.",
+      "followUps": [
+        "What happens if two unequal objects return the same hashCode?",
+        "Why is using a mutable object as a HashMap key dangerous even when equals and hashCode are correct?",
+        "How does HashSet relate to this problem internally?"
+      ],
+      "id": "8acb9b87d7c5",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "Your API endpoint processes an uploaded image synchronously and takes five seconds to respond. How would you redesign it?",
+      "summary": "Tests whether the candidate recognizes when work should move off the request path and can describe the accept-enqueue-process pattern with its tradeoffs.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "system-design",
+        "async",
+        "queues",
+        "interview"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "The problem is the caller blocks while the server does work that doesn't need to finish before the response. The fix is: accept the upload, store the raw file in object storage (S3, GCS), enqueue a processing job, and return 202 Accepted with a resource ID immediately. A background worker picks the job off the queue, resizes the image, writes the result, and marks it complete. The client can poll a status endpoint, listen on a WebSocket, or receive a webhook when processing finishes. This accept-enqueue-process pattern applies to any heavy operation — PDF generation, video transcoding, email sending. The tradeoff is added infrastructure: you need a durable queue (SQS, Redis Streams, RabbitMQ), a worker process, retry logic, and a way for the client to discover completion.",
+      "followUps": [
+        "What happens if the worker crashes mid-processing — how do you ensure the job isn't lost?",
+        "How would you notify the client the image is ready without polling?",
+        "What if the caller absolutely needs the processed image in the response — is there a middle ground?"
+      ],
+      "id": "9e3834aeb07e",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "bool Is a Subclass of int",
+      "summary": "Python's bool type inherits from int, so True and False behave as 1 and 0 in arithmetic.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "types",
+        "coercion"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "x = True + True + True\ny = True * False\nz = isinstance(True, int)\nprint(x, y, z)",
+      "options": [
+        {
+          "label": "3 0 True"
+        },
+        {
+          "label": "True False True"
+        },
+        {
+          "label": "3 0 False"
+        },
+        {
+          "label": "TypeError"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "In Python, bool is a subclass of int with True == 1 and False == 0. Arithmetic operators treat them as integers, so True + True + True evaluates to 3 and True * False evaluates to 0. Because bool extends int, isinstance(True, int) returns True.",
+      "id": "c042f96e2af8",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "Short Declaration Shadowing in a New Scope",
+      "summary": "Go's := in a nested block creates a new variable that shadows the outer one, leaving the original unchanged after the block exits.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "scope",
+        "shadowing"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\nimport \"fmt\"\n\nfunc main() {\n    x := 1\n    {\n        x, y := 2, 3\n        fmt.Println(x, y)\n    }\n    fmt.Println(x)\n}",
+      "options": [
+        {
+          "label": "2 3\n2"
+        },
+        {
+          "label": "2 3\n1"
+        },
+        {
+          "label": "1 3\n1"
+        },
+        {
+          "label": "Compile error"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The braces introduce a new scope. Because y is new in that scope, := is legal and creates fresh bindings for both x and y. The inner x (2) shadows the outer x (1) only inside the block. Once the block exits, the outer x is still 1. This is a common source of silent bugs in Go when you accidentally shadow an error variable.",
+      "id": "c3ce1b13f886",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
+    {
+      "title": "ArrayList.remove Picks the int Overload",
+      "summary": "When you call remove(2) on a List<Integer>, Java selects the remove-by-index overload, not remove-by-value, because the literal 2 is an int, not an Integer.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "overloading",
+        "autoboxing"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> list = new ArrayList<>(\n            Arrays.asList(1, 2, 3, 4, 5));\n        list.remove(2);\n        System.out.println(list);\n    }\n}",
+      "options": [
+        {
+          "label": "[1, 2, 4, 5]"
+        },
+        {
+          "label": "[1, 3, 4, 5]"
+        },
+        {
+          "label": "[3, 4, 5]"
+        },
+        {
+          "label": "ClassCastException"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "ArrayList inherits two remove methods: remove(int index) and remove(Object o). When passed a bare int literal like 2, Java does not autobox it to Integer—it calls the index-based overload directly. So remove(2) deletes the element at index 2 (the value 3), not the element equal to 2. To remove by value, you would write list.remove(Integer.valueOf(2)).",
+      "id": "f3d269ef7b57",
+      "publishedAt": "2026-12-01T11:42:21.585Z"
+    },
     {
       "title": "A General-Purpose LLM Designed Proteins That Worked in a Real Lab",
       "summary": "GPT-6 used only reasoning and code — no specialist biology model — to design 322 protein minibinders, 35 of which successfully bound their targets in wet-lab tests. That closes the loop from natural-language instruction to physically validated molecular design and breaks the long-standing assumption that scientific AI requires domain-specific architecture.",
