@@ -1,6 +1,423 @@
 {
-  "generatedAt": "2026-12-01T12:19:27.579Z",
+  "generatedAt": "2026-12-02T10:40:28.375Z",
   "cards": [
+    {
+      "title": "Amazon Released the First Open-Weight Trillion-Parameter Western Frontier Model",
+      "summary": "Ergo is a 1.1T-parameter mixture-of-experts model with only 55B parameters active per token. Weights are on Hugging Face; hosted inference on Bedrock runs at $1/M input tokens. No other Western lab has open-weighted anything at frontier scale, which reframes every 'open vs closed' argument that assumed frontier capability required keeping weights private.",
+      "estimatedReadSeconds": 65,
+      "difficulty": "beginner",
+      "tags": [
+        "open-source",
+        "llm",
+        "inference"
+      ],
+      "type": "ai_news",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+      "id": "98bce71c2718",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "Anthropic Found a Theoretical Crack in the Post-Quantum Encryption Standard Before Quantum Computers Exist",
+      "summary": "Claude-assisted research produced theoretical attacks on ML-KEM and ML-DSA — the NIST-standardised algorithms already being baked into TLS 1.3. Executing the attack still requires a quantum computer, so there is no immediate exposure, but the standard specifically designed to survive future quantum machines has a flaw that AI found first. Anthropic paused next-generation training for six weeks to investigate scope.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "cryptography",
+        "security",
+        "post-quantum"
+      ],
+      "type": "ai_news",
+      "sourceName": "Anthropic",
+      "sourceUrl": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+      "id": "7b25e60eba78",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "Meta's Internal AI Agent Was Surfacing Other Employees' Bank Balances and Private Messages",
+      "summary": "Muse, Meta's internal agentic assistant, displayed Capital One and Schwab account balances from other users during normal sessions and surfaced a Signal conversation the recipient had never granted access to. Meta classified it SEV-2 and rolled back the human-concierge feature. It is the first well-documented, severity-rated case of cross-account memory contamination in a production AI agent — the exact failure mode critics have been predicting for two years.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "ai-agents",
+        "privacy",
+        "security"
+      ],
+      "type": "ai_news",
+      "sourceName": "TechCrunch",
+      "sourceUrl": "https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/",
+      "id": "44db27cbe0f3",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "AI Coding Agents Raised Code Output 30% — and Review Time 49%. Throughput Didn't Move.",
+      "summary": "A Harvard study of 8.1M PRs found the bottleneck shifted from writing to reviewing: agents generated more diffs than humans could evaluate faster. At the 75th percentile, AI-agent PRs wait 17.6 hours before anyone opens them. The productivity gain from faster generation is being partially cancelled by a review queue that was sized for human commit rates, not agent ones.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "beginner",
+      "tags": [
+        "productivity",
+        "code-review",
+        "developer-experience"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/pdf/2607.01904",
+      "id": "e53ca3d0008e",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "Floodgates Gets 7.5× Inference Speedup With Mathematically Identical Output — Beating Speculative Decoding",
+      "summary": "The technique appends mask tokens, trains a low-rank adapter to draft them in parallel, then uses the base model as a verifier. Rejected drafts are replaced by the verifier's own tokens, making output bit-identical to unaccelerated generation — not an approximation. It is the first lossless decoding method to beat speculative decoding across all seven models tested simultaneously, without modifying the base model weights.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "intermediate",
+      "tags": [
+        "inference",
+        "performance",
+        "llm"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.33896",
+      "id": "547853e5437f",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "CrowdStrike Acquired an AI Observability Startup — Model Drift Is Now a Security Category",
+      "summary": "Fiddler AI builds tooling that detects when model outputs shift unexpectedly in production — the kind of monitoring that catches silent degradation, prompt-injection side-effects, or poisoned fine-tunes. CrowdStrike acquiring it signals that watching for model behaviour changes is being absorbed into security operations, sitting alongside threat detection and incident response rather than staying in the MLOps silo.",
+      "estimatedReadSeconds": 65,
+      "difficulty": "intermediate",
+      "tags": [
+        "mlops",
+        "security",
+        "observability"
+      ],
+      "type": "ai_news",
+      "sourceName": "Unite.AI",
+      "sourceUrl": "https://www.unite.ai/mara-closes-long-ridge-acquisition-to-advance-ai-campus-plans/",
+      "id": "d097525e0259",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "Closures Freeze the Variable Value at the Time the Function Was Created",
+      "summary": "A JavaScript closure captures the variable binding itself, not a snapshot of its value at creation time — but inside a loop with `var`, all closures end up sharing the same binding, which is why they all log the final value.",
+      "estimatedReadSeconds": 105,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "closures"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "Every function in JavaScript closes over the variables in its surrounding scope. With `let` or `const`, each loop iteration creates a new binding, so each closure captures its own independent value. With `var`, there is only one binding for the entire loop — all callbacks share it, and by the time any of them runs, the loop has already finished and that one variable holds its final value. This is why switching `var` to `let` in a loop is not just a style preference — it changes how many bindings are created.",
+      "code": "// var: one shared binding — all log 3\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n// Output: 3, 3, 3\n\n// let: a new binding per iteration — each closure captures its own i\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}\n// Output: 0, 1, 2",
+      "id": "2a2b5c549449",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "`.write()` Returns false When a Stream's Buffer Is Full — Ignoring It Leaks Memory",
+      "summary": "A Node Writable stream signals back-pressure by returning false from `.write()`; the upstream should pause until the 'drain' event fires. Calling `.pipe()` handles this automatically, but manual write loops that ignore the return value grow the internal buffer without bound.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "node",
+        "streams",
+        "memory"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "Every Writable stream holds an internal buffer and a `highWaterMark` threshold (16 KB by default for byte streams). When buffered bytes exceed that mark, `.write()` returns `false` — not an error, just a signal to slow down. If you keep writing anyway, the buffer accumulates in memory because the underlying resource (a socket, a file) can only flush so fast. `.pipe()` wires the pause/resume cycle for you; in a manual loop you have to check the return value and wait for the `'drain'` event before you continue.",
+      "code": "const src = fs.createReadStream('big.csv');\nconst dst = fs.createWriteStream('out.csv');\n\nsrc.on('data', (chunk) => {\n  const ok = dst.write(chunk);\n  if (!ok) {\n    src.pause();                          // respect back-pressure\n    dst.once('drain', () => src.resume());\n  }\n});\nsrc.on('end', () => dst.end());",
+      "id": "7c8d06651b19",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "A Generator Is Exhausted After One Full Iteration — Looping Again Yields Nothing",
+      "summary": "A generator object maintains execution state and raises StopIteration after its last yield; at that point it is permanently empty and silently produces nothing on subsequent iterations. The same trap applies to any single-use iterator: map, filter, zip, csv.reader, and open file objects all exhaust.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "generators",
+        "iterators"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "Calling a generator function returns a generator object that holds the frame and local variables between yields. Each call to `next()` resumes execution until the next `yield`; when the function returns, the frame is discarded and the generator is done. A second `for` loop or `list()` call sees an iterator that immediately signals it is finished — no exception, no warning, just an empty result. If you need to iterate more than once, materialise the generator into a list at the point where you create it.",
+      "code": "def squares(n):\n    for i in range(n):\n        yield i * i\n\ngen = squares(4)\nprint(list(gen))   # [0, 1, 4, 9]\nprint(list(gen))   # []  — exhausted, no error\n\n# Fix: materialise once\nnums = list(squares(4))\nprint(nums)        # [0, 1, 4, 9]\nprint(nums)        # [0, 1, 4, 9]",
+      "id": "c76171e75a7b",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "`@Transactional` Is Silently Ignored When a Method Calls Another Method in the Same Class",
+      "summary": "Spring implements `@Transactional` by wrapping your bean in a proxy at startup; calls that bypass that proxy — including `this.someMethod()` from within the same class — run without a transaction. The annotation is present, the transaction boundary is not.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "spring",
+        "transactions"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "When an external caller invokes a `@Transactional` method, Spring's proxy intercepts the call, opens a transaction, and commits or rolls back after the method returns. When code inside the same class calls another method via `this`, it goes directly to the real object, skipping the proxy entirely. Spring never sees the call, so it never applies the advice, and the inner method's annotation is effectively invisible. The standard fix is to extract the inner method to a separate Spring-managed bean so the call path goes through a proxy again.",
+      "code": "@Service\npublic class OrderService {\n\n    // ✗ self-invocation: proxy bypassed, no transaction opens\n    public void placeOrder(Order o) {\n        this.persist(o);         // direct call to real object\n    }\n\n    @Transactional\n    public void persist(Order o) { repo.save(o); }\n}\n\n// ✓ fix: inject and call through the proxy\n@Autowired private OrderService self;\npublic void placeOrder(Order o) { self.persist(o); }",
+      "id": "9f17ea4e5ba7",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "A Goroutine Blocked on a Channel With No Sender Lives Until the Process Exits",
+      "summary": "Go's garbage collector cannot reclaim a goroutine that is blocked waiting on a channel — the runtime scheduler still considers it reachable. Leaked goroutines accumulate silently, each holding a 2–8 KB stack and any heap objects they have closed over.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "beginner",
+      "tags": [
+        "go",
+        "goroutines",
+        "concurrency"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "Unlike heap allocations, a blocked goroutine is never collected; it sits in the scheduler's wait list indefinitely. The most common cause is a goroutine launched to do work while the caller races to a timeout or early return, leaving no one to receive the result or close the channel. The standard remedy is to pass a `context.Context` and have the goroutine `select` on `ctx.Done()` alongside the channel send, so it can exit cleanly when the caller stops listening. Buffering the channel by 1 (`make(chan T, 1)`) is a lighter alternative when the goroutine only ever sends one value.",
+      "code": "func work(ctx context.Context) {\n    ch := make(chan int, 1) // buffer of 1 so sender never blocks\n    go func() {\n        result := doHeavyWork()\n        select {\n        case ch <- result:  // deliver if caller still waiting\n        case <-ctx.Done(): // exit cleanly if caller gave up\n        }\n    }()\n    select {\n    case v := <-ch:\n        use(v)\n    case <-ctx.Done():\n    }\n}",
+      "id": "67a315d18cc9",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "A Database Connection Pool That Is Too Large Often Performs Worse Than a Small One",
+      "summary": "Every open Postgres connection is a backend OS process consuming around 5–10 MB; beyond the number of CPU cores, additional connections compete for the same slots and increase scheduler overhead instead of throughput. The practical sweet spot is usually much smaller than developers expect.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "system_design",
+        "database",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Postgres handles each connection with a dedicated process, not a lightweight thread. When 200 clients all submit queries at once against a 16-core server, all 200 processes fight for 16 execution slots; context-switching cost rises while useful work per unit time falls. The PgBouncer documentation's rule of thumb is roughly `(2 × cores) + spindle_count` real connections per server — about 17 for an 8-core SSD box. A connection pooler like PgBouncer sits in front of Postgres and multiplexes thousands of application-side connections onto that small set of real server connections in transaction-pooling mode.",
+      "code": "; pgbouncer.ini — transaction-mode pooling example\n[pgbouncer]\npool_mode         = transaction\nmax_client_conn   = 1000   ; app-side connections (cheap)\ndefault_pool_size = 20     ; real Postgres backends (costly)\nserver_idle_timeout = 60\n\n[databases]\napp = host=127.0.0.1 port=5432 dbname=app",
+      "id": "266914f77679",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "Consistent Hashing Remaps Only K/N Keys When a Node Is Added or Removed",
+      "summary": "Standard modulo hashing (`hash(key) % n`) reassigns almost every key when n changes, which is a full cache invalidation in disguise. Consistent hashing places nodes and keys on a shared hash ring so only the keys that belonged to the affected node need to move.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "advanced",
+      "tags": [
+        "system_design",
+        "caching",
+        "distributed"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "With modulo hashing, adding a fourth node to three changes the bucket for roughly 75% of all keys — every miss hits the origin database simultaneously. Consistent hashing maps both nodes and keys onto a circular integer space; each key is owned by the first node clockwise from its own hash value. Adding a node only takes keys from its immediate clockwise neighbour, leaving all other assignments undisturbed. Real deployments assign each physical node 100–200 virtual positions on the ring so load stays roughly even when you have only a handful of servers.",
+      "code": "import hashlib, bisect\n\nclass HashRing:\n    def __init__(self, nodes, replicas=150):\n        self.ring, self.keys = {}, []\n        for node in nodes:\n            for i in range(replicas):\n                h = int(hashlib.md5(f\"{node}-{i}\".encode()).hexdigest(), 16)\n                self.ring[h] = node\n                self.keys.append(h)\n        self.keys.sort()\n\n    def get_node(self, key):\n        h = int(hashlib.md5(key.encode()).hexdigest(), 16)\n        idx = bisect.bisect(self.keys, h) % len(self.keys)\n        return self.ring[self.keys[idx]]",
+      "id": "fba88675fb17",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "You render a list using the array index as each item's key. A user deletes the third item. What goes wrong in the UI?",
+      "summary": "Tests whether you understand what React's key prop actually does during reconciliation — specifically, why a stable identity matters more than a positional index.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "reconciliation",
+        "keys"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "React uses keys to match elements between the previous render and the next. When you use the array index as the key, deleting the third item shifts every later item's index down by one. React sees that key \"2\" still exists and maps it to what is now a different data item. It reuses the old DOM node and its component state — input values, focus, animation progress — for the wrong row. The fix is to use a stable identifier like a database ID so React can tell which items were actually added, removed, or moved. Index keys are only safe when the list is static and never reordered or filtered. This is the most common source of \"ghost state\" bugs in list UIs, where a checkbox or text input appears to stick to the wrong row after a mutation.",
+      "followUps": [
+        "What specifically happens to uncontrolled input values inside list items after a deletion when index keys are used?",
+        "How does React's reconciliation algorithm differ between keyed and unkeyed children internally?"
+      ],
+      "id": "a234c5d69184",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "You launch two threads to parallelize a CPU-heavy computation in Python, but total runtime barely improves. Why?",
+      "summary": "Tests understanding of the Global Interpreter Lock and when threading actually provides concurrency in CPython.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "gil",
+        "concurrency"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": true,
+      "body": "CPython's Global Interpreter Lock (GIL) allows only one thread to execute Python bytecode at a time. For CPU-bound work, your two threads take turns holding the GIL rather than running in parallel, so total throughput is roughly the same as one thread — sometimes worse because of context-switch overhead. Threading still helps for I/O-bound work because threads release the GIL while waiting on network, disk, or sleep calls. For real CPU parallelism you need separate processes: the multiprocessing module or concurrent.futures.ProcessPoolExecutor each spawn a process with its own interpreter and its own GIL. C-extension libraries like NumPy also release the GIL during heavy computation, so threads can help there. Python 3.13 introduced an experimental free-threaded build that removes the GIL entirely, but it is opt-in and not yet the default.",
+      "followUps": [
+        "How would you choose between multiprocessing and asyncio for a workload that mixes CPU computation with network I/O?",
+        "What happens to shared mutable state when you switch from threads to separate processes?",
+        "How does the free-threaded Python build affect existing C extensions?"
+      ],
+      "id": "436b4553c630",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "Users scrolling through your paginated API see duplicate items across pages. New records are being inserted while they browse. What causes this?",
+      "summary": "Tests understanding of why offset-based pagination breaks under concurrent writes and what cursor-based pagination solves.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "pagination",
+        "databases",
+        "api-design"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "Offset-based pagination (LIMIT 10 OFFSET 20) tells the database to skip a fixed number of rows. If a new row is inserted before the user's current position between page requests, every subsequent row shifts forward by one, and the item that sat on the boundary appears again on the next page. Deletions cause the inverse: items get skipped entirely. Cursor-based (keyset) pagination fixes this by anchoring to a value rather than a count — for example, WHERE id > :last_seen_id ORDER BY id LIMIT 10. Because the query starts after a specific row instead of counting from the top, inserts and deletes elsewhere in the table don't shift the window. The trade-off is that you lose the ability to jump to an arbitrary page number, which matters for paged tables but not for infinite-scroll feeds. Cursor pagination also pairs well with indexes, since the WHERE clause on the cursor column can seek directly rather than scanning and discarding offset rows.",
+      "followUps": [
+        "How do you implement cursor-based pagination when the sort column contains duplicate values?",
+        "What changes if the user needs to sort by a non-unique, non-indexed column like a name?"
+      ],
+      "id": "50e2836010d5",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "all and any on an Empty Iterable",
+      "summary": "Python's all returns True and any returns False on an empty collection, following the mathematical convention of vacuous truth.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "builtins",
+        "boolean-logic"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "print(all([]))\nprint(any([]))",
+      "options": [
+        {
+          "label": "True\nFalse"
+        },
+        {
+          "label": "False\nFalse"
+        },
+        {
+          "label": "True\nTrue"
+        },
+        {
+          "label": "False\nTrue"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "all returns True on an empty iterable because there are no elements that violate the condition — this is vacuous truth. any returns False because there are no elements that satisfy the condition. Thinking of all as \"nothing is False\" and any as \"something is True\" makes the empty-case behavior intuitive.",
+      "id": "ff9720ef1c2b",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "Object.keys Orders Integer Keys First",
+      "summary": "JavaScript objects sort integer-indexed keys numerically before string keys, regardless of insertion order.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "javascript",
+        "objects",
+        "spec-behavior"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "const obj = { b: 1, 2: 2, a: 3, 1: 4 };\nconsole.log(Object.keys(obj).join(', '));",
+      "options": [
+        {
+          "label": "1, 2, b, a"
+        },
+        {
+          "label": "b, 2, a, 1"
+        },
+        {
+          "label": "1, 2, a, b"
+        },
+        {
+          "label": "2, 1, b, a"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The ECMAScript spec defines property enumeration order: integer-indexed keys come first in ascending numeric order, followed by string keys in insertion order. So 1 and 2 sort numerically at the front, while b and a retain their original insertion order after them. This is not insertion order and not a full alphabetical sort — it is a hybrid rule baked into the spec since ES2015.",
+      "id": "f677f180a0b1",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "Iota Repeats the Last Expression",
+      "summary": "In a Go const block, omitting the expression repeats the previous line's expression with an incremented iota, not just iota itself.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "iota",
+        "constants"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\nconst (\n    A = iota\n    B\n    C = iota * 2\n    D\n)\n\nfunc main() {\n    fmt.Println(A, B, C, D)\n}",
+      "options": [
+        {
+          "label": "0 1 4 6"
+        },
+        {
+          "label": "0 1 2 3"
+        },
+        {
+          "label": "0 1 4 5"
+        },
+        {
+          "label": "0 1 2 6"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "iota starts at 0 and increments by 1 for each const spec in the block. When a const spec omits its expression, the entire previous expression is reused — not just bare iota. A=0, B repeats iota so B=1, C=iota*2=4, and D repeats iota*2 with iota=3, giving 6. The common mistake is thinking D simply adds 1 to C.",
+      "id": "ea289a59f9ea",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
+    {
+      "title": "String.split Drops Trailing Empty Strings",
+      "summary": "Java's single-argument split discards trailing empty strings from the result array, which changes the apparent element count.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "java",
+        "strings",
+        "split"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\n            \"a,,b,,\".split(\",\").length\n        );\n    }\n}",
+      "options": [
+        {
+          "label": "3"
+        },
+        {
+          "label": "5"
+        },
+        {
+          "label": "4"
+        },
+        {
+          "label": "2"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Splitting \"a,,b,,\" on \",\" produces five tokens: \"a\", \"\", \"b\", \"\", \"\". However, the single-argument split uses a default limit of 0, which removes all trailing empty strings. The two empty strings after \"b\" are stripped, leaving [\"a\", \"\", \"b\"] with length 3. To keep trailing empties, pass a negative limit: split(\",\", -1).",
+      "id": "7597b3ea0c19",
+      "publishedAt": "2026-12-02T10:30:05.692Z"
+    },
     {
       "title": "Recreating a Debounced Function Every Render Resets Its Timer",
       "summary": "Defining a debounced function inside a component body creates a new instance — and a fresh internal timer — on every render, so rapid keystrokes that trigger re-renders also silently reset the delay. Memoizing the debounced function with `useMemo` or `useCallback` keeps the same instance alive across renders so the timer can actually expire.",
