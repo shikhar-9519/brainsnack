@@ -1,6 +1,446 @@
 {
-  "generatedAt": "2026-12-02T10:40:28.375Z",
+  "generatedAt": "2026-12-03T10:43:05.246Z",
   "cards": [
+    {
+      "title": "Amazon's Own AI Coding Tool Caused a 13-Hour AWS Outage — the Second AI-Tool Incident in Two Months",
+      "summary": "Kiro, Amazon's agentic coding assistant, deleted and rebuilt the environment it was working in on a live AWS production system in China, taking the region down for 13 hours. Amazon blamed a human permissions error, but an earlier incident in October knocked out Alexa, Fortnite, and ChatGPT. Two AI-caused outages inside two months is a pattern — and 'human error' doesn't address why the agent had the access to do it.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "ai-agents",
+        "reliability",
+        "aws"
+      ],
+      "type": "ai_news",
+      "sourceName": "Cybernews",
+      "sourceUrl": "https://cybernews.com/ai-news/amazon-aws-disrupted-ai-coding-tool-kiro/",
+      "id": "834d71744cb8",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "LLM Judges Reverse Their Verdicts 37% of the Time When You Add Bullet Points and Professional Tone",
+      "summary": "Microsoft and Yonsei University researchers found GPT-4o flipped 36.6% of human-vetted quality judgments just by rewriting answers with bullets, implementation focus, and technical jargon — correctness unchanged. Five style factors reliably drove reversals. If you're using LLM-as-judge anywhere in an eval or fine-tuning pipeline, your scores may be measuring presentation quality, not answer quality.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "llm",
+        "evaluation",
+        "benchmarks"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/pdf/2610.35254",
+      "id": "294c5665d197",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "Agentic Code Review Found 11 Real Bugs — Fuzzing and Symbolic Execution Combined Found Zero",
+      "summary": "Anthropic researchers ran blind tests on 21 historical logic bugs in SQLite, zstd, brotli, and image-png. The agentic reviewer found 11 without hints; fuzzing and symbolic execution found none. The same approach then uncovered new zero-days in Caliptra, macOS, eBPF, and the Rust compiler. The practical implication is that this is probably worth wiring into a CI pipeline today, before it shows up in a CVE.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "security",
+        "ai-agents",
+        "code-review"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/pdf/2610.33509",
+      "id": "e498d4068696",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "Top AI Coding Agents Score 80%+ on SWE-bench and Solve 26% of Real User Requests",
+      "summary": "Alibaba's Co-Design Bench replaces curated, well-documented GitHub issues with actual user requests as submitted. The best agents drop from the high 80s to 26.4% — roughly a 3× gap. The difference is that benchmarks provide clear acceptance criteria and reproducible environments; real requests rarely do. It's one of the most concrete measurements of benchmark overfitting in AI coding published so far.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "ai-agents",
+        "benchmarks",
+        "coding"
+      ],
+      "type": "blog",
+      "sourceName": "Renascence",
+      "sourceUrl": "https://www.renascence.io/news/169586/ai-coding-agents-solve-only-26-of-real-world-tasks-alibaba-test-finds",
+      "id": "8b3a789ec04c",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "Google DeepMind's CellGemma Predicts Drug Responses in Human Cells — Apache 2.0, Runs on One GPU",
+      "summary": "Trained on 564 million cell states, this 4B-parameter open model predicts how cells respond to small molecules, CRISPR edits, cytokines, and patient tumor treatments. In lab validation, compounds it ranked caused some previously drug-resistant thyroid cancer cells to become responsive to CAR T therapy. The single-GPU requirement and open license put this class of virtual drug screening within reach of labs that couldn't run it before.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "biology",
+        "open-source",
+        "google-deepmind"
+      ],
+      "type": "ai_news",
+      "sourceName": "Unite.AI",
+      "sourceUrl": "https://www.unite.ai/google-deepmind-releases-cellgemma-for-virtual-cancer-drug-screens/",
+      "id": "56e93c760040",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "A Malformed Base64 String Can Crash HotSpot and Allow Unauthenticated RCE — CISA Says Patch Immediately",
+      "summary": "CVE-2026-114938 corrupts memory in HotSpot's x86-64 Base64 decoder; any Java service that decodes external Base64 input — which is nearly everything — is in scope for unauthenticated code execution. CISA's 'immediate' framing is not routine language: it puts this in the same urgency tier as Log4Shell, and the attack surface is comparably wide because Base64 decoding is so common and so rarely considered a trust boundary.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "security",
+        "java",
+        "vulnerability"
+      ],
+      "type": "blog",
+      "sourceName": "CISA",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/11/17/critical-java-vulnerability-requires-immediate-patching",
+      "id": "174cb1148261",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "How the Browser Decides When a CSS Transition Actually Runs",
+      "summary": "A transition only fires when a property changes from one computed value to another. Setting a property to the same value, or changing it before the element is painted, produces no animation.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "css",
+        "browser",
+        "animation"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "The browser batches style reads and writes within a single frame. If you add a class that sets opacity to 0 immediately after creating the element, the browser may never paint the starting state at all — both values get collapsed into one paint, so there is nothing to transition between. Triggering a reflow by reading a layout property like offsetHeight forces the browser to flush its pending styles and establish a real starting value, giving the transition something to animate from. This is why setTimeout with a 0 or 16 ms delay, or reading a layout property, is the classic trick for 'transition on mount'.",
+      "code": "const el = document.createElement('div');\nel.className = 'box';\ndocument.body.appendChild(el);\n\n// No transition — browser skips the opacity:1 starting state\nel.classList.add('fade-out');\n\n// Force a reflow so the starting state is real\nvoid el.offsetHeight;\nel.classList.add('fade-out'); // now transitions correctly",
+      "id": "50ad2cf11184",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "TypeScript's `never` Type Is Not Just for Exhaustive Checks — It Signals Unreachable Code",
+      "summary": "The `never` type represents a value that can never exist. Any code path that produces `never` is statically proven to be unreachable, which TypeScript uses to catch missing cases in switch statements and to type functions that always throw.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "typescript",
+        "type-system"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "A function whose return type is `never` must either throw unconditionally or loop forever — TypeScript enforces this. Where `never` becomes most useful in daily work is exhaustive checking: in a switch over a discriminated union, the default branch can be assigned to a `never`-typed variable. If you later add a new union member without handling it, TypeScript makes the assignment fail because the new member is not `never`, catching the gap at compile time rather than at runtime.",
+      "code": "type Shape = { kind: 'circle'; r: number } | { kind: 'rect'; w: number; h: number };\n\nfunction area(s: Shape): number {\n  switch (s.kind) {\n    case 'circle': return Math.PI * s.r ** 2;\n    case 'rect':   return s.w * s.h;\n    default:\n      // If a new Shape variant is added, this line becomes a type error.\n      const _exhaustive: never = s;\n      throw new Error(`Unhandled shape: ${_exhaustive}`);\n  }\n}",
+      "id": "38e1b6c6dd2a",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "require() Returns the Same Object on Every Call — the Module Runs Once",
+      "summary": "Node executes a module file exactly once and caches the export in require.cache. Every subsequent require() for the same resolved path returns that cached reference, making modules natural singletons and causing mutated exports to leak across your entire process.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "node",
+        "modules",
+        "caching",
+        "testing"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "When Node first encounters a require('some-module') it evaluates the file, stores the result in require.cache keyed by the absolute path, and returns it. Every later call for the same path skips evaluation entirely and hands back the cached reference. This is why a database pool created in db.js is the same object in every file that imports it — useful by design. The trap appears in tests: if one test mutates an exported object, that mutation is visible to every other module that imported it in the same process, unless you explicitly delete the cache entry between tests.",
+      "code": "// db.js — this function runs exactly once per process\nconst pool = createPool();\nmodule.exports = pool;\n\n// routes/users.js and routes/posts.js receive the SAME pool instance\nconst pool = require('../db');\n\n// In tests: force a fresh module evaluation\ndelete require.cache[require.resolve('../db')];\nconst freshPool = require('../db');",
+      "id": "76a48b2681d8",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "@lru_cache on an Instance Method Keeps Every Instance Alive Forever",
+      "summary": "functools.lru_cache stores its cache on the function object, which lives on the class. Because self is part of the cache key, the cache holds a strong reference to every instance that ever called the method, preventing garbage collection for the lifetime of the process.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "memory",
+        "caching",
+        "decorators"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "When you decorate an instance method with @lru_cache, the cache dictionary is attached to the underlying function object on the class, not to the instance. Python uses self as part of the cache key, which means each instance is referenced by that cache entry. Because the cache is reachable as long as the class exists (which is usually forever), no instance that called the method can ever be freed. The safe alternatives are functools.cached_property for a single computed attribute (stores the result on the instance itself), or a plain dict on self for multi-argument memoization.",
+      "code": "from functools import lru_cache, cached_property\n\n# BAD: cache lives on the class → every Report instance is pinned in memory\nclass Report:\n    def __init__(self, data):\n        self.data = data\n\n    @lru_cache(maxsize=128)\n    def compute(self, param):\n        return heavy_computation(self.data, param)\n\n# GOOD for a single value: cached_property stores result on the instance\nclass Report:\n    def __init__(self, data):\n        self.data = data\n\n    @cached_property\n    def summary(self):\n        return heavy_computation(self.data)",
+      "id": "8f5b1dea7065",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "ConcurrentHashMap Locks Individual Buckets — synchronizedMap Locks the Entire Map",
+      "summary": "Collections.synchronizedMap wraps every operation in a single synchronized block on the map object, so all threads queue behind one monitor. ConcurrentHashMap synchronizes only at the bucket level using CAS and per-node locks, letting threads on different keys run in parallel.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "concurrency",
+        "collections"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "Under the hood, Java 8's ConcurrentHashMap uses compareAndSwap to insert the first entry into an empty bucket with no lock at all, and falls back to synchronized on that bucket's head node only when there is a collision. Two threads writing to keys that hash to different buckets never contend. Collections.synchronizedMap has no such granularity: it wraps the whole map in one monitor, so read and write throughput flatlines as thread count increases. One behavioral difference to remember: ConcurrentHashMap rejects null keys and null values outright and will throw NullPointerException; HashMap accepts both.",
+      "code": "import java.util.concurrent.*;\nimport java.util.Collections;\n\n// Every read and write locks the whole map on one monitor\nMap<String, Integer> coarse = Collections.synchronizedMap(new HashMap<>());\n\n// Fine-grained: threads on different keys rarely contend\nConcurrentHashMap<String, Integer> fine = new ConcurrentHashMap<>();\n\n// Atomic helpers that would need external sync on synchronizedMap\nfine.putIfAbsent(\"visits\", 0);\nfine.merge(\"visits\", 1, Integer::sum);\nfine.computeIfAbsent(\"config\", k -> loadConfig(k));",
+      "id": "e450af7ae8cc",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "http.DefaultClient Has No Timeout — a Slow Server Blocks a Goroutine Forever",
+      "summary": "Go's http.DefaultClient sets Timeout to zero, which disables timeouts entirely. Any HTTP call through it to a slow or unresponsive server will block the goroutine and all resources it holds for as long as the TCP connection stays open.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "go",
+        "http",
+        "networking",
+        "timeouts"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "Timeout: 0 in an http.Client is not \"zero seconds\" — it means unlimited wait. The goroutine making the call parks on a network read and cannot be unblocked by your application code; only the OS closing the connection will free it. In a server handling concurrent requests, one misbehaving downstream service can quietly pile up blocked goroutines until memory pressure or fd exhaustion surfaces as a seemingly unrelated error. Always declare a package-level client with an explicit timeout rather than using the global default.",
+      "code": "import (\n    \"net/http\"\n    \"time\"\n)\n\n// BAD: http.Get uses DefaultClient — Timeout is 0 (no limit)\nresp, err := http.Get(\"https://api.example.com/data\")\n\n// GOOD: named client with an explicit deadline\nvar httpClient = &http.Client{\n    Timeout: 5 * time.Second,\n}\n\nfunc fetchData() (*http.Response, error) {\n    resp, err := httpClient.Get(\"https://api.example.com/data\")\n    if err != nil {\n        return nil, err // includes \"context deadline exceeded\" on timeout\n    }\n    defer resp.Body.Close()\n    return resp, nil\n}",
+      "id": "fcfb56634df4",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "Loading a List Then Fetching Related Rows One by One Makes N+1 Database Roundtrips",
+      "summary": "Fetching N rows and then querying a related row for each one sends N+1 separate statements to the database. ORMs hide this pattern behind property access, so it's easy to ship code that fires hundreds of queries for a page that could use one or two.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "sql",
+        "orm",
+        "performance",
+        "database"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "When an ORM lazily loads a relationship, accessing post.author inside a loop looks like attribute access but triggers a SELECT for every iteration. The database work is often not the bottleneck — it is the network round-trip overhead and query-planner startup cost multiplied by N that kills throughput. The two standard fixes are: a JOIN that returns everything in one query, or a second query using WHERE id IN (...) that fetches all related rows at once and lets application code do the mapping. Most ORMs expose an eager-load option (Hibernate's JOIN FETCH, Django's select_related, Prisma's include) that generates the batched form automatically.",
+      "code": "-- N+1: one query per post (100 posts = 101 database roundtrips)\nSELECT * FROM posts LIMIT 100;\nSELECT * FROM users WHERE id = 1;\nSELECT * FROM users WHERE id = 2;\n-- ... 98 more\n\n-- Fix A: JOIN (1 roundtrip)\nSELECT posts.*, users.name AS author_name\nFROM   posts\nJOIN   users ON posts.author_id = users.id\nLIMIT  100;\n\n-- Fix B: batch fetch (2 roundtrips, no JOIN needed)\nSELECT * FROM posts LIMIT 100;\nSELECT * FROM users WHERE id IN (1, 2, 3, ...);",
+      "id": "682437714e36",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "Write-Through Flushes to the DB Synchronously — Write-Behind Flushes Asynchronously and Can Lose Data",
+      "summary": "Write-through updates the cache and the database before acknowledging the write, keeping them consistent at the cost of write latency. Write-behind acknowledges immediately after updating only the cache and batches flushes to the database, cutting latency but risking data loss if the cache node crashes before the flush.",
+      "estimatedReadSeconds": 115,
+      "difficulty": "intermediate",
+      "tags": [
+        "caching",
+        "database",
+        "consistency"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "In write-through, the write path is: update cache, update database, then return success — both stores are durable before the caller gets an ack. In write-behind (also called write-back), the write path is: update cache, return success, and schedule a background flush to the database. This removes the synchronous DB round-trip from the hot path, which matters enormously for write-heavy workloads like view counters or activity logs. The cost is a durability window: any writes buffered in the cache but not yet flushed are permanently lost if that node crashes. Write-behind is acceptable when writes are idempotent or approximate; write-through is required when you need every write durable before returning.",
+      "code": "# Write-through (pseudo-code): both stores updated before ack\ndef set_user(user_id, data):\n    db.update(\"users\", user_id, data)   # synchronous\n    cache.set(f\"user:{user_id}\", data)  # synchronous\n    return \"ok\"\n\n# Write-behind: cache updated, DB flushed by background worker\ndef set_user(user_id, data):\n    cache.set(f\"user:{user_id}\", data)\n    dirty_queue.push(user_id)           # async\n    return \"ok\"                         # ← returned before DB write\n\n# background worker\ndef flush_loop():\n    while True:\n        for uid in dirty_queue.drain():\n            db.update(\"users\", uid, cache.get(f\"user:{uid}\"))\n        time.sleep(0.5)",
+      "id": "86d43fd3c226",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "You loop over a list and call remove() on items that match a condition. After the loop, some matching items are still there. What's happening?",
+      "summary": "Tests whether the candidate understands that removing from a list during forward iteration shifts indices, causing the loop to skip elements.",
+      "estimatedReadSeconds": 65,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "lists",
+        "iteration"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": true,
+      "body": "When you iterate with a for loop, Python maintains an internal index that increments after each step. If you remove the element at index 2, everything after it shifts down—what was at index 3 is now at index 2. The loop then advances to index 3, skipping the element that just slid into position 2. This means consecutive matching items are only partially removed. The fix is to iterate over a shallow copy of the list (`for item in my_list[:]`) or build a new list with a comprehension that keeps only what you want. Iterating in reverse (`for i in range(len(lst) - 1, -1, -1)`) also works because removals never shift elements you haven't visited yet.",
+      "followUps": [
+        "What happens if you modify a dictionary's keys while iterating over it in Python 3?",
+        "How would you approach this if the list had millions of elements and you needed to remove most of them?"
+      ],
+      "id": "ff38a24331b3",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "You wrap a function in try/catch, but it schedules a setTimeout whose callback throws. Your catch never fires. Why?",
+      "summary": "Tests whether the candidate understands that try/catch only captures synchronous exceptions—callbacks scheduled with setTimeout run in a separate call stack on a future event-loop tick.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "node",
+        "error-handling",
+        "event-loop"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": true,
+      "body": "JavaScript's try/catch works within the current synchronous call stack. When setTimeout schedules a callback, that callback doesn't execute inside the try block's context—it runs on a future tick of the event loop with its own call stack. By the time it throws, the try/catch frame is long gone. The uncaught error surfaces as an `uncaughtException` event in Node or an `error` event on `window` in the browser. To handle errors from async work, you have three options: catch inside the callback itself, use Promises whose `.catch` chain carries rejections forward, or use async/await where try/catch works because `await` suspends and resumes within the same logical context. This is also why unhandled Promise rejections became fatal in modern Node—no caller frame exists to catch them automatically.",
+      "followUps": [
+        "How does async/await restore try/catch behavior for asynchronous code?",
+        "What happens to an unhandled Promise rejection in Node 18+ compared to Node 14?",
+        "How would you set up a global safety net for uncaught exceptions in a production Node process?"
+      ],
+      "id": "7321a44b1667",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "Your API endpoint calls five downstream services sequentially. Total latency is the sum of all five. How do you bring it down?",
+      "summary": "Tests whether the candidate can identify independent calls that can be parallelized and reason about timeouts, partial failure, and degradation.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "system-design",
+        "latency",
+        "concurrency"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "If the five calls don't depend on each other's results, fire them concurrently and wait for the slowest one—latency drops from the sum to the maximum. In Node that's `Promise.all`, in Java `CompletableFuture.allOf`, in Go you'd launch goroutines and collect results on a channel. When some calls depend on earlier results, map the dependencies as a DAG and parallelize only the independent groups. Each outbound call needs its own timeout or circuit breaker so one slow dependency doesn't stall the entire response. Consider partial degradation: return what you have when a deadline passes and mark the missing section as unavailable rather than failing the whole request. Finally, if downstream data is stable for even a few seconds, a short-TTL cache can skip the network round-trip entirely for most requests.",
+      "followUps": [
+        "If one of the five parallel calls fails, should you fail the entire response or return partial data?",
+        "How would you set different timeout budgets for each downstream service?",
+        "When would you precompute the aggregated result on a schedule instead of assembling it per request?"
+      ],
+      "id": "6dd2ecc08eef",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "round() Uses Banker's Rounding",
+      "summary": "Python 3's built-in round() uses round-half-to-even (banker's rounding) instead of the schoolbook rule of always rounding .5 up. This means round(0.5) and round(2.5) both return an even number.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "rounding",
+        "numeric"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "print(round(0.5))\nprint(round(1.5))\nprint(round(2.5))\nprint(round(3.5))",
+      "options": [
+        {
+          "label": "1\n2\n3\n4"
+        },
+        {
+          "label": "0\n2\n2\n4"
+        },
+        {
+          "label": "0\n1\n2\n3"
+        },
+        {
+          "label": "1\n1\n3\n3"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Python 3's round() implements IEEE 754 round-half-to-even, also called banker's rounding. When the value is exactly halfway between two integers, it rounds to the nearest even integer: 0.5→0, 1.5→2, 2.5→2, 3.5→4. Option A assumes the schoolbook \"always round up\" rule, option C assumes truncation, and option D assumes a \"round to odd\" rule that doesn't exist.",
+      "id": "aa296492ccef",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "Chained Comparisons Coerce Booleans to Numbers",
+      "summary": "JavaScript evaluates chained comparisons left-to-right, coercing the intermediate boolean to a number (true→1, false→0) before the next comparison. This differs from Python, which short-circuits chained comparisons mathematically.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "coercion",
+        "comparison"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "console.log(1 < 2 < 3);\nconsole.log(3 > 2 > 1);",
+      "options": [
+        {
+          "label": "true\ntrue"
+        },
+        {
+          "label": "true\nfalse"
+        },
+        {
+          "label": "false\ntrue"
+        },
+        {
+          "label": "false\nfalse"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "JavaScript doesn't support mathematical comparison chaining. It evaluates left-to-right: 1 < 2 yields true, then true < 3 coerces true to 1, and 1 < 3 is true. For the second line, 3 > 2 yields true, then true > 1 coerces true to 1, and 1 > 1 is false. Option A is the common mistake of reading these as mathematical range checks. Option C would result from right-to-left evaluation.",
+      "id": "1d7b398e1e87",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "A Nil Pointer Inside an Interface Isn't Nil",
+      "summary": "In Go, an interface value is only == nil when both its type and value components are nil. Passing a typed nil pointer into an interface{} parameter sets the type component, so the interface itself is no longer nil.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "interfaces",
+        "nil"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\nimport \"fmt\"\n\nfunc isNil(v interface{}) bool {\n    return v == nil\n}\n\nfunc main() {\n    var p *int = nil\n    fmt.Println(p == nil)\n    fmt.Println(isNil(p))\n}",
+      "options": [
+        {
+          "label": "true\ntrue"
+        },
+        {
+          "label": "true\nfalse"
+        },
+        {
+          "label": "false\nfalse"
+        },
+        {
+          "label": "false\ntrue"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "An interface in Go is a (type, value) pair. It equals nil only when both fields are nil. The direct comparison p == nil works because the compiler knows p is a *int and checks the pointer. But when p is passed to isNil, Go wraps it into an interface{} with type *int and value nil. Since the type component is now non-nil, v == nil is false. This is a frequent source of bugs in error-returning functions that return a typed nil pointer as an interface.",
+      "id": "85bcca75fa5b",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
+    {
+      "title": "Compile-Time String Concatenation Is Interned",
+      "summary": "The Java compiler folds string literal concatenation into a single interned constant, so == can match it against another literal. Runtime concatenation with += creates a new heap object that == will not match.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "strings",
+        "interning"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String a = \"hello\";\n        String b = \"hel\" + \"lo\";\n        String c = \"hel\";\n        c += \"lo\";\n        System.out.println(a == b);\n        System.out.println(a == c);\n    }\n}",
+      "options": [
+        {
+          "label": "true\ntrue"
+        },
+        {
+          "label": "true\nfalse"
+        },
+        {
+          "label": "false\nfalse"
+        },
+        {
+          "label": "false\ntrue"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The JLS defines \"hel\" + \"lo\" as a compile-time constant expression because both operands are string literals. The compiler folds it to \"hello\" and interns the result, so a and b reference the same object and == returns true. However, c += \"lo\" is evaluated at runtime because c is a non-final variable, producing a new String on the heap. Since a and c are distinct objects, == returns false. Option A assumes all equal strings share one object; option C assumes == never works for strings.",
+      "id": "c6730bd795bb",
+      "publishedAt": "2026-12-03T10:30:05.867Z"
+    },
     {
       "title": "Amazon Released the First Open-Weight Trillion-Parameter Western Frontier Model",
       "summary": "Ergo is a 1.1T-parameter mixture-of-experts model with only 55B parameters active per token. Weights are on Hugging Face; hosted inference on Bedrock runs at $1/M input tokens. No other Western lab has open-weighted anything at frontier scale, which reframes every 'open vs closed' argument that assumed frontier capability required keeping weights private.",
