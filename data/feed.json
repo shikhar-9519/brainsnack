@@ -1,6 +1,320 @@
 {
-  "generatedAt": "2026-12-04T10:39:47.697Z",
+  "generatedAt": "2026-12-05T13:08:31.500Z",
   "cards": [
+    {
+      "title": "Buffer.allocUnsafe Skips Zeroing — Old Heap Data Can Leak Out",
+      "summary": "`Buffer.allocUnsafe` skips memory zeroing for speed, but the bytes it hands you may contain leftover heap data — writing only part of the buffer before sending it over the network can expose that stale content to callers.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "node",
+        "buffers",
+        "security",
+        "memory"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "`Buffer.alloc(n)` fills every byte with zero before returning, while `Buffer.allocUnsafe(n)` returns whatever memory the allocator happened to find. That memory may hold bytes from an earlier operation in the same process — a previous request body, a decoded JWT, anything. The performance difference is real but small; the risk is real and invisible. The safe rule: use `allocUnsafe` only when you will immediately overwrite every byte yourself.",
+      "code": "// allocUnsafe: uninitialized — bytes are whatever was in heap before\nconst unsafe = Buffer.allocUnsafe(16);\nconsole.log(unsafe); // <Buffer ?? ?? ...> — unpredictable\n\n// alloc: every byte is zeroed\nconst safe = Buffer.alloc(16);\nconsole.log(safe); // <Buffer 00 00 00 00 ...>\n\n// allocUnsafe is fine when you fill it completely right away\nconst buf = Buffer.allocUnsafe(4);\nbuf.writeUInt32BE(0xdeadbeef, 0); // fully overwritten — no leak risk",
+      "id": "9c5a3a9ec830",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "Binary Floats Can't Represent 0.1 Exactly — Use Decimal for Money",
+      "summary": "Python's `float` stores values as the nearest 64-bit binary approximation, so `0.1 + 0.1 + 0.1` is not exactly `0.3` — `decimal.Decimal` stores numbers in base-10 and keeps arithmetic exact within a configurable precision.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "floating-point",
+        "decimal",
+        "precision"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "IEEE 754 doubles represent numbers as sums of negative powers of two, and most decimal fractions — including 0.1 — have no exact binary form. Each literal is quietly rounded to the nearest representable value, and rounding errors compound across operations. `decimal.Decimal` avoids this by working in base-10, so `Decimal('0.1') * 3` equals `Decimal('0.3')` exactly. Always pass decimal strings to the constructor, not float literals, or you import the imprecision you're trying to avoid.",
+      "code": "# Float arithmetic — looks right, isn't\ntotal = 0.1 + 0.1 + 0.1\nprint(total)           # 0.30000000000000004\nprint(total == 0.3)    # False\n\nfrom decimal import Decimal\ntotal = Decimal(\"0.1\") + Decimal(\"0.1\") + Decimal(\"0.1\")\nprint(total)           # 0.3\nprint(total == Decimal(\"0.3\"))  # True\n\n# Pitfall: Decimal(0.1) inherits float imprecision\nprint(Decimal(0.1))    # 0.1000000000000000055511151231257827021181583404541015625",
+      "id": "33fcc453e036",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "Optional.orElse Always Evaluates Its Argument — orElseGet Is Lazy",
+      "summary": "`orElse(value)` receives an already-computed value, so the expression is evaluated whether or not the Optional is empty; `orElseGet(supplier)` takes a lambda that only runs when the Optional is absent.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "java",
+        "optional",
+        "lazy-evaluation"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "`Optional.orElse(x)` is a regular method call — Java evaluates `x` before passing it in, the same way any argument is evaluated. If that expression hits the database or constructs a heavy object, you pay the cost on every call regardless of whether the Optional holds a value. `orElseGet(() -> expensiveCall())` hands the runtime a supplier it invokes only on the absent path. The difference is invisible with constant fallbacks, which is why it's easy to forget.",
+      "code": "Optional<String> opt = Optional.of(\"cached\");\n\n// getFromDb() runs even though opt is present\nString a = opt.orElse(getFromDb());\n\n// supplier is skipped because opt is present\nString b = opt.orElseGet(() -> getFromDb());\n\n// Also applies to orElseThrow with a computed message:\nString c = opt.orElseThrow(() -> new NotFoundException(buildMsg()));",
+      "id": "dcfc1afba19b",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "A Nil Concrete Pointer Assigned to an Interface Is Not a Nil Interface",
+      "summary": "A Go interface value holds two fields — a concrete type and a pointer to the value — so assigning a nil pointer of a concrete type to an interface produces a non-nil interface, and `== nil` returns false even though the underlying pointer is nil.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "interfaces",
+        "nil",
+        "debugging"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "When you check `err == nil`, Go is comparing the entire interface pair, not just the value slot. If a function declares its return type as `error` but internally creates a `*MyError` variable, sets it to nil, and returns it, the returned interface holds `(type=*MyError, value=nil)` — the type field is set, so the interface is not nil. This is why functions that return an interface type (like `error`) should return the untyped `nil` literal directly, not a typed nil variable.",
+      "code": "type MyError struct{ msg string }\nfunc (e *MyError) Error() string { return e.msg }\n\nfunc mayFail() error {\n\tvar err *MyError = nil\n\treturn err  // non-nil interface: (type=*MyError, value=nil)\n}\n\nfunc main() {\n\terr := mayFail()\n\tfmt.Println(err == nil)  // false\n\tfmt.Println(err)         // <nil> — the value prints as nil, but the interface isn't\n}",
+      "id": "ba92410b5797",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "Idempotency Keys Let Clients Retry Mutations Without Double-Processing",
+      "summary": "An idempotency key is a client-generated token stored alongside a mutation's result so that retrying the same request returns the cached outcome instead of executing the operation a second time.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "system-design",
+        "idempotency",
+        "reliability",
+        "api-design"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "When a POST request times out, the client can't tell if the server processed it or dropped it. Retrying without a guard can charge a card twice, create two orders, or send two emails. The client generates a unique key per *logical operation* (not per retry attempt) and includes it in a request header. The server inserts the key and result atomically on first execution and returns the stored result on any duplicate — the second request never touches business logic. Stripe, Braintree, and most payment APIs require this pattern.",
+      "code": "-- Server stores key + serialized response on first execution\nINSERT INTO idempotency_keys (key, response, created_at)\nVALUES ($1, $2, now())\nON CONFLICT (key) DO NOTHING;\n\n-- Then unconditionally return whatever is stored for that key\nSELECT response\nFROM   idempotency_keys\nWHERE  key = $1;\n\n-- Index and TTL cleanup keep the table from growing forever\nCREATE INDEX ON idempotency_keys (created_at);\nDELETE FROM idempotency_keys WHERE created_at < now() - INTERVAL '24 hours';",
+      "id": "e56edafb3f32",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "Replication Lag Means a Read Replica May Not Show Your Own Write",
+      "summary": "Because replicas apply writes asynchronously, routing a read to a replica immediately after a write can return stale data — the standard fix is to track the primary's log position at write time and either wait for the replica to catch up or fall back to the primary.",
+      "estimatedReadSeconds": 105,
+      "difficulty": "beginner",
+      "tags": [
+        "system-design",
+        "replication",
+        "consistency",
+        "databases"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Primary-replica setups copy writes over a replication stream with a lag that is normally a few milliseconds but can spike under load. If your app always reads from replicas to offload the primary, users may submit a form, get redirected, and see the old data — because the replica hasn't applied the write yet. Storing the primary's WAL position (or binlog coordinates) in the user's session lets the read path check whether the replica is current before trusting it. If not, fall back to the primary for that one query.",
+      "code": "# After a write, capture where the primary's log is now\ndef update_profile(user_id, data):\n    primary.execute(\"UPDATE users SET bio = %s WHERE id = %s\", (data, user_id))\n    session[\"min_lsn\"] = primary.scalar(\"SELECT pg_current_wal_lsn()\")\n\n# On reads, only use the replica if it has caught up\ndef get_profile(user_id):\n    min_lsn = session.get(\"min_lsn\")\n    if min_lsn and replica_lsn() >= min_lsn:\n        return replica.query(\"SELECT * FROM users WHERE id = %s\", (user_id,))\n    return primary.query(\"SELECT * FROM users WHERE id = %s\", (user_id,))",
+      "id": "82f69d423989",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "Your search component fires an API call on every keystroke. When the user types quickly, the displayed results sometimes match an earlier keystroke instead of the latest one. What's going on?",
+      "summary": "Tests whether the candidate understands race conditions in asynchronous effects and knows at least one mitigation strategy.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "async",
+        "useeffect",
+        "race-conditions"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "Each keystroke dispatches a fetch request. If the response for \"re\" arrives after the response for \"rea\" — because network latency varies per request — the later-arriving but older response overwrites the correct one. The fix is to discard stale responses. In a useEffect, the cleanup function can set a boolean flag that the fetch callback checks before calling setState. An AbortController is better: it cancels the in-flight HTTP request entirely, freeing the connection for the next one. Libraries like React Query or SWR handle this automatically by tracking which request is \"current.\" The core insight is that out-of-order resolution is normal whenever you have concurrent async operations — your code must decide which result wins.",
+      "followUps": [
+        "How does AbortController differ from just ignoring the stale response with a boolean flag?",
+        "If you debounce the input by 300 ms, does that eliminate the race condition entirely?",
+        "How would you write an automated test that reliably reproduces this scenario?"
+      ],
+      "id": "a523a96fa687",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "Module A imports a name from module B, and module B imports a name from module A. Sometimes it works fine; other times you get an AttributeError on the imported name. What determines the outcome?",
+      "summary": "Tests whether the candidate understands how Python's import machinery handles circular dependencies through partially initialized modules.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "imports",
+        "modules"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": true,
+      "body": "When Python first imports a module, it creates the module object and adds it to sys.modules before executing the module's body. If module A is partway through execution and triggers an import of module B, Python finds A already in sys.modules — but A's body hasn't finished, so names defined after the import statement don't exist on the module object yet. If B does `from A import x` and x is defined below A's import of B, it fails because x hasn't been assigned. Whether the cycle breaks depends on import order: whichever module is imported first becomes the partially initialized one when the cycle closes. Common fixes are moving the import inside the function that needs the name (so lookup happens at call time, not import time), using `import A` instead of `from A import x` so attribute lookup is deferred, or restructuring to break the cycle entirely.",
+      "followUps": [
+        "Why does `import A` survive a circular import when `from A import x` does not?",
+        "How would you restructure the code to eliminate the circular dependency without just hiding it inside a function?",
+        "If you move the import inside a function, what are the performance implications on a hot path?"
+      ],
+      "id": "c539ad1f2f53",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "Your service reads from a database replica for fast queries, but users sometimes can't see a record they just created. What's happening, and what are your options?",
+      "summary": "Tests understanding of replication lag and read-after-write consistency strategies in a replicated database setup.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "intermediate",
+      "tags": [
+        "system-design",
+        "databases",
+        "replication"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "The write goes to the primary database, but the subsequent read hits a replica that hasn't received the update yet — this is replication lag. The gap is usually milliseconds but can spike to seconds under load or during schema changes. The most common fix is read-your-own-writes: route reads that follow a user's own recent write to the primary, while everything else stays on replicas. You can implement this by tracking the user's last write timestamp in a session or cookie and comparing it to the replica's known replication position. Another approach is semi-synchronous replication, where the primary waits for at least one replica to acknowledge the write before responding to the client, but this adds latency to every write. The right choice depends on how much consistency the feature demands versus how much read throughput you need from replicas.",
+      "followUps": [
+        "A user creates a record and shares the link with a coworker who also can't see it. Does read-your-own-writes solve that case?",
+        "What happens to write availability if you require synchronous replication and the replica goes down?",
+        "How would you implement read-your-own-writes at the application layer without always falling back to the primary?"
+      ],
+      "id": "dc6fb57d7fb6",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "map Passes Index to parseInt",
+      "summary": "Array.prototype.map passes three arguments to its callback — element, index, and the array — so parseInt receives the index as its radix parameter, producing unexpected NaN values.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "javascript",
+        "arrays",
+        "parseint",
+        "callbacks"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "console.log(['1', '2', '3'].map(parseInt));",
+      "options": [
+        {
+          "label": "[ 1, 2, 3 ]"
+        },
+        {
+          "label": "[ NaN, NaN, NaN ]"
+        },
+        {
+          "label": "[ 1, NaN, NaN ]"
+        },
+        {
+          "label": "[ '1', '2', '3' ]"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Array.prototype.map calls its callback with three arguments: (element, index, array). parseInt accepts two: (string, radix). So the calls become parseInt('1', 0), parseInt('2', 1), and parseInt('3', 2). Radix 0 defaults to base 10, radix 1 is invalid, and '3' is not a valid digit in base 2 — producing 1, NaN, NaN.",
+      "id": "0a50ae38f3e0",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "String + Mixes Arithmetic and Concatenation",
+      "summary": "Java's + operator evaluates left to right, so when a string operand appears, only subsequent additions become concatenation — earlier additions remain arithmetic.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "java",
+        "strings",
+        "operators"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(1 + 2 + \"3\");\n        System.out.println(\"1\" + 2 + 3);\n    }\n}",
+      "options": [
+        {
+          "label": "33\n123"
+        },
+        {
+          "label": "123\n123"
+        },
+        {
+          "label": "33\n15"
+        },
+        {
+          "label": "6\n123"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Java evaluates the + operator left to right with no special precedence for string concatenation versus arithmetic. In 1 + 2 + \"3\", the first + performs integer addition (3), then 3 + \"3\" triggers string concatenation (\"33\"). In \"1\" + 2 + 3, the first + sees a String operand so it concatenates to \"12\", and the second + continues concatenating to \"123\".",
+      "id": "9482a12aa1d1",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "Generators Exhaust After One Pass",
+      "summary": "A generator object in Python is single-use: once you've iterated through it, calling list() again yields an empty list because the iterator is exhausted.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "generators",
+        "iterators"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "g = (x for x in range(3))\nprint(list(g))\nprint(list(g))",
+      "options": [
+        {
+          "label": "[0, 1, 2]\n[0, 1, 2]"
+        },
+        {
+          "label": "[]\n[]"
+        },
+        {
+          "label": "StopIteration"
+        },
+        {
+          "label": "[0, 1, 2]\n[]"
+        }
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "A generator expression creates a single-use iterator, not a reusable collection. The first list(g) consumes every yielded value and returns [0, 1, 2]. After that, the generator's internal state is exhausted — it has already raised StopIteration internally. Calling list(g) again finds no remaining items and returns an empty list. Use a list comprehension if you need to iterate multiple times.",
+      "id": "0f8e532ef642",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
+    {
+      "title": "A nil Slice Is Not an Empty Slice",
+      "summary": "In Go, var s []int produces a nil slice while []int{} produces a non-nil empty slice; both have length zero but compare differently to nil.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "slices",
+        "nil",
+        "zero-values"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var a []int\n    b := []int{}\n    fmt.Println(a == nil, b == nil)\n    fmt.Println(len(a), len(b))\n}",
+      "options": [
+        {
+          "label": "true true\n0 0"
+        },
+        {
+          "label": "true false\n0 0"
+        },
+        {
+          "label": "false false\n0 0"
+        },
+        {
+          "label": "true false\npanic"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The zero value of a slice type in Go is nil. var a []int declares a nil slice with no allocation and no underlying data pointer. The composite literal []int{} initializes a distinct, non-nil slice header with length and capacity zero. Both behave identically with len, cap, append, and range, but only the nil slice compares equal to nil. This matters most when marshalling to JSON: a nil slice becomes null while an empty slice becomes [].",
+      "id": "5940347db6c0",
+      "publishedAt": "2026-12-05T10:30:06.281Z"
+    },
     {
       "title": "AI Code Looks Better in Review but Takes 200% Longer — Faros AI Finally Measured the Gap",
       "summary": "Across thousands of teams, Faros AI found developers consistently rate AI-generated code as higher quality during review while simultaneously spending double the time reviewing it and tripling incident rates. The divergence suggests line-by-line diff review — a process designed around human error patterns — systematically misses the failure modes AI code actually produces, like plausible-looking logic that breaks at integration boundaries.",
