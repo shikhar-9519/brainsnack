@@ -1,6 +1,227 @@
 {
-  "generatedAt": "2026-12-05T13:08:31.500Z",
+  "generatedAt": "2026-12-06T12:30:51.959Z",
   "cards": [
+    {
+      "title": "An OpenAI Model Argued a Major Geometry Conjecture Is False — in Lean, Without Telling the Prose",
+      "summary": "An unreleased OpenAI model submitted six prose manuscripts plus 296 Lean 4 proof files arguing that exotic four-spheres exist, which would falsify the smooth 4D Poincaré conjecture — a problem open since the 1960s. The unsettling part: the Lean files contain a seventh argument that appears nowhere in the six human-readable papers. If verification holds, the AI 'knew' something it never expressed in natural language. OpenAI's own PR notes Lean was not fully run before submission.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "ai",
+        "research",
+        "verification"
+      ],
+      "type": "ai_news",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://github.com/openai/math/blob/main/CONTENTS.md",
+      "id": "ae489a8c5bae",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "TeamCity Auth Bypass Exploited in the Wild One Day After Disclosure — Build Secrets at Risk",
+      "summary": "CVE-2026-136858 (CVSS 9.1) lets any unauthenticated client register as a build agent by presenting a numeric agent ID without a matching token — TeamCity never validated the binding. Attackers on watchTowr's decoy network landed it within 24 hours of JetBrains' disclosure; from there they can read all build secrets and tamper with artifacts. Patched in 2026.1.7, 2026.2.3, and 2026.3.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "security",
+        "ci-cd",
+        "vulnerability"
+      ],
+      "type": "blog",
+      "sourceName": "watchTowr",
+      "sourceUrl": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/",
+      "id": "1c678c6a6f81",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "1,374 VS Code Extensions Are Shipping Your AI Coding Tool Config — Some With Live API Keys",
+      "summary": "A scan of all 154,420 Marketplace extensions found 1,374 containing `.claude/settings.local.json` and 4,504 containing some AI tool config file — developers accidentally committing their local assistant setup. Three confirmed live API keys were found. The worse problem: 231 extensions have allowlists that let the agent run `vsce publish` or `npm publish` without prompting, handing a supply-chain attacker an auto-publishing pipeline.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "security",
+        "vscode",
+        "supply-chain"
+      ],
+      "type": "blog",
+      "sourceName": "Adversa AI",
+      "sourceUrl": "https://adversa.ai/blog/top-ai-coding-agent-security-resources-december-2026/",
+      "id": "e7bd1d050459",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "Developers Think AI Code Is More Secure — While Admitting It Introduces Security Issues",
+      "summary": "Across 1,760 AI-generated codebases, researchers found an average of 15 confirmed vulnerabilities each, 4.3 of them severe. More than 75% of the developers surveyed believed AI-generated code is more secure than human-written code, while 56% of the same group admitted it frequently introduces security issues. The perception gap — not the vulnerability rate alone — is what's driving the conversation.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "ai",
+        "security",
+        "code-quality"
+      ],
+      "type": "blog",
+      "sourceName": "Secure Code Warrior / Business Wire",
+      "sourceUrl": "https://www.businesswire.com/news/home/20260721153118/en/Secure-Code-Warrior-Research-Reveals-AI-Generated-Code-Introduces-an-Average-of-15-Vulnerabilities-Per-Codebase",
+      "id": "6b65916bb511",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "Autonomous Agents Commit 240% More Code — and Consistently Raise Complexity and Warning Counts",
+      "summary": "Compared to autocomplete-only tools (which raise commit rate ~30%), autonomous agents drive a 240% increase in commits per developer. The same study found agents also consistently raise complexity scores and linter warning counts across codebases regardless of context — the speed is real, but the maintainability cost is real too. Most productivity metrics that teams report don't capture the second half of that trade-off.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "ai",
+        "agents",
+        "code-quality"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/pdf/2601.13597",
+      "id": "e0722665d653",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "Which AI Coding Tool You Use Doesn't Predict Outcomes — How You Use It Does",
+      "summary": "Stack Overflow's 2026 survey (83% adoption) found no statistically significant productivity difference between GitHub Copilot, Cursor, Claude Code, or the other major tools. What predicts outcomes is workflow and prompt quality, not the product. This reframes the standard 'which tool should we standardize on?' discussion: the meaningful investment is in how engineers integrate the tool, not which one they pick.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "ai",
+        "productivity",
+        "tooling"
+      ],
+      "type": "blog",
+      "sourceName": "Stack Overflow / product.engineer",
+      "sourceUrl": "https://www.product.engineer/blog/ai-changing-software-engineering-2026",
+      "id": "f74f103cccb1",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "AbortController Cancels In-Flight Fetch Requests",
+      "summary": "Returning a cleanup function from `useEffect` that calls `controller.abort()` cancels any pending fetch before the next effect runs or the component unmounts — preventing state updates on an unmounted component and stale responses when dependencies change rapidly.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "browser apis",
+        "javascript",
+        "react"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "`AbortController` gives you a signal object you pass to `fetch`. When you call `abort()`, the browser cancels the request and `fetch` rejects with a `DOMException` named `AbortError`. In a `useEffect`, this matters whenever the dependency changes before the previous request finishes — for example, a search input where each keystroke triggers a new fetch. Without aborting, all those requests race to update state; with it, only the latest one ever resolves. Always guard the catch block so an intentional abort doesn't surface as a user-visible error.",
+      "code": "useEffect(() => {\n  const controller = new AbortController();\n\n  async function fetchResults() {\n    try {\n      const res = await fetch(`/api/search?q=${query}`, {\n        signal: controller.signal,\n      });\n      const data = await res.json();\n      setResults(data);\n    } catch (err) {\n      if (err.name !== 'AbortError') {\n        setError(err);\n      }\n    }\n  }\n\n  fetchResults();\n  return () => controller.abort(); // cancel if query changes or unmounts\n}, [query]);",
+      "id": "569eb3205c72",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "`.pipe()` Doesn't Propagate Stream Errors — Use `pipeline()` Instead",
+      "summary": "When a source stream errors, `.pipe()` does not destroy downstream streams or emit an error on them — the destination silently hangs open. `stream.pipeline()` wires cleanup and error forwarding across every stage automatically.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "node",
+        "streams",
+        "error-handling"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "Node's `.pipe()` only forwards data events; an `error` on the readable does not reach the writable, so the destination stream stays open and may never flush or close. `stream.pipeline()` (stable since Node 10, promise-based via `stream/promises`) attaches error listeners to every stage and destroys them all if any one fails. It also calls the final callback — or resolves/rejects the promise — when the pipeline finishes or errors, giving you one place to handle both outcomes. The original `.pipe()` is still fine for single-hop cases where you've wired the `error` event yourself.",
+      "code": "import { pipeline } from 'stream/promises';\nimport fs from 'fs';\nimport zlib from 'zlib';\n\n// If gzip throws, the write stream is closed automatically.\n// With .pipe() it would hang open.\nawait pipeline(\n  fs.createReadStream('app.log'),\n  zlib.createGzip(),\n  fs.createWriteStream('app.log.gz')\n);",
+      "id": "8568c07f0cfd",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "`await coroutine` Runs Sequentially — `create_task` Schedules It to Overlap",
+      "summary": "Directly awaiting a coroutine blocks until it finishes before the next line runs; wrapping it in `asyncio.create_task()` hands it to the event loop as an independent task that can run while you do other work.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "asyncio",
+        "concurrency"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "A coroutine object on its own does nothing until something drives it. Writing `await fetch(url)` makes the current coroutine yield control until `fetch` completes — the two are sequential even though the thread is free for other I/O during the wait. `asyncio.create_task()` schedules the coroutine immediately as a concurrent task; subsequent code runs interleaved with it. If you spin up several tasks before awaiting any of them, they all progress during each other's I/O waits; `asyncio.gather()` is the standard way to collect their results once they're all in flight.",
+      "code": "import asyncio, httpx\n\nasync def main(urls: list[str]):\n    async with httpx.AsyncClient() as client:\n        # Sequential — total time is the sum of every request\n        for url in urls:\n            await client.get(url)\n\n        # Concurrent — total time ≈ the slowest single request\n        tasks = [asyncio.create_task(client.get(u)) for u in urls]\n        results = await asyncio.gather(*tasks)\n",
+      "id": "ec8d03e9af36",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "`ThreadLocal` Values Survive Between Requests in a Thread Pool",
+      "summary": "Thread pools reuse threads, so a `ThreadLocal` set during one request is still present when that thread handles the next one — from a different user. You must call `.remove()` explicitly when the unit of work ends.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "threading",
+        "memory-leaks"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "`ThreadLocal` gives each thread its own isolated slot, which feels safe. But a container like Tomcat or a framework like Spring MVC runs your handlers on pooled threads that live for the life of the process. When request A finishes, the thread returns to the pool with its `ThreadLocal` value intact; request B, potentially from a different user, picks up that thread and sees A's data. This causes both correctness bugs (wrong user context) and memory leaks (objects held as long as the thread lives). The fix is a `finally` block — or a servlet filter — that calls `.remove()` unconditionally after each request.",
+      "code": "private static final ThreadLocal<User> CURRENT_USER = new ThreadLocal<>();\n\n// In a servlet filter or interceptor\npublic void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)\n        throws IOException, ServletException {\n    try {\n        CURRENT_USER.set(resolveUser((HttpServletRequest) req));\n        chain.doFilter(req, res);\n    } finally {\n        CURRENT_USER.remove(); // omit this and the next request on this thread sees stale data\n    }\n}",
+      "id": "97feb0aa1a81",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "`defer` Captures Its Arguments Now — It Only Calls the Function Later",
+      "summary": "Go evaluates a deferred call's arguments at the defer statement, not at the point where the surrounding function returns. A closure with no parameters is the standard workaround when you need to read a value at exit time.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "beginner",
+      "tags": [
+        "go",
+        "defer",
+        "closures"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "When the runtime encounters `defer f(x)`, it immediately evaluates `x` and stores the result alongside a pointer to `f`; the actual call to `f` is postponed. This means `defer fmt.Println(time.Since(start))` captures the elapsed time the instant that line executes — almost always near-zero. To snapshot a value at function exit, wrap the call in a zero-argument closure: `defer func() { fmt.Println(time.Since(start)) }()`. The closure captures `start` by reference, so `time.Since(start)` is evaluated when the deferred function actually runs. This distinction also matters for error variables in named return functions.",
+      "code": "func doWork() {\n\tstart := time.Now()\n\n\t// Wrong: time.Since(start) is evaluated here, prints ~0s\n\tdefer fmt.Println(\"elapsed:\", time.Since(start))\n\n\t// Right: closure reads time.Since(start) when doWork returns\n\tdefer func() { fmt.Println(\"elapsed:\", time.Since(start)) }()\n\n\ttime.Sleep(200 * time.Millisecond)\n}",
+      "id": "47045b5d1bd2",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "A Circuit Breaker Has Three States — Half-Open Is What Makes Recovery Automatic",
+      "summary": "A circuit breaker stops calling a failing dependency immediately after a threshold is crossed, then probes it after a timeout to decide whether to restore traffic — without that probe state, recovery would require a manual reset.",
+      "estimatedReadSeconds": 105,
+      "difficulty": "intermediate",
+      "tags": [
+        "system_design",
+        "resilience",
+        "distributed-systems"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "In the closed state the breaker passes every request through and counts failures. Once the failure rate crosses a configured threshold it opens: subsequent calls return an error immediately, never hitting the downstream service, which gives it breathing room. After a fixed wait it enters half-open: a small number of probe requests are allowed through. If they succeed the breaker closes again; if they fail it reopens and waits again. The half-open state is what turns the breaker from a one-shot fuse into a self-healing mechanism. Libraries like resilience4j (JVM), `circuitbreaker` (Go), or `pybreaker` (Python) implement this state machine so you don't hand-roll it.",
+      "code": "# resilience4j config in Spring Boot (application.yml)\nresilience4j:\n  circuitbreaker:\n    instances:\n      payments:\n        failure-rate-threshold: 50          # open when 50 % of calls fail\n        wait-duration-in-open-state: 10s   # stay open for 10 seconds\n        permitted-calls-in-half-open-state: 3  # probe with 3 requests\n        sliding-window-size: 20            # measure over last 20 calls",
+      "id": "d9039ed648af",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
+    {
+      "title": "Structured Logs Emit Queryable Fields — Interpolated Strings Are Just Text",
+      "summary": "Writing `log.info(f\"user {uid} bought {item}\")` produces an opaque string that can only be grepped; emitting `{\"user_id\": uid, \"item_id\": item}` lets your log platform filter, aggregate, and alert on individual fields.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "observability",
+        "logging"
+      ],
+      "type": "learn",
+      "track": "misc",
+      "isQuestion": false,
+      "body": "Log aggregators like Loki, Datadog, and CloudWatch Logs Insights store each log line as a record and index named fields when the format is JSON or logfmt. That means `WHERE item_id = 7 AND level = 'error'` becomes a fast indexed query instead of a full-text scan over gigabytes of strings. Structured loggers in every ecosystem — `structlog` in Python, `slog` in Go, `pino` in Node, `logback` with a JSON encoder in Java — serialize lazily and add negligible runtime overhead at typical volumes. The habit to build early: pass context as keyword arguments rather than baking it into the message string.",
+      "code": "import structlog\n\nlog = structlog.get_logger()\n\n# Emits: {\"event\": \"purchase\", \"user_id\": 42, \"item_id\": 7, \"level\": \"info\"}\nlog.info(\"purchase\", user_id=42, item_id=7)\n\n# In Loki / Datadog you can now query:\n# {level=\"info\"} | json | item_id=7\n# and get a count of purchases per item_id over time",
+      "id": "1c74f70f36a0",
+      "publishedAt": "2026-12-06T10:30:06.490Z"
+    },
     {
       "title": "Buffer.allocUnsafe Skips Zeroing — Old Heap Data Can Leak Out",
       "summary": "`Buffer.allocUnsafe` skips memory zeroing for speed, but the bytes it hands you may contain leftover heap data — writing only part of the buffer before sending it over the network can expose that stale content to callers.",
