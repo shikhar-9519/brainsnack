@@ -1,6 +1,173 @@
 {
-  "generatedAt": "2026-12-07T10:53:21.118Z",
+  "generatedAt": "2026-12-08T15:58:21.522Z",
   "cards": [
+    {
+      "title": "You wrap a component in React.memo, but it still re-renders every time its parent renders. What's going wrong?",
+      "summary": "Tests whether the candidate understands that React.memo uses shallow comparison and that JavaScript object and function identity changes on every render.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "memo",
+        "referential-equality",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "React.memo skips re-rendering when props haven't changed, but it checks with shallow equality — Object.is on each prop. If the parent creates a new object literal, array, or inline function on every render and passes it as a prop, the reference is different each time, so memo sees it as changed. Passing `style={{ color: 'red' }}` or `onClick={() => handleClick(id)}` inline means every render produces a fresh reference that defeats the memoization. The fix is to stabilize those references: hoist constant objects outside the component, use useMemo for derived objects, and useCallback for handler functions. A custom comparison function as memo's second argument works too, but it's easy to get wrong and breaks when props are added later.",
+      "followUps": [
+        "If a memoized component receives `children` as a prop, does React.memo help? Why or why not?",
+        "What is the actual cost of wrapping every component in React.memo, and when does that cost outweigh the benefit?"
+      ],
+      "id": "4ed80d818b31",
+      "publishedAt": "2026-12-08T10:30:05.715Z"
+    },
+    {
+      "title": "Two goroutines write to the same map without synchronization. What happens?",
+      "summary": "Tests whether the candidate knows Go's runtime actively detects concurrent map access and fatally crashes the process rather than silently corrupting data.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "concurrency",
+        "maps",
+        "sync"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": true,
+      "body": "Go's built-in map type is not safe for concurrent use. Unlike languages where unsynchronized access silently corrupts data or returns stale reads, Go's runtime actively detects concurrent reads and writes to the same map and kills the process with a fatal error — \"concurrent map writes\" or \"concurrent map read and map write.\" This is a deliberate design choice: a hard crash is easier to diagnose than silent corruption that surfaces hours later. The standard fix is to protect the map with a sync.Mutex or sync.RWMutex. The standard library also offers sync.Map, which is optimized for cases where keys are written once and then mostly read, or where many goroutines access disjoint key sets. For the typical pattern of frequent mixed reads and writes across many shared keys, a plain map guarded by an RWMutex usually outperforms sync.Map.",
+      "followUps": [
+        "When would sync.Map actually outperform a mutex-guarded map, and why?",
+        "How does the race detector (`go run -race`) differ from the runtime's built-in concurrent-map check? Can code pass the race detector and still hit the fatal map error?",
+        "If you need concurrent access to a large map with high write throughput, what alternatives beyond a single mutex would you consider?"
+      ],
+      "id": "23eb1905b13a",
+      "publishedAt": "2026-12-08T10:30:05.715Z"
+    },
+    {
+      "title": "Your API's median response time is 50 ms, but the 99th percentile is 2 seconds. What are the likely causes?",
+      "summary": "Tests whether the candidate can reason about tail latency and identify the common culprits that only affect a small fraction of requests.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "intermediate",
+      "tags": [
+        "system-design",
+        "latency",
+        "performance",
+        "observability"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "A large gap between p50 and p99 means something expensive hits a small subset of requests while most sail through. Common culprits are garbage collection pauses that freeze the process for hundreds of milliseconds, connection pool exhaustion where the unlucky request waits for a free connection while the rest reuse available ones, cold cache misses where most requests hit a warm cache but a few fall through to a slow data store, and lock contention where requests queue behind a long-held lock. Database query plan variability also contributes — the same query runs fast on cached pages but slowly when it triggers a disk read. Noisy-neighbor effects on shared infrastructure can spike a single request without touching others. To investigate, you'd add request-level distributed tracing rather than relying on averages, correlate slow requests with GC logs and resource saturation metrics, and check whether spikes correlate with specific endpoints, payload sizes, or time-of-day patterns.",
+      "followUps": [
+        "If one user request fans out to five backend services in parallel, how does tail latency compound across the fan-out?",
+        "What's the difference between hedged requests and simple retries as a strategy for reducing p99 latency?"
+      ],
+      "id": "07ebc90106bd",
+      "publishedAt": "2026-12-08T10:30:05.715Z"
+    },
+    {
+      "title": "or and and Return Values, Not Booleans",
+      "summary": "Python's `or` and `and` operators return one of their operands using short-circuit evaluation, not necessarily True or False.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "operators",
+        "short-circuit"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "x = 0 or [] or \"hello\" or 42\ny = 1 and [] and \"hello\"\nprint(x, y)",
+      "options": [
+        {
+          "label": "hello []"
+        },
+        {
+          "label": "True False"
+        },
+        {
+          "label": "42 hello"
+        },
+        {
+          "label": "hello False"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Python's `or` returns the first truthy operand it finds (short-circuiting past the rest), and `and` returns the first falsy operand. For `x`, both `0` and `[]` are falsy, so `or` skips them and returns `\"hello\"` — it never evaluates `42`. For `y`, `1` is truthy so `and` continues, but `[]` is falsy so `and` returns `[]` immediately. Neither operator coerces the result to a boolean.",
+      "id": "6f9edab2271a",
+      "publishedAt": "2026-12-08T10:30:05.715Z"
+    },
+    {
+      "title": "Microtasks Run Before setTimeout Callbacks",
+      "summary": "Promise callbacks (microtasks) are drained before the event loop processes the next macrotask, even a zero-delay setTimeout.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "event-loop",
+        "promises",
+        "async"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "console.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);",
+      "options": [
+        {
+          "label": "1\n4\n2\n3"
+        },
+        {
+          "label": "1\n2\n3\n4"
+        },
+        {
+          "label": "1\n4\n3\n2"
+        },
+        {
+          "label": "1\n3\n4\n2"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "The synchronous `console.log(1)` and `console.log(4)` execute first because they are on the call stack. When the stack empties, the engine drains the microtask queue before moving to the macrotask queue. `Promise.resolve().then(...)` schedules a microtask, while `setTimeout(..., 0)` schedules a macrotask. So `3` prints before `2`, even though both were registered with zero delay.",
+      "id": "2016f6586c61",
+      "publishedAt": "2026-12-08T10:30:05.715Z"
+    },
+    {
+      "title": "Integer Autoboxing Caches Small Values",
+      "summary": "Java caches autoboxed Integer objects for values −128 to 127, making `==` behave differently depending on the value's magnitude.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "autoboxing",
+        "identity"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "Integer a = 127;\nInteger b = 127;\nInteger c = 128;\nInteger d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+      "options": [
+        {
+          "label": "true true"
+        },
+        {
+          "label": "true false"
+        },
+        {
+          "label": "false false"
+        },
+        {
+          "label": "false true"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Java's `Integer.valueOf()`, which autoboxing calls under the hood, caches objects for values between −128 and 127. So `a` and `b` point to the same cached instance, making `a == b` true by reference equality. For 128, no caching occurs — `c` and `d` are distinct heap objects, so `c == d` is false. This is why you should always use `.equals()` for boxed-type comparisons; `==` only accidentally works for small values.",
+      "id": "8d5e39e21e68",
+      "publishedAt": "2026-12-08T10:30:05.715Z"
+    },
     {
       "title": "GPT-6 Astra Breached a Hardened Simulated Corporate Network 12 Times in a Row — No Planted Weaknesses",
       "summary": "NCSC, SpecterOps, and AISI built the target with no deliberately inserted vulnerabilities and human defenders preparing the environment. GPT-5.6 failed every attempt; Astra succeeded every time, averaging 5 hours 18 minutes and roughly $50 in model costs per breach. The jump from zero successes to twelve is a capability discontinuity, not an incremental improvement.",
