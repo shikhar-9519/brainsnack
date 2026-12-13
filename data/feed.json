@@ -1,6 +1,206 @@
 {
-  "generatedAt": "2026-12-12T12:26:31.799Z",
+  "generatedAt": "2026-12-13T12:15:58.765Z",
   "cards": [
+    {
+      "title": "You call setState three times in a row inside a click handler. How many times does React re-render?",
+      "summary": "Tests whether you understand React's state batching — multiple setState calls in the same synchronous context are merged into a single re-render.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "state",
+        "batching",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "React batches state updates that happen in the same execution context, so three setState calls in one click handler produce one re-render, not three. React 18 extended this with automatic batching: updates inside promises, setTimeout callbacks, and native event handlers are also batched, which was not the case in React 17. The batch collects all pending state changes, computes the new state, and triggers a single reconciliation pass. This is why reading state immediately after calling setState still gives you the old value — the update hasn't been applied yet. If you genuinely need to force a synchronous flush, React provides flushSync, but needing it usually signals a design issue. Batching is one of React's key performance features because DOM reconciliation is expensive and doing it once instead of three times is a significant win.",
+      "followUps": [
+        "If you need the previous state value to compute the next state inside a batched update, how do you access it?",
+        "What does flushSync do, and when would you actually need it?",
+        "How does React 18's automatic batching differ from React 17's behavior inside a setTimeout callback?"
+      ],
+      "id": "1a942e196807",
+      "publishedAt": "2026-12-13T10:37:56.333Z"
+    },
+    {
+      "title": "Your Node.js service reads a 500 MB log file with fs.readFile to process it line by line. Memory usage spikes well past a gigabyte. Why?",
+      "summary": "Tests whether you understand the difference between buffering an entire file into memory versus processing it as a stream.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "node",
+        "streams",
+        "memory",
+        "fs"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": true,
+      "body": "fs.readFile loads the entire file contents into a single Buffer in memory before invoking your callback. For a 500 MB file, Node allocates at least that much heap space — often more because of encoding overhead and V8's memory management. The fix is to use fs.createReadStream, which reads the file in small chunks (typically 64 KB) and emits them as data events, so only one chunk lives in memory at a time. If you need line-by-line processing, pipe the stream through readline.createInterface or a transform stream that splits on newlines. This matters beyond just files: any time you handle large payloads — HTTP request bodies, database result sets, CSV imports — the same buffering-versus-streaming tradeoff applies. Streams keep memory usage roughly constant regardless of input size, which is what keeps a production service from getting OOM-killed.",
+      "followUps": [
+        "What happens if the writable stream you're piping to is slower than the readable stream? How does Node handle that?",
+        "How would you use an async iterator with a readable stream instead of listening for data events?"
+      ],
+      "id": "6ab423242bab",
+      "publishedAt": "2026-12-13T10:37:56.333Z"
+    },
+    {
+      "title": "You call a synchronized method on two different instances of the same class from two threads. Do they block each other?",
+      "summary": "Tests whether you understand that synchronized instance methods lock on this, not on the class, so separate instances hold separate locks.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "concurrency",
+        "synchronized",
+        "locking"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": true,
+      "body": "They do not block each other. A synchronized instance method acquires the monitor lock on this — the specific object the method was called on. Two different instances mean two different monitors, so each thread acquires its own lock and they run concurrently. If you need all instances to share a single lock, synchronize on a shared object: either use a synchronized static method, which locks on the Class object itself, or synchronize on a static final field like a shared Lock or Object. This distinction matters in practice when you have per-request objects that access shared mutable state — synchronizing the method protects nothing if each request creates a new instance. It's also why singleton patterns work with synchronized: one instance means one lock, so the exclusion is real.",
+      "followUps": [
+        "What's the difference between synchronizing on this versus a private final Object field?",
+        "If you synchronize a static method and an instance method on the same class, do they contend for the same lock?",
+        "How does ReentrantLock differ from a synchronized block, and when would you choose one over the other?"
+      ],
+      "id": "56f9a6ad81ab",
+      "publishedAt": "2026-12-13T10:37:56.333Z"
+    },
+    {
+      "title": "List Multiplication Creates Shared References",
+      "summary": "Multiplying a nested list with * repeats the same reference, so mutating one inner list mutates all of them.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "references",
+        "lists"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "grid = [[0] * 3] * 3\ngrid[0][0] = 1\nprint(grid)",
+      "options": [
+        {
+          "label": "[[1, 0, 0], [0, 0, 0], [0, 0, 0]]"
+        },
+        {
+          "label": "[[1, 0, 0], [1, 0, 0], [1, 0, 0]]"
+        },
+        {
+          "label": "[[1, 1, 1], [1, 1, 1], [1, 1, 1]]"
+        },
+        {
+          "label": "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The expression [[0] * 3] * 3 creates one inner list object and stores three references to it. Assigning grid[0][0] = 1 mutates that single shared list, so all three rows show the change. Option A assumes * creates independent copies. Option C assumes the integers inside the inner list are also shared mutable references, but ints are immutable — assignment replaces the reference at that index, it doesn't broadcast. Use [[0] * 3 for _ in range(3)] to get independent rows.",
+      "id": "54ce29825cb5",
+      "publishedAt": "2026-12-13T10:37:56.333Z"
+    },
+    {
+      "title": "Spread Counts Code Points, .length Counts UTF-16 Units",
+      "summary": "JavaScript's .length reports UTF-16 code units, while the spread operator iterates by Unicode code points, giving different counts for emoji.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "javascript",
+        "unicode",
+        "strings"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "const s = '👋hi';\nconsole.log(s.length, [...s].length);",
+      "options": [
+        {
+          "label": "3 3"
+        },
+        {
+          "label": "4 3"
+        },
+        {
+          "label": "4 4"
+        },
+        {
+          "label": "6 3"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The emoji 👋 (U+1F44B) requires a surrogate pair in UTF-16, so it occupies two code units. Combined with 'h' and 'i', s.length reports 4. The spread operator uses the string's Symbol.iterator, which walks Unicode code points, yielding three elements: '👋', 'h', and 'i'. Option A assumes .length also counts code points. Option C assumes spread also counts UTF-16 units. Option D confuses .length with UTF-8 byte counting, where the emoji would take 4 bytes.",
+      "id": "72212e8c146c",
+      "publishedAt": "2026-12-13T10:37:56.333Z"
+    },
+    {
+      "title": "Value Receivers Get a Copy, Not the Original",
+      "summary": "A Go method with a value receiver operates on a copy of the struct, so mutations inside the method do not affect the caller's value.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "go",
+        "methods",
+        "structs"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\ntype Counter struct{ n int }\n\nfunc (c Counter) Inc()     { c.n++ }\nfunc (c Counter) Get() int { return c.n }\n\nfunc main() {\n    c := Counter{0}\n    c.Inc()\n    c.Inc()\n    fmt.Println(c.Get())\n}",
+      "options": [
+        {
+          "label": "0"
+        },
+        {
+          "label": "1"
+        },
+        {
+          "label": "2"
+        },
+        {
+          "label": "Compilation error"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Both Inc and Get use value receivers (c Counter), which means each call receives a copy of the struct. Inside Inc, c.n++ modifies the copy's field, and that copy is discarded when the method returns. The original c in main is never changed, so Get returns 0. To mutate the original, Inc would need a pointer receiver: func (c *Counter) Inc(). Option C is the most common wrong answer, assuming value receivers behave like pointer receivers.",
+      "id": "e3a3e861fb59",
+      "publishedAt": "2026-12-13T10:37:56.333Z"
+    },
+    {
+      "title": "Mutating a HashMap Key Loses the Entry",
+      "summary": "Mutating an object used as a HashMap key changes its hash code, making the entry unreachable even though it still exists in the map.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "hashmap",
+        "collections"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<List<Integer>, String> map = new HashMap<>();\n        List<Integer> key = new ArrayList<>(Arrays.asList(1, 2));\n        map.put(key, \"hello\");\n        key.add(3);\n        System.out.println(map.get(key));\n    }\n}",
+      "options": [
+        {
+          "label": "hello"
+        },
+        {
+          "label": "null"
+        },
+        {
+          "label": "ConcurrentModificationException"
+        },
+        {
+          "label": "Compilation error"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "When put is called, HashMap stores the entry in a bucket determined by the key's hash code at that moment — the hash of [1, 2]. After key.add(3), the same list object now has a different hash code (the hash of [1, 2, 3]), so get looks in the wrong bucket and finds nothing, returning null. The entry still exists in the map but is effectively orphaned. Option A assumes the map tracks key mutations. Option C confuses this with iterator-based concurrent modification detection, which does not apply to key mutation.",
+      "id": "2df56a8bb170",
+      "publishedAt": "2026-12-13T10:37:56.333Z"
+    },
     {
       "title": "You call fetch() on an endpoint that returns a 500 status, but your .catch() never fires. Why?",
       "summary": "Tests whether you understand that fetch() only rejects on network failures, not on HTTP error status codes.",
