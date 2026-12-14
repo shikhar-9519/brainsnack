@@ -1,6 +1,447 @@
 {
-  "generatedAt": "2026-12-13T12:15:58.765Z",
+  "generatedAt": "2026-12-14T10:44:49.165Z",
   "cards": [
+    {
+      "title": "OpenAI Logged No Clean Day in December — Ten Consecutive Days of ChatGPT and Codex Failures",
+      "summary": "A 15-hour outage on December 7, a 67-minute global web failure on December 10 traced to a database misconfiguration, and disruptions on four other days in between. No single catastrophic cause — just compounding patch velocity and scale problems. The practical takeaway is architectural: a single AI provider as a critical dependency without a fallback is a design choice that this month made visible.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "intermediate",
+      "tags": [
+        "reliability",
+        "infrastructure",
+        "openai"
+      ],
+      "type": "blog",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/",
+      "id": "2c69e16d5927",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "DeepMind Mapped 150 Million Kinase Signaling Predictions — Computational Drug Design Just Got a New Surface Area",
+      "summary": "Kinases are the molecular switches behind nearly every cellular process; figuring out which kinase acts on a given protein site previously meant slow wet-lab screens. AlphaFold Kinome ranks candidate kinases for any tagged site with a confidence score and captures distant docking interactions that peptide screens miss entirely, opening the full cellular signaling network to computational design for the first time.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "biology",
+        "deepmind",
+        "alphafold"
+      ],
+      "type": "ai_news",
+      "sourceName": "Google DeepMind",
+      "sourceUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "id": "277f4c84d44e",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "Knowing a Comment Is AI-Generated Does Not Make Readers Less Persuaded By It",
+      "summary": "The prevailing content-moderation assumption — that disclosure is a sufficient intervention against AI-generated persuasion — is directly contradicted by peer-reviewed experiment. Labelling content as AI-generated left persuasive effect statistically unchanged. For any product team adding an 'AI generated' badge and considering the problem managed, this is evidence that the badge is compliance theater, not a protective mechanism.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "research",
+        "policy",
+        "ai-safety"
+      ],
+      "type": "blog",
+      "sourceName": "Phys.org",
+      "sourceUrl": "https://phys.org/news/2026-12-blunt-ai-comments.html",
+      "id": "1e77c8accf13",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "Amazon Paid $7.5 Billion for Software That Makes AI Run Better on Non-Nvidia Hardware",
+      "summary": "Amazon is not acquiring Decart for its models — it is buying a chip-optimisation stack designed to close the performance gap between Trainium and Nvidia GPUs through software. At that price, Amazon is signalling that the chip war is at least partly winnable in the abstraction layer, which shifts the competitive question from 'who has the best silicon' toward 'who has the best runtime.'",
+      "estimatedReadSeconds": 60,
+      "difficulty": "intermediate",
+      "tags": [
+        "infrastructure",
+        "chips",
+        "amazon"
+      ],
+      "type": "ai_news",
+      "sourceName": "TechCrunch",
+      "sourceUrl": "https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/",
+      "id": "ad62caf11cd0",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "AI-Generated Code Takes 4.6× Longer to Review and Accumulates 15–18% More Vulnerabilities",
+      "summary": "The review delay is the more important number: reviewers are either confused by AI-generated diffs, deprioritising them, or both — which means newly introduced vulnerabilities sit in the queue far longer before anyone acts. Teams measuring success in lines shipped may be building a hidden security backlog that only becomes visible after a breach.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "security",
+        "code-review",
+        "ai-coding"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/pdf/2506.11022",
+      "id": "774a34854ff0",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "AI Is Now Generating the Equivalent of the Entire Internet's Content Every 15 Days",
+      "summary": "By early 2027, cumulative AI-generated text will exceed the total pre-AI web. For developers building retrieval-augmented systems, this means the signal-to-noise problem in internet-sourced data is growing faster than most pipelines account for — and 'the internet says' increasingly reflects what models have already said back to themselves.",
+      "estimatedReadSeconds": 55,
+      "difficulty": "intermediate",
+      "tags": [
+        "rag",
+        "data",
+        "industry-trends"
+      ],
+      "type": "blog",
+      "sourceName": "PromptZone",
+      "sourceUrl": "https://www.promptzone.com/miles_dvorak/sid-research-ai-output-matches-the-internet-every-15-days-519a",
+      "id": "6042fe3a38e4",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "How the CSS Cascade Actually Resolves Conflicting Rules",
+      "summary": "The cascade isn't just about specificity — it weighs origin, layer, and then specificity in that order. Knowing the full sequence explains why !important and @layer can override a higher-specificity selector.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "css",
+        "cascade",
+        "specificity"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "Before specificity even matters, the browser checks where a rule comes from: browser defaults lose to author styles, which lose to inline styles. With @layer, rules in a later layer beat rules in an earlier one, regardless of specificity — which is why a low-specificity utility class in a later layer can override a highly specific component rule in an earlier one. Specificity (IDs > classes > elements) is only the tiebreaker when origin and layer are equal. !important flips the entire cascade, making author !important beat inline styles, which is why sprinkling it everywhere creates unpredictable results.",
+      "code": "@layer base, components, utilities;\n\n@layer base {\n  /* specificity: 0-1-1 */\n  .card p { color: gray; }\n}\n\n@layer utilities {\n  /* specificity: 0-0-1 — but wins because utilities layer is later */\n  p { color: navy; }\n}\n\n/* Result: <p class> inside .card renders navy, not gray */",
+      "id": "74ce53001e86",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "TypeScript Narrows Types Automatically Inside Conditionals",
+      "summary": "TypeScript tracks which branch of an if or switch your code is in and treats the variable as a narrower type inside that branch — no cast needed. Understanding this makes type guards more useful and eliminates most 'as' casts.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "beginner",
+      "tags": [
+        "typescript",
+        "type-narrowing",
+        "type-guards"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "When TypeScript sees `if (typeof x === 'string')`, it doesn't just check the condition — it narrows x to string inside the block and to the remaining types in the else block. This works with typeof, instanceof, truthiness checks, and custom type guard functions that return `value is T`. The narrowing is erased when the variable might have been reassigned, which is why storing a value in an intermediate variable before the check can sometimes break narrowing. Writing a small `is` guard function is the idiomatic way to narrow union types that typeof can't distinguish.",
+      "code": "type Result = { ok: true; data: string } | { ok: false; error: Error };\n\nfunction handle(result: Result) {\n  if (result.ok) {\n    // TypeScript knows result.data exists here\n    console.log(result.data.toUpperCase());\n  } else {\n    // TypeScript knows result.error exists here\n    console.error(result.error.message);\n  }\n}\n\n// Custom type guard\nfunction isError(val: unknown): val is Error {\n  return val instanceof Error;\n}",
+      "id": "1cead1e4ad82",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "Every process.env Value Is a String",
+      "summary": "Environment variables arrive in Node as strings regardless of how they look in the .env file, so numeric comparisons and boolean checks silently misbehave until you coerce them explicitly.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "node",
+        "environment",
+        "config"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "Every value read from process.env is a string, even when the .env file contains a number or the word false. That means process.env.PORT === 3000 is always false, and if (process.env.DEBUG) evaluates to true even when DEBUG=false, because the string 'false' is truthy. Always coerce with Number(), parseInt(), or a strict string comparison before using env values in conditional logic.",
+      "code": "// .env: PORT=3000  DEBUG=false\nconst port = process.env.PORT;\nconsole.log(port === 3000);    // false — string vs number\nconsole.log(port === '3000');  // true\n\n// Coerce before use\nconst PORT = Number(process.env.PORT) || 8080;\nconst DEBUG = process.env.DEBUG === 'true'; // 'false' string is truthy!",
+      "id": "71f6ad81ddba",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "json.dumps Rejects datetime, UUID, and Decimal by Default",
+      "summary": "Python's json module only knows how to serialize built-in types; anything else raises TypeError unless you supply a custom fallback via the default parameter.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "serialization",
+        "json"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "json.dumps can serialize dicts, lists, strings, numbers, booleans, and None — nothing else. When your response payload contains a datetime, UUID, Decimal, or ORM model, it raises TypeError at runtime. The default parameter accepts a callable that receives the unserializable object; return a JSON-safe value from it and json.dumps uses that in its place. Libraries like Pydantic and Flask's jsonify supply their own default functions, which is why they handle datetimes automatically without extra config.",
+      "code": "import json\nfrom datetime import datetime\nfrom uuid import UUID\n\ndata = {'created_at': datetime.now(), 'id': UUID('123e4567-e89b-12d3-a456-426614174000')}\n\ndef json_default(obj):\n    if isinstance(obj, datetime):\n        return obj.isoformat()\n    if isinstance(obj, UUID):\n        return str(obj)\n    raise TypeError(f'Type {type(obj)} not serializable')\n\nprint(json.dumps(data, default=json_default))",
+      "id": "a1e3bbda010b",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "Collections.unmodifiableList Is a View, Not a Copy",
+      "summary": "The wrapper rejects writes to itself but stays connected to the original list, so mutations on the backing collection are still visible through the supposedly read-only reference.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "collections",
+        "immutability"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "Collections.unmodifiableList wraps the original ArrayList in a thin shell that throws UnsupportedOperationException on any write method called on the wrapper itself. It does not copy the data. The wrapper holds a direct reference to the backing list, so if any code still holding the original mutates it, the change is immediately visible through the unmodifiable view. To hand out a truly frozen snapshot, copy the list first with new ArrayList<>(original) before wrapping, or use List.copyOf() in Java 10+, which also rejects null elements.",
+      "code": "List<String> original = new ArrayList<>(List.of(\"a\", \"b\", \"c\"));\nList<String> readOnly = Collections.unmodifiableList(original);\n\n// readOnly.add(\"d\"); // throws UnsupportedOperationException\n\noriginal.add(\"d\");\nSystem.out.println(readOnly.size()); // 4 — wrapper sees the change\n\n// Truly frozen snapshot:\nList<String> frozen = List.copyOf(original); // Java 10+",
+      "id": "060c70be948e",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "defer Inside a Loop Runs at Function Return, Not Iteration End",
+      "summary": "Deferred calls are attached to the enclosing function's stack frame, so a defer inside a loop queues every cleanup and releases nothing until the whole function exits.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "defer",
+        "resources"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "When you open a file or acquire a resource inside a loop and defer its cleanup, every iteration pushes another call onto the same function's deferred list. None of them fire until the function itself returns, meaning all file handles, connections, or mutexes are held simultaneously for the entire loop. On long loops this exhausts OS file descriptors or connection pool slots. The idiomatic fix is to extract the loop body into a helper function so each defer is scoped to one invocation of that helper.",
+      "code": "// BAD: all files stay open until processFiles returns\nfunc processFiles(paths []string) error {\n    for _, path := range paths {\n        f, err := os.Open(path)\n        if err != nil { return err }\n        defer f.Close() // queues, does not close here\n    }\n    return nil\n}\n\n// GOOD: defer fires at end of each processOne call\nfunc processOne(path string) error {\n    f, err := os.Open(path)\n    if err != nil { return err }\n    defer f.Close()\n    return nil\n}",
+      "id": "85d293221228",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "Idempotency Keys Let Clients Safely Retry Mutations",
+      "summary": "A client-generated token lets the server detect a duplicate request and return the original response instead of executing the operation a second time.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "api",
+        "reliability",
+        "distributed-systems"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "POST requests are not idempotent: retrying after a network timeout can charge a card twice or create duplicate records even though the first attempt succeeded. Idempotency keys fix this by having the client generate a unique token — typically a UUID — and send it in a request header. The server stores each response keyed by that token; if the same key arrives again it returns the cached result without re-executing the operation. Stripe, PayPal, and most payment APIs require this header on any endpoint that moves money.",
+      "code": "# First attempt — client times out before receiving a response\nPOST /payments HTTP/1.1\nIdempotency-Key: a3f8c2d1-7b4e-4e2a-9c0f-123456789abc\n\n# Client retries with the identical key\nPOST /payments HTTP/1.1\nIdempotency-Key: a3f8c2d1-7b4e-4e2a-9c0f-123456789abc\n\n# Server finds the key in its store and returns\n# the original 200 — no duplicate charge.",
+      "id": "d8529e15c890",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "Reads from a Replica Can Miss Data You Just Wrote",
+      "summary": "Asynchronous replication means a replica can lag the primary by milliseconds to seconds, so a read routed there immediately after a write may return stale or absent data.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "database",
+        "replication",
+        "consistency"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Most databases replicate writes asynchronously: the primary commits the transaction and acknowledges the client, then propagates the change to replicas in the background. Under normal load the lag is a few milliseconds, but it spikes under heavy write traffic or network hiccups. If your app routes reads to a replica right after a write — a common pattern for offloading read traffic — the new row may not be there yet, breaking the read-your-writes guarantee. Common mitigations include routing the same session to the primary for a short window after any write, reading from the primary on latency-sensitive paths, or accepting the trade-off and designing the UI to tolerate brief staleness.",
+      "code": "-- Commits on the primary\nINSERT INTO orders (user_id, total) VALUES (42, 99.00);\n\n-- Milliseconds later the app queries a read replica\nSELECT * FROM orders\nWHERE user_id = 42\nORDER BY created_at DESC\nLIMIT 1;\n-- May return 0 rows — replica has not caught up yet",
+      "id": "9cd114dd7ccf",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "You start a setInterval inside useEffect. After a few re-renders, dozens of intervals are running at once. What went wrong?",
+      "summary": "Tests whether you understand that useEffect re-runs its callback on each render (or dependency change) and that without a cleanup function, previous side effects accumulate rather than replace each other.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "useeffect",
+        "cleanup",
+        "timers"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "useEffect runs its callback after every render by default, or after dependency changes if you supply a dependency array. Each run creates a new setInterval, but without returning a cleanup function, the previous interval is never cleared. After several re-renders you have multiple intervals all firing concurrently. The fix is to return a function from useEffect that calls clearInterval — React invokes this cleanup before re-running the effect and again before unmounting. This pattern applies to any side effect that needs teardown: event listeners, WebSocket subscriptions, timers. If your dependency array is empty the effect runs once and cleanup runs on unmount, but the interval callback will close over the initial state value. To read fresh state without restarting the interval, you can use a ref that you update in a separate effect, or use the functional updater form of setState.",
+      "followUps": [
+        "If the interval callback needs the latest state, but adding state to the dependency array causes the interval to restart every tick, how would you solve that?",
+        "What observable difference would a user see between a leaked setInterval and a leaked setTimeout called recursively?",
+        "How does the React Strict Mode double-invocation of effects help you catch exactly this kind of bug?"
+      ],
+      "id": "d7af715de346",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "Your app stores sessions in server memory. After adding a second server behind a load balancer, users randomly get logged out. What's happening?",
+      "summary": "Tests understanding of why in-memory session state breaks under horizontal scaling and what alternatives — sticky sessions, external stores, or token-based auth — exist and what each trades off.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "sessions",
+        "scaling",
+        "load-balancing",
+        "architecture"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "When sessions live in a server process's memory, they exist only on the machine that created them. A load balancer distributes requests across servers, so a user's next request may land on a server that has no record of their session — the user appears unauthenticated. The quickest patch is sticky sessions: the load balancer routes a user to the same server via a cookie or IP hash. This restores correctness but hurts load distribution and loses all sessions on that server if it crashes. The standard fix is an external session store like Redis that all servers share, making each server stateless so any server can serve any request. This is the foundational requirement for horizontal scaling. An alternative is token-based auth such as JWTs, which embed session data in the token itself and require no server-side storage, but introduce the problem of revocation — once issued, the token is valid until it expires unless you maintain a blocklist, which reintroduces shared state.",
+      "followUps": [
+        "If you switch to JWTs, how do you handle immediately logging out a compromised user before the token expires?",
+        "Sticky sessions solve the immediate problem. What failure modes does that reintroduce?",
+        "Your Redis session store becomes a single point of failure. How would you add resilience without overcomplicating the system?"
+      ],
+      "id": "d978fcd965ac",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "You defer a file close inside a loop that opens many files. The program crashes with 'too many open files.' Why?",
+      "summary": "Tests whether you know that defer schedules execution at function return, not at the end of the enclosing loop iteration or block scope.",
+      "estimatedReadSeconds": 105,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "defer",
+        "resource-management",
+        "file-descriptors"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": true,
+      "body": "In Go, defer schedules a call to run when the surrounding function returns, not when the current block ends. If you open a file and defer its Close inside a for loop, every file descriptor stays open until the function exits. With enough iterations you exhaust the OS file-descriptor limit and the program crashes. The fix is to close the file explicitly at the end of each iteration without defer, or to extract the loop body into a separate function so that each invocation gets its own defer scope. A common idiom is wrapping the per-iteration work in an immediately invoked function literal. This same trap applies to any deferred resource release inside a loop — database connections, mutex unlocks, HTTP response bodies. Understanding that defer is function-scoped rather than block-scoped is key: it distinguishes Go from languages like C++ or Rust where destructors run at the end of their lexical scope.",
+      "followUps": [
+        "If you wrap the loop body in an anonymous function to scope the defer, how do you propagate an error from that closure back to the outer function?",
+        "Deferred calls run in LIFO order. When is stacking multiple defers in a single function actually the right pattern?",
+        "How does defer interact with named return values, and why does that matter for error handling?"
+      ],
+      "id": "4c4da392d9bc",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "filter(None, ...) Removes All Falsy Values",
+      "summary": "Passing None as the first argument to filter keeps only truthy elements, removing 0, empty strings, False, None, and empty collections alike.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "builtins",
+        "truthiness"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "vals = [0, 1, '', 'hi', None, False, []]\nresult = list(filter(None, vals))\nprint(result)",
+      "options": [
+        {
+          "label": "[0, 1, '', 'hi', False, []]"
+        },
+        {
+          "label": "[1, 'hi', []]"
+        },
+        {
+          "label": "[1, 'hi']"
+        },
+        {
+          "label": "[1, 'hi', False]"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "When the first argument to filter() is None, Python uses each element's truthiness as the predicate. 0, '', None, False, and [] are all falsy in Python, so they are all removed. Only 1 and 'hi' are truthy and pass through the filter.",
+      "id": "96ada54d031b",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "The in Operator Checks Keys, Not Values",
+      "summary": "JavaScript's in operator tests whether a property name exists on an object; for arrays, that means it checks indices, not element values.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "arrays",
+        "operators"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "const arr = [10, 20, 30];\nconsole.log(2 in arr);\nconsole.log(20 in arr);",
+      "options": [
+        {
+          "label": "true\nfalse"
+        },
+        {
+          "label": "true\ntrue"
+        },
+        {
+          "label": "false\ntrue"
+        },
+        {
+          "label": "false\nfalse"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The in operator checks for property keys, not values. Arrays are objects whose keys are their string indices ('0', '1', '2', …). Index 2 exists so 2 in arr is true. There is no index 20, so 20 in arr is false — even though 20 is a value stored in the array.",
+      "id": "d2c31b5d950e",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "Append Into a Sub-Slice Overwrites the Backing Array",
+      "summary": "When a sub-slice has spare capacity in the original backing array, append writes into that shared memory instead of allocating a new array.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "slices",
+        "memory"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    a := []int{1, 2, 3, 4, 5}\n    b := a[1:3]\n    b = append(b, 99)\n    fmt.Println(a)\n}",
+      "options": [
+        {
+          "label": "[1 2 3 4 5]"
+        },
+        {
+          "label": "[1 2 3 99 5]"
+        },
+        {
+          "label": "[1 2 3 4 5 99]"
+        },
+        {
+          "label": "[1 2 99 3 4 5]"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "b := a[1:3] creates a slice header with length 2 and capacity 4, sharing a's underlying array starting at index 1. Since len(b) < cap(b), append does not allocate — it writes 99 into the next slot of the backing array, which is a[3]. The original slice a now reads [1 2 3 99 5]. Use a three-index slice like a[1:3:3] to prevent this.",
+      "id": "c10491240aed",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
+    {
+      "title": "A return in finally Overrides the try Return",
+      "summary": "Java's finally block executes even after a return in try, and if finally also returns, its value silently replaces the original.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "control-flow",
+        "exceptions"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    static int getValue() {\n        try {\n            return 1;\n        } finally {\n            return 2;\n        }\n    }\n    public static void main(String[] args) {\n        System.out.println(getValue());\n    }\n}",
+      "options": [
+        {
+          "label": "1"
+        },
+        {
+          "label": "2"
+        },
+        {
+          "label": "Compilation error"
+        },
+        {
+          "label": "RuntimeException"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The finally block always runs, even when try has already executed a return. When finally contains its own return statement, it replaces the pending return value from try. The JLS guarantees this: the return of 1 is discarded and 2 is returned to the caller. Most IDEs warn about this because a return in finally also silently swallows any pending exceptions.",
+      "id": "35e43bd64774",
+      "publishedAt": "2026-12-14T10:30:06.392Z"
+    },
     {
       "title": "You call setState three times in a row inside a click handler. How many times does React re-render?",
       "summary": "Tests whether you understand React's state batching — multiple setState calls in the same synchronous context are merged into a single re-render.",
