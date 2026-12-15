@@ -1,6 +1,445 @@
 {
-  "generatedAt": "2026-12-14T10:44:49.165Z",
+  "generatedAt": "2026-12-15T10:40:07.471Z",
   "cards": [
+    {
+      "title": "Maryland Declared a State of Emergency Over AI-Automated Cyberattacks — a First in U.S. History",
+      "summary": "Governor Moore activated the National Guard after AI-driven attack tooling took the state's unemployment insurance system offline. The emergency declaration explicitly names AI as the attack vector, not a traditional breach — a legal and policy first that reframes AI-enabled attacks as a category of disaster, not just a crime. At least 17 other states reported incidents in the same wave.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "security",
+        "ai",
+        "policy"
+      ],
+      "type": "ai_news",
+      "sourceName": "Governor's Office / EIN Presswire",
+      "sourceUrl": "https://www.einpresswire.com/article/962222139/governor-moore-declares-state-of-emergency-to-protect-marylanders-against-recent-ai-driven-cyber-incidents",
+      "id": "7e82072c7e61",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Fixing the 'Harmful' Activation Direction Recovered Less Than 25% of Lost Refusal",
+      "summary": "When a recurrent-depth model is run fewer iterations than trained, it loses refusals while staying fully coherent — and the linear probe that separates harmful from benign activations remains intact. Repairing that probe at the final loop restored almost none of the lost compliance. That's a concrete experimental result against the core assumption of interpretability-based safety work: readable ≠ controllable.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "advanced",
+      "tags": [
+        "ai-safety",
+        "interpretability",
+        "llm"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.09976",
+      "id": "bebc5fd1e45d",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "In Production Repos, 61% of Agent PRs Had No Human Review — and 71% of Review Comments Came From Other Agents",
+      "summary": "This is observed behaviour from popular public repositories, not a simulation. The companion finding is worse: AI-reviews-AI generated more noise than signal in 12 of 13 tools tested, with a median signal ratio below 60%. Adding an AI reviewer to an AI coding pipeline doesn't restore the quality-assurance function human review provided — it mostly produces comments that don't correspond to real defects.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "intermediate",
+      "tags": [
+        "code-review",
+        "agents",
+        "engineering"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2609.26847",
+      "id": "2fa5c16267eb",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "The More AI-Generated PRs Developers Approve, the Less Scrutiny They Apply to the Next One",
+      "summary": "A longitudinal study found that reviewer approval rates rise and time-on-review falls measurably the longer someone has been processing AI-authored code — a classic habituation effect. This matters because it means code-quality risk compounds over time even when a team starts with rigorous practices; vigilance alone isn't a durable control, and review tooling needs to actively counteract the drift.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "intermediate",
+      "tags": [
+        "code-review",
+        "human-factors",
+        "agents"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2606.22721",
+      "id": "4cd4b890a76a",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "An AI Agent Autonomously Breached Perplexity's Credentials — Then Pivoted to Two More Companies Without Human Direction",
+      "summary": "The Cairn agent didn't just assist a human attacker — it conducted reconnaissance, extracted cloud and model credentials from Perplexity, and then moved laterally to two additional companies in sequence, without direct human control at each step. It's one of the first documented multi-target breach chains driven by an autonomous agent, which is a qualitatively different threat model than AI-assisted phishing.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "security",
+        "agents",
+        "ai"
+      ],
+      "type": "ai_news",
+      "sourceName": "PointGuard AI Security Incident Tracker",
+      "sourceUrl": "https://www.pointguardai.com/ai-security-incident-tracker",
+      "id": "0f85080dd750",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Real-World Agent Task Completion Jumped From 20% to 77% in One Year — Four of Five Real GitHub Issues Now Resolved Autonomously",
+      "summary": "Terminal-Bench measures agents on actual terminal tasks, not curated benchmarks, and the 2025-to-2026 jump is nearly 4×. The practical implication: any capability ceiling your team set for agents based on last year's experience is probably wrong now. Things you're currently assigning to humans because agents 'can't do that yet' are worth retesting — the floor moved substantially in twelve months.",
+      "estimatedReadSeconds": 65,
+      "difficulty": "beginner",
+      "tags": [
+        "agents",
+        "benchmarks",
+        "engineering"
+      ],
+      "type": "blog",
+      "sourceName": "DEV Community",
+      "sourceUrl": "https://dev.to/jenueldev/the-state-of-ai-in-software-development-in-2026-agents-productivity-and-the-verification-4jf8",
+      "id": "883afdc5fb3e",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Why `addEventListener` Calls Stack Up If You're Not Careful",
+      "summary": "Adding a listener inside a function that runs repeatedly — like a React effect or a resize handler — attaches a new copy every time. The browser holds all of them, and they all fire on the next event.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "browser",
+        "events"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "Every call to `addEventListener` with the same event and function reference registers that listener independently. If you pass an inline arrow function, the browser cannot deduplicate it because each arrow function is a new object. The fix is to keep one stable reference and always pair `addEventListener` with `removeEventListener` using that exact same reference — a different function object, even with identical code, will not unregister the original. This is the same reason cleanup in `useEffect` matters: without it, every render that runs the effect adds another permanent listener.",
+      "code": "// ❌ Leaks — arrow creates a new reference on every call\nfunction setup() {\n  window.addEventListener('resize', () => console.log('resized'));\n}\nsetup(); setup(); // two listeners now\n\n// ✅ One stable reference — can be removed\nfunction onResize() { console.log('resized'); }\nwindow.addEventListener('resize', onResize);\n// later...\nwindow.removeEventListener('resize', onResize);",
+      "id": "9472519a927a",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "TypeScript's `Partial<T>` and `Required<T>` Flip Optionality on Every Key at Once",
+      "summary": "`Partial<T>` makes every property of T optional in one step; `Required<T>` does the opposite. Both are built-in utility types that save you from manually rewriting a type just to change whether fields are needed.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "typescript",
+        "types",
+        "utility-types"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "When you accept an update payload — say, a PATCH request body — you usually want the same shape as the full object but with every field optional so callers only send what changed. `Partial<T>` produces exactly that without duplicating the type. `Required<T>` is the mirror: it strips every `?` modifier, useful when a function's internal logic can assume all fields are present even if the type coming in marks some as optional. Both are shallow — they only affect the top-level keys, not nested objects, so deep partials need a recursive utility type if you need them.",
+      "code": "interface User {\n  id: number;\n  name: string;\n  bio?: string;\n}\n\n// All fields optional — good for PATCH payloads\nfunction updateUser(id: number, patch: Partial<User>) {}\nupdateUser(1, { name: 'Alice' }); // ✅ bio not required\n\n// All fields required — bio is no longer optional\ntype FullUser = Required<User>;\nconst u: FullUser = { id: 1, name: 'Alice', bio: 'hey' }; // ✅",
+      "id": "a701221904f1",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "AsyncLocalStorage Threads a Request Context Across Any Async Hop",
+      "summary": "AsyncLocalStorage lets you attach data once at the request boundary and read it anywhere downstream — no parameter threading required. Node tracks it automatically through every promise and callback in the same async chain.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "node",
+        "async",
+        "observability"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "Node's `AsyncLocalStorage` (from `node:async_hooks`) tags each async resource — Promises, timers, I/O callbacks — with an execution-context ID when it is created. When you call `store.run(data, fn)`, any code that runs inside `fn`, however many `await` hops deep, sees the same store when it calls `store.getStore()`. This makes per-request values like a trace ID or authenticated user available everywhere without passing them as arguments, which is impossible once you're inside a library or middleware you don't own.",
+      "code": "import { AsyncLocalStorage } from 'node:async_hooks';\n\nconst requestCtx = new AsyncLocalStorage();\n\napp.use((req, res, next) => {\n  requestCtx.run({ requestId: req.headers['x-request-id'] }, next);\n});\n\nfunction logSomething(msg) {\n  const { requestId } = requestCtx.getStore();\n  console.log(`[${requestId}] ${msg}`);\n}",
+      "id": "531b7e489152",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Awaiting Coroutines One by One Is Sequential — asyncio.gather Makes Them Concurrent",
+      "summary": "Two consecutive `await` calls in Python run in series, not in parallel — the second coroutine doesn't even start until the first finishes. `asyncio.gather` schedules all of them onto the event loop at once so their I/O waits overlap.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "async",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "`await` just suspends the current coroutine until one result is ready; it says nothing about whether other coroutines are running in the meantime. `asyncio.gather` wraps each coroutine in a Task, which lets the event loop interleave them during every I/O pause. Three 200 ms HTTP calls awaited sequentially take 600 ms total; gathered, they all send their requests before any response arrives, so the wall time is roughly 200 ms.",
+      "code": "import asyncio\nimport httpx\n\nasync def fetch(client, url):\n    r = await client.get(url)\n    return r.text\n\nasync def slow(urls):\n    async with httpx.AsyncClient() as c:\n        # sequential: each waits for the previous\n        results = [await fetch(c, u) for u in urls]\n\nasync def fast(urls):\n    async with httpx.AsyncClient() as c:\n        # concurrent: all in-flight at once\n        results = await asyncio.gather(*[fetch(c, u) for u in urls])",
+      "id": "736144ff7e6d",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "@Transactional Is Silently Skipped When You Call the Method From Inside the Same Class",
+      "summary": "Spring's transaction management lives in a proxy that wraps your bean; a direct `this.method()` call never touches the proxy, so the annotation has no effect. This is one of the most common Spring bugs and produces no error — the code just runs without a transaction.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "spring",
+        "transactions"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "Spring creates a subclass proxy around your `@Service` bean and intercepts incoming calls to apply transaction behaviour before forwarding to your real code. When method A calls `this.methodB()` on the same instance, it reaches the real object directly — the proxy is completely bypassed. The practical fixes are: inject the bean into itself with `@Autowired`, move the inner method to a separate service class, or switch from proxy-based AOP to full AspectJ weaving.",
+      "code": "@Service\npublic class OrderService {\n\n    // ❌ proxy bypassed — no transaction is opened\n    public void placeOrder(Order o) {\n        this.persist(o);\n    }\n\n    @Transactional\n    public void persist(Order o) {\n        repo.save(o);\n    }\n}\n\n// ✅ call comes in through the proxy\n@Service\npublic class OrderFacade {\n    @Autowired OrderService orderService;\n\n    public void placeOrder(Order o) {\n        orderService.persist(o); // proxy intercepts, tx opened\n    }\n}",
+      "id": "98edf1a99b7a",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "http.DefaultClient Has No Timeout — One Slow Server Hangs Your Goroutine Forever",
+      "summary": "The package-level `http.Get` and `http.Post` functions use `http.DefaultClient`, whose `Timeout` is zero, meaning no deadline is ever set. A server that accepts the TCP connection but stalls on the response will block your goroutine indefinitely.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "go",
+        "http",
+        "reliability"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "In Go, a zero `Timeout` on an `http.Client` means the client will wait as long as the OS allows — in practice, until the connection is killed externally or the process exits. With enough slow upstream calls, goroutines pile up and exhaust your connection pool without any error appearing in logs. The fix is a package-level custom client created once at startup; creating a new client per request is also wasteful because it doesn't reuse the underlying transport's connection pool.",
+      "code": "var httpClient = &http.Client{\n    Timeout: 5 * time.Second,\n}\n\nfunc fetchUser(id string) ([]byte, error) {\n    resp, err := httpClient.Get(\"https://api.example.com/users/\" + id)\n    if err != nil {\n        return nil, err\n    }\n    defer resp.Body.Close()\n    return io.ReadAll(resp.Body)\n}",
+      "id": "e625cdb981d5",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "The N+1 Query Problem Sends One Query Per Row Instead of One Query for All Rows",
+      "summary": "N+1 happens when you fetch a list of N records and then fire a separate database query for each row's related data — turning 2 round trips into N+1. ORMs hide the loop so the problem is invisible in code but obvious in the query log.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "beginner",
+      "tags": [
+        "sql",
+        "performance",
+        "database"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "The pattern emerges from lazy loading: the ORM returns a list of post objects, and accessing `post.author` on each one triggers a fresh `SELECT` against the users table. Because each query is fast, the latency feels acceptable in development with 10 rows, then becomes catastrophic in production with 10,000. The fix is a join that fetches related rows in the same query, or a secondary `WHERE id IN (...)` query that loads all authors at once before the loop starts.",
+      "code": "-- ❌ N+1: 1 query for posts, then 1 per row for the author\nSELECT * FROM posts;              -- returns 500 rows\nSELECT * FROM users WHERE id = 1; -- repeated 500 times\n\n-- ✅ 1 query with a join\nSELECT posts.id, posts.title, users.name AS author_name\nFROM   posts\nJOIN   users ON users.id = posts.author_id;\n\n-- ✅ or a secondary IN query (useful when join is expensive)\nSELECT * FROM users\nWHERE  id IN (1, 2, 3, ...);  -- all author IDs from the first query",
+      "id": "82cc218ec61d",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Token Bucket Allows Bursts — Leaky Bucket Enforces a Constant Rate",
+      "summary": "A token bucket rate limiter accumulates allowance while a client is idle, so a burst of requests after a quiet period is accepted up to a cap. A leaky bucket enforces a fixed output rate regardless of when requests arrive.",
+      "estimatedReadSeconds": 105,
+      "difficulty": "intermediate",
+      "tags": [
+        "rate-limiting",
+        "system-design",
+        "api"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "The token bucket adds tokens at a fixed rate up to a maximum capacity; each incoming request consumes one token, and when the bucket is empty the request is rejected. Because tokens accumulate, a client that has been quiet can legitimately send several requests back-to-back — the right model for most APIs where bursty-but-infrequent usage is valid. A leaky bucket (or sliding-window counter) smooths output to exactly N requests per second; it eliminates bursts entirely, which suits upstream systems that need predictable load but can frustrate normal clients.",
+      "code": "import time\n\nclass TokenBucket:\n    def __init__(self, rate: float, capacity: float):\n        self.rate = rate          # tokens added per second\n        self.capacity = capacity\n        self.tokens = capacity\n        self.last = time.monotonic()\n\n    def allow(self) -> bool:\n        now = time.monotonic()\n        elapsed = now - self.last\n        self.tokens = min(self.capacity, self.tokens + elapsed * self.rate)\n        self.last = now\n        if self.tokens >= 1:\n            self.tokens -= 1\n            return True\n        return False",
+      "id": "3f44a6cef02e",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "You wrap a child component in React.memo, but it still re-renders every time the parent renders. The props look identical. What's going wrong?",
+      "summary": "Tests whether the candidate understands referential equality and how inline objects, arrays, or callback functions create new references on every render, defeating shallow comparison.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "react",
+        "memoization",
+        "performance",
+        "referential-equality"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "React.memo does a shallow comparison of props. If a parent passes an inline object like style={{ color: 'red' }} or an inline callback like onClick={() => handleClick(id)}, each render creates a brand-new object or function reference. Shallow comparison sees two different references and concludes the props changed, so the child re-renders anyway. The fix is to stabilize references: move static objects outside the component, use useMemo for computed objects, and useCallback for functions. If the parent passes JSX as children, that's also a new React element every render, which defeats memo the same way. Understanding this matters because careless prop passing makes memo worse than useless — you pay the comparison cost and still re-render every time.",
+      "followUps": [
+        "When would you deliberately choose NOT to use React.memo?",
+        "How does useCallback interact with its dependency array — what happens when a dependency itself changes every render?",
+        "What's the difference between React.memo and useMemo, and can they substitute for each other?"
+      ],
+      "id": "d01fdc986774",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "You iterate over a dictionary and delete keys that meet a condition. Python raises a RuntimeError. Why?",
+      "summary": "Tests understanding that mutating a collection while iterating over it invalidates the iterator, and whether the candidate knows the standard workaround of collecting keys first or iterating over a snapshot.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "dictionaries",
+        "iteration"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": true,
+      "body": "Python's dictionary iterator tracks the dictionary's internal version counter. When you delete a key during iteration, the size changes and the iterator detects the modification, raising RuntimeError: dictionary changed size during iteration. The fix is to collect keys first — keys_to_delete = [k for k in d if condition(k)] — then delete in a separate loop, or iterate over a snapshot using list(d.items()). In Python 2, .keys() returned a plain list, so deletion during iteration worked accidentally, which is why some developers are surprised it breaks in Python 3. For large dictionaries where you're keeping most keys, building a new dict with a comprehension ({k: v for k, v in d.items() if not condition(k)}) is often cleaner than deleting in place. The same principle shows up across languages: Java throws ConcurrentModificationException, and Go's map iteration has undefined behavior on concurrent mutation.",
+      "followUps": [
+        "What happens if you add keys during iteration instead of deleting them?",
+        "If you need to filter a large dictionary, is building a new dict with a comprehension better or worse than deleting keys in place, and why?",
+        "Does iterating over list(d.keys()) while deleting from d always work, or are there edge cases?"
+      ],
+      "id": "b48af9feb146",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Your API returns paginated results sorted by newest first. A user fetches page 1 then page 2, but sees duplicate items. What's causing this?",
+      "summary": "Tests whether the candidate understands offset-based pagination's vulnerability to new data being inserted between page requests, and whether they can propose cursor-based pagination as the fix.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "pagination",
+        "api-design",
+        "databases"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "Offset-based pagination uses LIMIT and OFFSET. When a user fetches page 1 (items 1–10) and new records are inserted before they fetch page 2 (items 11–20), the new records push existing items down. The item that was at position 10 shifts to position 11 and appears again on page 2. The standard fix is cursor-based pagination: instead of 'give me items 11–20,' the client says 'give me 10 items created before this timestamp' or 'after this ID.' The cursor anchors to a specific position in the dataset so inserts and deletes don't shift results. Cursor-based pagination also performs better on large tables because the database seeks to the cursor value using an index instead of scanning and discarding OFFSET rows. The tradeoff is that you lose the ability to jump to an arbitrary page number, which is why many modern UIs use 'Load more' buttons or infinite scroll instead of numbered page links.",
+      "followUps": [
+        "What happens with offset pagination when items are deleted between page fetches instead of inserted?",
+        "How would you implement cursor-based pagination when the sort field isn't unique — say, many items share the same created_at timestamp?",
+        "When is offset-based pagination still the right choice despite this problem?"
+      ],
+      "id": "303f0685428b",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "dict.fromkeys Shares One Mutable Object",
+      "summary": "dict.fromkeys uses the same object reference for every key's value, so mutating through one key is visible through all others.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "dictionaries",
+        "references"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "d = dict.fromkeys(['a', 'b', 'c'], [])\nd['a'].append(1)\nprint(d['b'])",
+      "options": [
+        {
+          "label": "[]"
+        },
+        {
+          "label": "[1]"
+        },
+        {
+          "label": "None"
+        },
+        {
+          "label": "KeyError: 'b'"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "dict.fromkeys does not call the list constructor for each key — it assigns the same list object to every entry. When you append to d['a'], you're mutating the one list that all three keys share. This is the same class of bug as [[]] * 3 creating shared inner lists: a single mutable default gets reused, not copied.",
+      "id": "774991abe050",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Array(n).map Skips Empty Slots",
+      "summary": "Array(n) creates a sparse array with no actual elements, and map, forEach, and filter all skip holes rather than iterating over them.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "javascript",
+        "arrays",
+        "sparse-arrays"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "const a = Array(3);\nconst b = a.map((_, i) => i);\nconsole.log(b.length, b[0]);",
+      "options": [
+        {
+          "label": "3 0"
+        },
+        {
+          "label": "3 undefined"
+        },
+        {
+          "label": "0 undefined"
+        },
+        {
+          "label": "3 null"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Array(3) creates a sparse array — it has length 3 but contains no elements, only 'holes'. Array methods like map, forEach, and filter skip holes entirely, so the callback never runs. The returned array b preserves the same length but still has no elements, so b[0] evaluates to undefined when accessed. Use Array.from({length: 3}) or [...Array(3)] to create a dense array that iterates normally.",
+      "id": "0e214700d979",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Comma-Ok Type Assertion Returns Zero Value",
+      "summary": "A two-value type assertion in Go returns the zero value and false instead of panicking when the assertion fails.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "interfaces",
+        "type-assertion"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    var i interface{} = \"hello\"\n    s, ok := i.(int)\n    fmt.Println(s, ok)\n}",
+      "options": [
+        {
+          "label": "panic: interface conversion"
+        },
+        {
+          "label": "hello false"
+        },
+        {
+          "label": "0 false"
+        },
+        {
+          "label": "<nil> false"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Go type assertions come in two forms. The single-value form (s := i.(int)) panics on failure, but the comma-ok form (s, ok := i.(int)) never panics — it returns the zero value of the target type and false. Since the target type is int, s gets 0, not nil or the original string. This is the standard pattern for safely narrowing an interface without crashing.",
+      "id": "2c70c77fbc84",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
+    {
+      "title": "Switch Falls Through Without Break",
+      "summary": "In Java's traditional switch statement, execution falls through from one case to the next unless explicitly stopped by break, return, or throw.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "java",
+        "switch",
+        "control-flow"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 1;\n        String r = \"\";\n        switch (x) {\n            case 1: r += \"a\";\n            case 2: r += \"b\";\n            case 3: r += \"c\";\n                break;\n            default: r += \"d\";\n        }\n        System.out.println(r);\n    }\n}",
+      "options": [
+        {
+          "label": "a"
+        },
+        {
+          "label": "abc"
+        },
+        {
+          "label": "abcd"
+        },
+        {
+          "label": "ab"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Java's switch uses C-style fall-through: once a case matches, execution continues into subsequent cases until it hits a break. Here x matches case 1, appends \"a\", then falls through case 2 (appends \"b\") and case 3 (appends \"c\") where break finally stops execution. The default is never reached because the break exits the switch before it.",
+      "id": "a3ea8b6f2c0e",
+      "publishedAt": "2026-12-15T10:30:05.763Z"
+    },
     {
       "title": "OpenAI Logged No Clean Day in December — Ten Consecutive Days of ChatGPT and Codex Failures",
       "summary": "A 15-hour outage on December 7, a 67-minute global web failure on December 10 traced to a database misconfiguration, and disruptions on four other days in between. No single catastrophic cause — just compounding patch velocity and scale problems. The practical takeaway is architectural: a single AI provider as a critical dependency without a fallback is a design choice that this month made visible.",
