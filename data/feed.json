@@ -1,6 +1,442 @@
 {
-  "generatedAt": "2026-12-15T10:40:07.471Z",
+  "generatedAt": "2026-12-16T10:41:22.093Z",
   "cards": [
+    {
+      "title": "Allstate Spent a Month Hiding That AI-Driven Attacks Caused Its November Outage",
+      "summary": "Allstate finally disclosed to federal regulators that AI-weaponised attackers — not an internal failure — took down its website, apps, and agent systems for weeks starting November 18. Agents absorbed $500–$15,000 each in business losses during the silence. It is the first Fortune 500 company to publicly attribute a major outage to AI-weaponised adversaries, and the month-long disclosure delay is now a liability story in its own right.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "security",
+        "incident",
+        "ai-attacks"
+      ],
+      "type": "blog",
+      "sourceName": "TechCrunch",
+      "sourceUrl": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "id": "66ca387c3495",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "AI Agents Outperformed Human Researchers on 45 of 48 ML Tasks — but Mostly by Recombining Existing Work",
+      "summary": "A 75-researcher benchmark including Dawn Song and Ion Stoica found frontier models beat the best human method on nearly every task, with Claude Fable 5.2 ranking first. Domain experts reviewing the results flagged a consistent failure mode: agents optimised metrics without diagnosing why prior approaches fell short. That gap matters most when you are using an agent for architecture decisions or research direction rather than code generation.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "agents",
+        "benchmarks",
+        "research"
+      ],
+      "type": "blog",
+      "sourceName": "Crypto Briefing",
+      "sourceUrl": "https://cryptobriefing.com/fantasticml-ai-agents-beat-humans-ml-tasks/",
+      "id": "31738b281e78",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "The Same Neurons Keep Appearing Across Independently Trained Models — and Get More Specialised as Models Scale",
+      "summary": "UC Berkeley found specific MLP neurons that recur across completely separate training runs and across modalities, following a sublinear power law: their absolute count grows with model size, but as a fraction of all neurons they shrink, and they become increasingly monosemantic. If confirmed, neural networks are converging on a shared internal vocabulary across architectures — which would give interpretability researchers a stable cross-model transfer target that does not need to be re-discovered per run.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "advanced",
+      "tags": [
+        "interpretability",
+        "neural-networks",
+        "research"
+      ],
+      "type": "blog",
+      "sourceName": "ExplainX",
+      "sourceUrl": "https://explainx.ai/blog/rosetta-neurons-scaling-law-berkeley-neurips-shared-neurons-shrinking-fraction-december-2026",
+      "id": "74f17d202b58",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "Experienced Developers on Familiar Codebases Were 19% Slower When Using AI Coding Tools",
+      "summary": "A randomised trial found senior developers working in codebases they knew well were nearly a fifth slower with AI assistance. The same research shows autonomous agents on new, bounded tasks gain roughly 240%. The pattern — AI helps most where you know least — inverts the common assumption that productivity gains scale with developer seniority or codebase familiarity.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "productivity",
+        "developer-experience",
+        "research"
+      ],
+      "type": "blog",
+      "sourceName": "The Pragmatic Engineer",
+      "sourceUrl": "https://newsletter.pragmaticengineer.com/p/the-impact-of-ai-on-software-engineers-2026",
+      "id": "895b4e6fedb7",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "OpenAI and Nvidia Are Funding Orbital AI Data Centers Because Earth Is Running Out of Power and Land",
+      "summary": "Blue Origin closed a $10B round at a $140B valuation with Amazon, OpenAI, and Nvidia participating to fund Project Sunrise — a planned constellation of up to 51,600 orbital data centers. GPU cluster expansion is increasingly blocked by power grid capacity and land permitting on the ground, and the two companies most exposed to that constraint are now committing capital to bypass it entirely.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "infrastructure",
+        "compute",
+        "industry"
+      ],
+      "type": "ai_news",
+      "sourceName": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
+      "id": "9755256c7d6e",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "A Crypto-Native VC Led a $465M Round to Power AI Data Centers With Small Modular Reactors",
+      "summary": "Paradigm — known for crypto investments — led Antares Nuclear's Series D to fund SMRs pitched explicitly as a fix for AI's power consumption problem. Paradigm's involvement is the notable signal: capital that spent years treating blockchains as the scarce coordination layer worth owning early is now making the same bet on energy infrastructure, suggesting power is becoming the next GPU-style bottleneck in the AI stack.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "intermediate",
+      "tags": [
+        "infrastructure",
+        "energy",
+        "industry"
+      ],
+      "type": "ai_news",
+      "sourceName": "AI Funding Tracker",
+      "sourceUrl": "https://aifunding.me/roundups/december-2026",
+      "id": "7063a731feb1",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "Why `Promise.all` Rejects the Moment Any One Promise Fails",
+      "summary": "Promise.all doesn't wait for every promise to settle — the first rejection immediately short-circuits the whole thing, and any other pending promises are silently abandoned (though they still run to completion in the background).",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "async"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "When you pass an array to Promise.all, it races all the promises simultaneously and resolves once every one fulfills. But if any single promise rejects, the returned promise rejects right away with that error — the results of the other promises are discarded, even if they were about to succeed. The other promises don't get cancelled; they keep running in the background, you just never see their results. If you need every result regardless of success or failure, use Promise.allSettled instead — it waits for all promises and gives you an array of {status, value/reason} objects.",
+      "code": "const [user, posts, comments] = await Promise.all([\n  fetchUser(1),\n  fetchPosts(1),\n  fetchComments(1), // if this rejects...\n]);\n// ...you never see user or posts, even if they resolved fine\n\n// Promise.allSettled gives you everything:\nconst results = await Promise.allSettled([fetchUser(1), fetchPosts(1), fetchComments(1)]);\nresults.forEach(r => {\n  if (r.status === 'fulfilled') console.log(r.value);\n  else console.warn(r.reason);\n});",
+      "id": "0cc961f50a37",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "CSS `gap` Works in Flexbox, Not Just Grid",
+      "summary": "The gap property (formerly grid-gap) applies equally to flex containers and removes the need for margin hacks to space flex children, because it only adds space between items — never on the outer edges.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "css",
+        "layout"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "Before gap landed in flexbox, the common pattern was adding margin-right to every child and then removing it from the last one with :last-child, or using negative margins on the parent. gap eliminates that entirely: it inserts space strictly between adjacent siblings, so the first and last items stay flush with the container's edges. You can use a single value for both row and column gaps, or two values (row-gap column-gap) to control them independently. Browser support is universal across modern browsers, and it works identically whether the flex container wraps or not.",
+      "code": "/* Old pattern — fragile */\n.old > * + * {\n  margin-left: 16px;\n}\n\n/* New pattern — gap does exactly what you want */\n.nav {\n  display: flex;\n  gap: 16px; /* space between items only, never on the outside */\n}\n\n.grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 24px 12px; /* row-gap column-gap */\n}",
+      "id": "36c00919436b",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "Stream Backpressure Prevents Unbounded Memory Growth on Write",
+      "summary": "When a writable stream can't drain data as fast as a readable produces it, Node.js buffers the excess in memory. pipe() manages this automatically; calling write() in a loop without checking its return value does not.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "intermediate",
+      "tags": [
+        "node",
+        "streams",
+        "backpressure"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "Every writable stream has an internal high-water mark — a byte threshold for its buffer. writable.write() returns false once that threshold is crossed, signaling that the source should pause. You resume when the stream emits 'drain'. pipe() and the newer stream.pipeline() implement this pause-and-resume loop for you, which is why piping a 10 GB file is memory-safe while naively looping write() on the same file will queue everything in RAM.",
+      "code": "const readable = fs.createReadStream('huge.log');\nconst writable = fs.createWriteStream('out.log');\n\n// pipe() handles backpressure automatically\nreadable.pipe(writable);\n\n// Manual writes: check the return value\nfunction send(stream, chunk, resume) {\n  const ok = stream.write(chunk);\n  if (!ok) {\n    // buffer full — wait before writing again\n    stream.once('drain', resume);\n  }\n}",
+      "id": "e3bf1238f03e",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "@lru_cache Ties the Memoization Cache to the Function Object",
+      "summary": "functools.lru_cache stores return values keyed by argument tuple on the function object itself, so the cache lives for the entire process lifetime. It evicts the least-recently-used entry once it reaches maxsize.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "caching",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "Because the cache is an attribute of the function, it survives across calls and is shared across every caller in the process — including tests, which is a common surprise. All arguments must be hashable, so lists and dicts are forbidden as parameters. @functools.cache (Python 3.9+) is identical but unbounded, which is risky for functions called with many distinct inputs. Use cache_clear() to flush the cache explicitly and cache_info() to inspect hit and miss counts.",
+      "code": "import functools\n\n@functools.lru_cache(maxsize=256)\ndef get_permissions(user_id: int) -> frozenset:\n    # expensive DB round-trip — runs once per user_id\n    return db.query_permissions(user_id)\n\nprint(get_permissions.cache_info())\n# CacheInfo(hits=5, misses=1, maxsize=256, currsize=1)\n\n# call after a permission change\nget_permissions.cache_clear()",
+      "id": "e9d35cea7ace",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "try-with-resources Suppresses close() Exceptions Instead of Swallowing Them",
+      "summary": "Any class implementing AutoCloseable is closed automatically at the end of a try-with-resources block. If both the body and close() throw, the close() exception is attached to the primary one rather than silently replacing it.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "java",
+        "resources",
+        "exceptions"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "Before try-with-resources, a close() call in a finally block could swallow the original exception if it threw as well, making bugs very hard to trace. The JVM now attaches the close() throwable as a suppressed exception, recoverable via getSuppressed() on the primary exception. Multiple resources declared in the same try header are closed in reverse declaration order, so a wrapper stream is always closed before the underlying one.",
+      "code": "try (Connection conn = dataSource.getConnection();\n     PreparedStatement ps = conn.prepareStatement(SQL)) {\n    ps.setInt(1, userId);\n    return ps.executeQuery();\n} // ps closed first, then conn — reverse order\ncatch (SQLException e) {\n    // close() may also have thrown; it's attached here\n    for (Throwable s : e.getSuppressed()) {\n        log.warn(\"suppressed on close\", s);\n    }\n    throw e;\n}",
+      "id": "a6b4a5bb8c29",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "sync.Once Runs Initialization Exactly Once Across All Goroutines",
+      "summary": "sync.Once guarantees a function executes exactly once no matter how many goroutines call it concurrently. All other callers block until the first returns, then proceed without re-running the function.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "concurrency",
+        "initialization"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "This is the idiomatic Go pattern for lazy singleton initialization — a database pool, a parsed config file, or a shared HTTP client. The zero value of sync.Once is ready to use with no setup needed. One important caveat: if the initialization function panics, Once still considers the job done and will never retry, so a failed init remains failed for the lifetime of the program.",
+      "code": "var (\n    db   *sql.DB\n    once sync.Once\n)\n\nfunc getDB() *sql.DB {\n    once.Do(func() {\n        var err error\n        db, err = sql.Open(\"postgres\", dsn)\n        if err != nil {\n            panic(err) // panicking here locks out all future callers\n        }\n    })\n    return db\n}",
+      "id": "93f85b1da3e3",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "A Leading Wildcard Forces a Full Table Scan Even on an Indexed Column",
+      "summary": "A B-tree index sorts rows by the indexed value, so a prefix search can jump straight to the right position. A leading wildcard like LIKE '%jones' scatters matching rows across the entire sorted structure, making a sequential scan unavoidable.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "sql",
+        "indexes",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Think of the index as a phone book sorted by last name: finding everyone whose name starts with 'Jon' means opening to J and reading forward. Finding everyone whose name ends with 'son' means reading every page — the sort order offers no shortcut. The same logic applies when you wrap the indexed column in a function: WHERE LOWER(email) = 'x' skips the index on email because the database can't map the function's output back to a contiguous range of index entries.",
+      "code": "-- Uses the index — matching rows are contiguous in the tree\nSELECT * FROM users WHERE last_name LIKE 'jones%';\n\n-- Full table scan — leading wildcard defeats the sort order\nSELECT * FROM users WHERE last_name LIKE '%jones';\n\n-- Also a full scan — function wraps the indexed column\nSELECT * FROM users WHERE LOWER(email) = 'user@example.com';\n\n-- Fix: index the expression itself\nCREATE INDEX idx_email_lower ON users (LOWER(email));",
+      "id": "de12cb15489d",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "A Circuit Breaker Fast-Fails Calls While a Downstream Service Recovers",
+      "summary": "A circuit breaker tracks the failure rate of calls to an external dependency. Once failures exceed a threshold it opens, rejecting all calls immediately without touching the failing service, then probes it after a timeout to decide whether to close again.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "resilience",
+        "distributed-systems",
+        "circuit-breaker"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Without a circuit breaker, every caller waits for the full timeout on each failing request, which exhausts thread pools and connection pools and spreads the outage across your whole system. The three states are closed (normal, counting failures), open (fast-failing, timer running), and half-open (one probe request let through to test recovery). If the probe succeeds the breaker closes; if it fails the open timer resets. Resilience4j, pybreaker, and opossum are common library implementations.",
+      "code": "// Node — opossum\nconst CircuitBreaker = require('opossum');\n\nconst breaker = new CircuitBreaker(callPaymentService, {\n  timeout: 3000,               // treat calls over 3 s as failures\n  errorThresholdPercentage: 50,// open after 50 % error rate\n  resetTimeout: 10000,         // probe again after 10 s\n});\n\nbreaker.fallback(() => ({ status: 'queued' }));\n\napp.post('/checkout', async (req, res) => {\n  res.json(await breaker.fire(req.body));\n});",
+      "id": "2f512f5967be",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "You render a list using the array index as the `key` prop. When you delete an item from the middle, the wrong item's input state disappears. Why?",
+      "summary": "Tests whether the candidate understands how React uses keys to match old and new virtual DOM nodes during reconciliation, and why positional keys break that mapping.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "reconciliation",
+        "keys"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "React uses the `key` prop to pair each element in the previous render with the corresponding element in the next render. When you use the array index, removing the item at position 2 causes every later item to shift down by one index. React sees that key `2` still exists and assumes it is the same element — it reuses the existing DOM node and its local state, then patches in the new props. Any uncontrolled state like text typed into an input stays glued to the old key, so it appears on the wrong item. The fix is to use a stable identifier tied to the data itself — a database ID or a UUID assigned at creation time. Index keys are only safe when the list is static, never reordered, and items have no local state. You can verify the problem by inspecting the DOM: React updates attributes in place instead of moving or remounting nodes.",
+      "followUps": [
+        "What happens at runtime if two sibling elements share the same key?",
+        "How does React decide whether to unmount-and-remount a component versus update it in place?",
+        "You switch from index keys to UUID keys and notice a performance regression on a 10,000-item list. What could cause that?"
+      ],
+      "id": "9ce0d2b50720",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "You define a function with a default parameter of `[]`. After several calls without passing that argument, the list contains items from previous calls. Why?",
+      "summary": "Tests whether the candidate knows that Python evaluates default argument expressions once at function definition time, not on each call, so mutable defaults are shared across invocations.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "functions",
+        "mutability"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": true,
+      "body": "Python evaluates every default-argument expression exactly once — when the `def` statement executes, not each time the function is called. The resulting object is stored on the function itself (visible at `func.__defaults__`) and reused on every invocation that relies on the default. If that object is mutable, any in-place mutation persists to the next call. The standard fix is to default to `None` and create a fresh container inside the body: `if items is None: items = []`. The same trap applies to default dicts, sets, or any other mutable value. This is intentional: re-evaluating expressions on every call would add overhead and complicate Python's object model, so the language opts for evaluate-once semantics.",
+      "followUps": [
+        "Can you name a situation where a mutable default argument is used intentionally?",
+        "Does the same issue apply to default values in dataclass fields, and how does `dataclasses.field(default_factory=list)` solve it?",
+        "If you annotate the parameter as `items: list[int] = []` and run mypy, does it warn you?"
+      ],
+      "id": "2f132026ef48",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "Your query filters on a column that has an index, but EXPLAIN shows a sequential full-table scan. What could cause the optimizer to ignore the index?",
+      "summary": "Tests whether the candidate understands that the query planner makes a cost-based choice and that several common query patterns prevent index use even when one exists.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "databases",
+        "indexing",
+        "query-planning"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "The database optimizer estimates whether an index lookup plus random disk reads is cheaper than a straight sequential scan. If the filter matches a large fraction of the table — often above 10–20% of rows — sequential I/O wins and the index is skipped. Beyond selectivity, wrapping the column in a function (`WHERE YEAR(created_at) = 2025`) prevents the B-tree from matching, because the index stores raw values, not computed results. A leading wildcard in LIKE (`'%term'`) has the same effect: the index is sorted by the first character, so it cannot seek. Using a composite index but filtering only on a non-leading column, or causing an implicit type cast between the query value and the column type, also defeats the index. You confirm the cause with EXPLAIN (or EXPLAIN ANALYZE in Postgres, which actually executes the plan and shows real row counts). Fixes include rewriting the predicate so the indexed column is compared directly, adding a functional index that matches the expression, or creating a covering index so the engine never visits the heap at all.",
+      "followUps": [
+        "What is the difference between EXPLAIN and EXPLAIN ANALYZE, and when is EXPLAIN ANALYZE dangerous to run?",
+        "How does a covering index avoid the heap lookup, and what trade-off does it introduce on writes?",
+        "If you have a composite index on (a, b), can a query that filters only on b use it efficiently?"
+      ],
+      "id": "7560120fcd9e",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "Default sort() Uses String Comparison",
+      "summary": "Array.prototype.sort() without a comparator converts elements to strings and sorts lexicographically, so \"12\" comes before \"3\" because the character '1' is less than '3'.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "arrays",
+        "sorting"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "const nums = [3, 12, 1, 25, 7];\nnums.sort();\nconsole.log(nums);",
+      "options": [
+        {
+          "label": "[1, 3, 7, 12, 25]"
+        },
+        {
+          "label": "[1, 12, 25, 3, 7]"
+        },
+        {
+          "label": "[25, 12, 7, 3, 1]"
+        },
+        {
+          "label": "[3, 12, 1, 25, 7]"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "When called without a comparator, Array.prototype.sort converts each element to a string and compares them by UTF-16 code unit order. The string \"12\" sorts before \"25\" because '1' < '2', and \"25\" sorts before \"3\" because '2' < '3'. Pass (a, b) => a - b for numeric sorting.",
+      "id": "18d10ae4c901",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "The Walrus Operator Leaks Out of Comprehensions",
+      "summary": "The walrus operator (:=) inside a list comprehension assigns into the enclosing scope, not the comprehension's own scope, so the variable survives after the comprehension finishes.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "comprehensions",
+        "scope"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "result = [y := x + 1 for x in range(3)]\nprint(result, y)",
+      "options": [
+        {
+          "label": "[1, 2, 3] 3"
+        },
+        {
+          "label": "NameError: name 'y' is not defined"
+        },
+        {
+          "label": "[1, 2, 3] 1"
+        },
+        {
+          "label": "[0, 1, 2] 2"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The walrus operator (:=) assigns a value as a side effect of an expression. Unlike the loop variable x, which is scoped to the comprehension, the walrus target y leaks into the enclosing scope by design (PEP 572). After the comprehension finishes, y retains its last assigned value: 2 + 1 = 3.",
+      "id": "a28a7f3ef255",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "iota Repeats the Previous Expression",
+      "summary": "When a const spec in Go omits its expression, Go repeats the previous spec's expression with the incremented iota counter, not just iota itself.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "iota",
+        "constants"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    const (\n        A = iota\n        B\n        C = iota * 2\n        D\n    )\n    fmt.Println(A, B, C, D)\n}",
+      "options": [
+        {
+          "label": "0 1 2 3"
+        },
+        {
+          "label": "0 1 4 5"
+        },
+        {
+          "label": "0 1 4 6"
+        },
+        {
+          "label": "0 1 4 8"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "In a const block, omitting the expression makes Go repeat the previous line's expression with an incremented iota. After C = iota * 2, the spec for D implicitly reuses iota * 2. Since D's iota value is 3, D evaluates to 3 × 2 = 6, not C + 1 and not C × 2.",
+      "id": "f713c1ae118d",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
+    {
+      "title": "Short-Circuit && Skips Side Effects",
+      "summary": "Java's && operator short-circuits when the left operand is false, meaning the right operand — and any side effects like increments — is never evaluated.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "java",
+        "operators",
+        "short-circuit"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 0;\n        boolean b = (x++ > 0) && (x++ > 1);\n        System.out.println(x + \" \" + b);\n    }\n}",
+      "options": [
+        {
+          "label": "2 true"
+        },
+        {
+          "label": "2 false"
+        },
+        {
+          "label": "1 false"
+        },
+        {
+          "label": "1 true"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "The && operator short-circuits: when the left operand is false, the right operand is never evaluated. The first x++ uses post-increment, so the comparison sees 0 and then sets x to 1. Since 0 > 0 is false, the second x++ never runs, leaving x at 1 and b as false.",
+      "id": "b180c4a6edcf",
+      "publishedAt": "2026-12-16T10:30:05.507Z"
+    },
     {
       "title": "Maryland Declared a State of Emergency Over AI-Automated Cyberattacks — a First in U.S. History",
       "summary": "Governor Moore activated the National Guard after AI-driven attack tooling took the state's unemployment insurance system offline. The emergency declaration explicitly names AI as the attack vector, not a traditional breach — a legal and policy first that reframes AI-enabled attacks as a category of disaster, not just a crime. At least 17 other states reported incidents in the same wave.",
