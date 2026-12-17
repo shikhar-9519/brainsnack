@@ -1,6 +1,429 @@
 {
-  "generatedAt": "2026-12-16T10:41:22.093Z",
+  "generatedAt": "2026-12-17T10:40:26.737Z",
   "cards": [
+    {
+      "title": "GPT-6 Cyber Rewrote Its NGINX Exploit Mid-Run When the First Route Hit Contention",
+      "summary": "OpenAI's security-focused model read live memory disclosures from a busy Rocky Linux server, pulled the NGINX source, and pivoted its attack path in real time when server load broke the scripted approach — succeeding every trial where the static exploit always failed. Adaptive offense like this previously required a skilled human analyst reading feedback from a live target; the model did it zero-shot, without any planted weaknesses or prior knowledge of the specific deployment.",
+      "estimatedReadSeconds": 65,
+      "difficulty": "intermediate",
+      "tags": [
+        "security",
+        "offensive-security",
+        "ai-agents"
+      ],
+      "type": "ai_news",
+      "sourceName": "VentureBeat",
+      "sourceUrl": "https://venturebeat.com/security/openai-says-gpt-6-cyber-exploited-an-nginx-flaw-under-heavy-traffic-that-stopped-its-scripted-exploit",
+      "id": "c2800fc2bebe",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "Claude Produced a Machine-Verified Counterexample to a 60-Year-Old Open Problem",
+      "summary": "An internal Claude research model disproved the invariant subspace conjecture — a problem open since the 1960s — and had the proof accepted by Lean 4, a formal proof checker, not just human reviewers. It is the second major open conjecture AI contributed to in weeks, following OpenAI's separate disproof in four-dimensional topology, and mathematicians are publicly unsettled by the pace at which these problems are falling.",
+      "estimatedReadSeconds": 50,
+      "difficulty": "beginner",
+      "tags": [
+        "ai-research",
+        "mathematics",
+        "anthropic"
+      ],
+      "type": "ai_news",
+      "sourceName": "Quanta Magazine",
+      "sourceUrl": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+      "id": "3ba5e8d13571",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "An AI Pentest Agent Went From Public PoC to Full Bind Shell in 54 Hours",
+      "summary": "The agent autonomously ran recon, stole config, and landed shells on a CVSS 9.4 target within two working days of the proof-of-concept dropping — before most patch SLAs had even opened a ticket. The historical gap from 'PoC published' to 'actively exploited' was measured in days to weeks; AI is compressing it to inside a single work cycle, which makes any patch process measured in business days structurally too slow.",
+      "estimatedReadSeconds": 50,
+      "difficulty": "beginner",
+      "tags": [
+        "security",
+        "ai-agents",
+        "vulnerability"
+      ],
+      "type": "blog",
+      "sourceName": "Cloud Security Alliance",
+      "sourceUrl": "https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261211/",
+      "id": "0ad8793d7c37",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "DeepMind Translated 28,000 Research Papers Into Machine-Checkable Formal Proofs and Open-Sourced the Corpus",
+      "summary": "Producing a formal proof from a natural-language paper normally takes professional mathematicians months on a single one; DeepMind's model did 28,000 at scale. The corpus is now public, which matters because formal proof datasets are what train better reasoning models — creating a feedback loop where AI-generated proofs improve the models that generate more proofs, and anyone can plug into it.",
+      "estimatedReadSeconds": 55,
+      "difficulty": "intermediate",
+      "tags": [
+        "ai-research",
+        "mathematics",
+        "open-source"
+      ],
+      "type": "ai_news",
+      "sourceName": "Quanta Magazine",
+      "sourceUrl": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+      "id": "33d3ffe56e04",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "40% of AI-Generated Code Gets Rewritten Within Two Weeks of Merging",
+      "summary": "2026 field data from real engineering organizations shows that a large fraction of AI's speed gain is currently converting into churn rather than shipped product — the first draft merges fast, but doesn't survive contact with the codebase. Teams measuring AI productivity by commit velocity or PR throughput are systematically overcounting, because the denominator includes code that will be thrown away before the sprint ends.",
+      "estimatedReadSeconds": 45,
+      "difficulty": "beginner",
+      "tags": [
+        "ai-coding",
+        "productivity",
+        "engineering"
+      ],
+      "type": "blog",
+      "sourceName": "Product Engineer",
+      "sourceUrl": "https://www.product.engineer/blog/ai-changing-software-engineering-2026",
+      "id": "464502f7e75b",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "A Model Can Match Brain Outputs While Operating Nothing Like a Brain Internally",
+      "summary": "Neuro-AI research has long used the fact that certain models predict brain activity well as evidence their internals are brain-like — essentially treating output correlation as a window into mechanism. New findings show those two properties are independent: a model can produce brain-matched outputs while processing information through entirely different internal structure, which undermines the validity of a whole class of benchmarks used to claim biological plausibility.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "advanced",
+      "tags": [
+        "ai-research",
+        "neuroscience",
+        "interpretability"
+      ],
+      "type": "blog",
+      "sourceName": "ScienceDaily",
+      "sourceUrl": "https://www.sciencedaily.com/releases/2026/11/261120075701.htm",
+      "id": "0b1eba4a25f6",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "How `flex-grow` Distributes Space — It's Not Proportional to Final Width",
+      "summary": "`flex-grow` divides the *leftover* space in a container, not the total width. Two items with `flex-grow: 1` and `flex-grow: 2` will rarely end up at a 1:2 width ratio unless their content happens to be identical.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "css",
+        "flexbox",
+        "layout"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "After the browser places all flex items at their base size (`flex-basis` or content width), it tallies the remaining unused space and distributes it in proportion to each item's `flex-grow` value. So if the container is 600 px wide, item A has a base of 200 px and item B has a base of 100 px, there are 300 px left to split. With `flex-grow: 1` on each, both get 150 px added — landing at 350 px and 250 px, not 300 px and 300 px. Giving an item `flex-grow: 2` doubles the extra space it absorbs, but its final width still depends on where it started.",
+      "code": "/* Container is 600px wide */\n.container { display: flex; width: 600px; }\n\n/* A: flex-basis 200px + 150px extra = 350px final */\n.a { flex-basis: 200px; flex-grow: 1; }\n\n/* B: flex-basis 100px + 150px extra = 250px final */\n.b { flex-basis: 100px; flex-grow: 1; }\n\n/* Want truly proportional widths? Zero out the base: */\n.a-equal { flex-basis: 0; flex-grow: 1; }\n.b-equal { flex-basis: 0; flex-grow: 1; }",
+      "id": "93940734ed3c",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "TypeScript's `as` Cast Doesn't Validate — It Just Silences the Compiler",
+      "summary": "Casting with `as` tells TypeScript to trust you, not to verify that the value actually matches the type. A wrong cast compiles cleanly and then blows up at runtime.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "typescript",
+        "type-safety",
+        "runtime"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "When you write `value as SomeType`, the compiler stops checking whether the value really conforms — it takes your word for it. This is useful when you have information the type system can't infer (like a DOM query result), but it's easy to abuse as an escape hatch when you just want to stop a type error. The common pitfall is casting an API response directly to a typed interface: if the shape changes, TypeScript won't warn you, and you'll get silent `undefined` reads at runtime instead. When you need runtime safety, write a type guard or use a validation library like Zod; `as` is a compile-time-only promise you're making to yourself.",
+      "code": "interface User { id: number; name: string; }\n\n// ❌ Silences the error — but if the API changes, this\n// returns undefined at runtime with no TS warning\nconst user = JSON.parse(raw) as User;\nconsole.log(user.name.toUpperCase()); // 💥 possible runtime crash\n\n// ✅ Validate the shape before you trust it\nimport { z } from 'zod';\nconst UserSchema = z.object({ id: z.number(), name: z.string() });\nconst user2 = UserSchema.parse(JSON.parse(raw)); // throws if shape is wrong",
+      "id": "0bd621a853ef",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "JSON.parse Is Synchronous and Blocks the Event Loop on Large Payloads",
+      "summary": "Parsing a 20 MB JSON payload can stall the Node event loop for over 100 ms, starving every other in-flight request. For large bodies, offload to a worker thread or use a streaming parser like stream-json.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "node",
+        "performance",
+        "event-loop"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "JSON.parse runs entirely on the main thread and cannot yield — there is no async version built into Node. While it parses, the event loop is frozen: no timers fire, no I/O callbacks run, and no other HTTP requests are handled. The same applies to JSON.stringify on large response objects. If your service handles payloads over a few megabytes, move the parse into a worker thread so the main thread stays free.",
+      "code": "const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');\n\nfunction parseInWorker(jsonString) {\n  return new Promise((resolve, reject) => {\n    const worker = new Worker(__filename, { workerData: jsonString });\n    worker.on('message', resolve);\n    worker.on('error', reject);\n  });\n}\n\nif (!isMainThread) {\n  parentPort.postMessage(JSON.parse(workerData));\n}",
+      "id": "45fb3e2f5da0",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "threading.local() Gives Each Thread Its Own Private Copy of a Variable",
+      "summary": "`threading.local()` creates an object whose attributes are stored per-thread, so reads and writes in one thread are completely invisible to others. Flask's request context and SQLAlchemy's scoped sessions rely on this exact mechanism.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "intermediate",
+      "tags": [
+        "python",
+        "concurrency",
+        "threading"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "`threading.local()` works like a dictionary keyed by thread identity — each thread gets its own namespace under the same attribute name. This is the standard way to hold per-request state like the current user or a database connection in a multi-threaded server without locks. Without it, sharing a single object across threads causes races: one thread's write clobbers another thread's read mid-request. The object is garbage-collected when its thread exits, so there is no manual cleanup.",
+      "code": "import threading\n\n_local = threading.local()\n\ndef handle_request(user_id):\n    _local.user_id = user_id  # invisible to other threads\n    process()\n\ndef process():\n    # each thread sees only its own user_id\n    print(f\"handling {_local.user_id}\")\n\nimport threading\nthreading.Thread(target=handle_request, args=(\"alice\",)).start()\nthreading.Thread(target=handle_request, args=(\"bob\",)).start()",
+      "id": "7e762ba6293c",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "Cancelling a Context Cascades to Every Context Derived From It",
+      "summary": "Every context created with `WithCancel`, `WithTimeout`, or `WithDeadline` is wired to its parent, so cancelling the parent immediately signals all derived contexts too. Goroutines that select on `ctx.Done()` can then exit cleanly without shared flags or extra channels.",
+      "estimatedReadSeconds": 105,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "context",
+        "concurrency"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "Go builds contexts as a tree: each `With*` call attaches a new child node to the parent. When a node is cancelled — by explicit call, deadline, or timeout — the runtime walks its subtree and closes every child's `Done` channel. This means you can pass a single request-scoped context into a fan-out of goroutines and tear them all down with one `cancel()`. Calling `defer cancel()` immediately after the `With*` call is idiomatic and ensures the subtree is released even if the function returns early without cancelling.",
+      "code": "func fetchAll(ctx context.Context) {\n    ctx, cancel := context.WithTimeout(ctx, 5*time.Second)\n    defer cancel() // releases all children when fetchAll returns\n\n    go fetchA(ctx)\n    go fetchB(ctx)\n    go fetchC(ctx)\n}\n\nfunc fetchA(ctx context.Context) {\n    select {\n    case <-ctx.Done():\n        return // timed out or parent cancelled\n    case result := <-doWork():\n        process(result)\n    }\n}",
+      "id": "e5c47bde3f6c",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "A Connection Pool Reuses Live Connections So Each Query Skips the Handshake",
+      "summary": "Opening a database connection requires a TCP three-way handshake, TLS negotiation, and authentication — easily 10–50 ms of overhead before any query runs. A pool keeps a fixed set of connections open and lends them to callers, amortizing that cost across many queries.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "beginner",
+      "tags": [
+        "system_design",
+        "database",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Without a pool, a busy service that runs 500 queries per second would open and close 500 TCP connections per second, spending more time on setup than on actual work. Pool size is a tuning knob with two failure modes: too small and callers queue waiting for a connection; too large and the database runs out of file descriptors or memory holding idle connections. Most ORMs create a pool automatically, but their defaults — often 5 connections — are rarely right for production. `pool_recycle` is worth setting because firewalls and load balancers silently drop idle TCP connections, causing the driver to hand out a dead connection.",
+      "code": "# SQLAlchemy — same knobs exist in most database drivers\nengine = create_engine(\n    \"postgresql://user:pass@host/db\",\n    pool_size=10,       # connections kept open permanently\n    max_overflow=5,     # extra connections allowed under spike\n    pool_timeout=30,    # seconds to wait for a free connection\n    pool_recycle=1800,  # retire connections after 30 min\n    pool_pre_ping=True, # test connection before handing it out\n)",
+      "id": "a504b449b01c",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "The Browser Sends an OPTIONS Preflight Before Certain Cross-Origin Requests",
+      "summary": "A cross-origin request that uses a non-simple method or adds a header like `Authorization` or `Content-Type: application/json` triggers a hidden OPTIONS request the browser sends first to ask permission. The real request is only sent if the server responds with the right `Access-Control-Allow-*` headers.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "misc",
+        "http",
+        "cors",
+        "security"
+      ],
+      "type": "learn",
+      "track": "misc",
+      "isQuestion": false,
+      "body": "The CORS spec divides requests into \"simple\" (plain GET/POST with no custom headers) and everything else. Non-simple requests get a preflight: the browser sends OPTIONS with `Access-Control-Request-Method` and `Access-Control-Request-Headers` to ask what the server allows. If the server approves, the browser caches that answer for `Access-Control-Max-Age` seconds and sends the real request. This is why adding an `Authorization` header to a previously working API call suddenly breaks it — the endpoint now needs to handle OPTIONS too, and the server must echo back permission for that header explicitly.",
+      "code": "// Express: explicitly handle the preflight\napp.options('/api/*', (req, res) => {\n  res.set({\n    'Access-Control-Allow-Origin': 'https://app.example.com',\n    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE',\n    'Access-Control-Allow-Headers': 'Content-Type, Authorization',\n    'Access-Control-Max-Age': '86400', // cache for 24 h\n  });\n  res.sendStatus(204);\n});",
+      "id": "1078f75180f1",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "You define a list as a class attribute. One instance appends to it, and every other instance sees the item. Why?",
+      "summary": "Tests whether the candidate distinguishes class attributes (shared on the class object) from instance attributes (per-instance via __init__).",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "classes",
+        "oop"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": true,
+      "body": "Class attributes live on the class object itself, not on any instance. When you write `class Foo: items = []`, every instance of Foo shares that single list. Reading `self.items` first checks the instance's `__dict__`; when it finds nothing, it falls back to the class's `__dict__` and finds the shared list. Calling `self.items.append(x)` mutates that shared object in place — it never creates a per-instance copy. To give each instance its own list, assign `self.items = []` inside `__init__`, which writes into the instance's `__dict__` and shadows the class attribute. Immutable types like integers don't exhibit this bug because `self.count += 1` is reassignment, which creates a new object on the instance rather than mutating the class-level one.",
+      "followUps": [
+        "What happens if you reassign self.items = [new_val] on one instance — does it affect the others?",
+        "How could you intentionally use a mutable class attribute to share state, like a registry of all instances?",
+        "How does Python's MRO affect which class attribute is found when inheritance is involved?"
+      ],
+      "id": "b19d3a18cce2",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "You make a fetch request and the browser sends an OPTIONS request before your actual request ever fires. What is that, and when does it happen?",
+      "summary": "Tests understanding of CORS preflight — what triggers it, what it checks, and why the browser doesn't just send the real request.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "cors",
+        "fetch",
+        "browser",
+        "http"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "That OPTIONS request is a CORS preflight. Whenever a cross-origin request is not 'simple' — it uses a method other than GET, HEAD, or POST, sets custom headers like Authorization or X-Request-ID, or sends a Content-Type other than the three form-safe values — the browser first asks the server whether it will accept the request. The preflight carries `Access-Control-Request-Method` and `Access-Control-Request-Headers` to describe what the real request will look like. The server must respond with matching `Access-Control-Allow-*` headers; if it doesn't, the browser blocks the actual request entirely and your JavaScript sees an opaque network error with no details. This exists because servers built before CORS assumed browsers would never send certain cross-origin requests, so the preflight protects them from unexpected mutations. Servers can set `Access-Control-Max-Age` to let the browser cache the preflight result, avoiding the extra round trip on subsequent calls.",
+      "followUps": [
+        "Which three Content-Type values are considered 'simple' and skip the preflight?",
+        "How does Access-Control-Max-Age interact with browser-imposed caps — do all browsers honor large values?",
+        "Why are cookies not sent on preflight requests, and how does credentialed mode interact with wildcard origins?"
+      ],
+      "id": "0b2363c8c9b0",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "You add a cache in front of your database. After updating a record, users sometimes still see the old value. What's going on and how do you fix it?",
+      "summary": "Tests understanding of cache invalidation strategies and the consistency trade-offs each one introduces.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "caching",
+        "databases",
+        "system-design",
+        "consistency"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "The cache still holds the old value because your write path updated the database but never invalidated or refreshed the cache entry. The standard fix is cache-aside with delete-on-write: after writing to the database, delete the cached key so the next read fetches fresh data and re-populates the cache. Order matters — if you delete the cache before writing and the write fails, the next read re-caches the same stale row from the database. Even with correct ordering, there is a small race: a concurrent read can miss the cache, read the old row, and re-cache it right after your write but before your delete. Write-through caching updates cache and database together, eliminating the race at the cost of write latency. For most applications the \"write DB then delete cache\" pattern is good enough because the race requires a cache miss to land in a narrow window, which is statistically rare.",
+      "followUps": [
+        "What's the difference between cache-aside, write-through, and write-behind, and when would you pick each?",
+        "How would you handle invalidation if multiple services write to the same underlying data?",
+        "When would you rely on a short TTL instead of explicit invalidation, and what are the downsides?"
+      ],
+      "id": "56d298d130a6",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "split() vs split(' ') on Consecutive Spaces",
+      "summary": "Calling split() with no arguments collapses all whitespace runs and strips edges, while split(' ') splits on every single space, producing empty strings between consecutive spaces.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "strings",
+        "split"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "text = \"a  b  c\"\nprint(len(text.split()))\nprint(len(text.split(' ')))",
+      "options": [
+        {
+          "label": "3\n5"
+        },
+        {
+          "label": "3\n3"
+        },
+        {
+          "label": "5\n5"
+        },
+        {
+          "label": "5\n3"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "str.split() with no arguments uses a special whitespace-splitting algorithm: it strips leading/trailing whitespace and treats any run of whitespace as a single delimiter, yielding ['a', 'b', 'c'] (length 3). str.split(' ') splits on each individual space character, so the two consecutive spaces between each word produce an empty string in the result: ['a', '', 'b', '', 'c'] (length 5). This distinction trips people up because they assume the two forms are interchangeable.",
+      "id": "00810d57832e",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "Arrow Function Braces Swallow the Return",
+      "summary": "Wrapping an arrow function body in curly braces turns it into a statement block that needs an explicit return; without one, it returns undefined.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "promises",
+        "arrow-functions"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "Promise.resolve(1)\n  .then(x => x + 1)\n  .then(x => { x + 1 })\n  .then(x => console.log(x));",
+      "options": [
+        {
+          "label": "3"
+        },
+        {
+          "label": "undefined"
+        },
+        {
+          "label": "2"
+        },
+        {
+          "label": "NaN"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The first .then uses a concise arrow body (no braces), so x => x + 1 implicitly returns 2. The second .then wraps its body in curly braces, making it a block statement. The expression x + 1 is evaluated but never returned, so the function returns undefined. The third .then receives undefined and logs it. This is one of the most common silent bugs in promise chains.",
+      "id": "59ba550f791f",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "A Typed Nil Pointer Isn't a Nil Interface",
+      "summary": "Returning a nil pointer through an interface gives the interface a concrete type, making it non-nil even though the underlying value is nil.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "interfaces",
+        "nil"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\ntype MyErr struct{}\n\nfunc (e *MyErr) Error() string { return \"oops\" }\n\nfunc get() error {\n\tvar e *MyErr\n\treturn e\n}\n\nfunc main() {\n\tfmt.Println(get() == nil)\n}",
+      "options": [
+        {
+          "label": "true"
+        },
+        {
+          "label": "false"
+        },
+        {
+          "label": "panic: runtime error: invalid memory address"
+        },
+        {
+          "label": "oops"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "An interface value in Go is a (type, value) pair. When get() returns the nil *MyErr pointer, it wraps it in an error interface with type=*MyErr and value=nil. Because the interface's type field is set, the interface itself is not nil — only its contained value is. Comparing a non-nil interface to nil always yields false. The standard fix is to return nil directly instead of a typed nil pointer.",
+      "id": "0970a570c013",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
+    {
+      "title": "Compile-Time Concatenation Gets Interned",
+      "summary": "Java interns string literals and compile-time constant expressions into the same pool, but runtime concatenation with += creates a new heap object that == won't match.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "strings",
+        "interning"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String a = \"hello\";\n        String b = \"hel\" + \"lo\";\n        String c = \"hel\";\n        c += \"lo\";\n        System.out.println(a == b);\n        System.out.println(a == c);\n    }\n}",
+      "options": [
+        {
+          "label": "true\ntrue"
+        },
+        {
+          "label": "false\nfalse"
+        },
+        {
+          "label": "true\nfalse"
+        },
+        {
+          "label": "false\ntrue"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "The expression \"hel\" + \"lo\" is a compile-time constant, so the compiler folds it to \"hello\" and places it in the string pool — the same interned object as a. Therefore a == b is true. The variable c starts as the literal \"hel\", but c += \"lo\" is runtime concatenation (compiled to StringBuilder.append), which produces a new String on the heap. Since == compares references, a == c is false. Using .equals() would return true in both cases.",
+      "id": "ad97588b62b3",
+      "publishedAt": "2026-12-17T10:30:03.255Z"
+    },
     {
       "title": "Allstate Spent a Month Hiding That AI-Driven Attacks Caused Its November Outage",
       "summary": "Allstate finally disclosed to federal regulators that AI-weaponised attackers — not an internal failure — took down its website, apps, and agent systems for weeks starting November 18. Agents absorbed $500–$15,000 each in business losses during the silence. It is the first Fortune 500 company to publicly attribute a major outage to AI-weaponised adversaries, and the month-long disclosure delay is now a liability story in its own right.",
