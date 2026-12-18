@@ -1,6 +1,445 @@
 {
-  "generatedAt": "2026-12-17T10:40:26.737Z",
+  "generatedAt": "2026-12-18T10:43:10.137Z",
   "cards": [
+    {
+      "title": "Ten Dormant Neurons Are All It Takes to Backdoor an Open-Weight Model",
+      "summary": "Microsoft Research demonstrated that an attacker with only inference-level compute — no training rig — can surgically rewrite fewer than ten rarely-firing neurons in an open-weight model to implant a sleeper behaviour that activates on a trigger token while passing every standard safety evaluation unchanged. The practical consequence: any team importing weights they did not produce themselves now has a supply-chain threat that standard benchmarking cannot detect, making weight auditing before deployment a real security step rather than a theoretical one.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "security",
+        "llm",
+        "open-weights"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv / Microsoft Research",
+      "sourceUrl": "https://arxiv.org/abs/2611.15118",
+      "id": "4ae9ccc26613",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "OpenAI and Anthropic Coordinated Rather Than Competed on Cryptography Vulnerabilities",
+      "summary": "Both labs disclosed that pre-release model runs surfaced long-hidden weaknesses in cryptographic schemes used to protect internet traffic, corroborating a US government warning issued days earlier. NIST's post-quantum standards are unaffected, but both companies are accelerating their own migrations to post-quantum cryptography ahead of schedule. The coordination signal is the story: rivals who normally compete on every announcement chose joint disclosure, which suggests they assessed the risk as serious enough that being first to publish wasn't worth the downside.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "intermediate",
+      "tags": [
+        "cryptography",
+        "security",
+        "ai"
+      ],
+      "type": "ai_news",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "id": "c70127a8bebc",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "DeepSeek's Latest Open Model Was Co-Trained on Huawei Chips — a First at This Capability Tier",
+      "summary": "DeepSeek V4.1-Flash-1214 adds computer use (screen observation and GUI control) and parallel tool calls under MIT license, pushing Terminal-Bench from 38.5 to 61.1. The buried detail is the training stack: it ran jointly on Nvidia and Huawei Ascend hardware, the first time a model at frontier capability has been produced without dependence on US-restricted chips. That changes the export-control calculus — competitive open weights are now producible on domestic Chinese hardware, which removes the assumption underlying most chip-restriction strategy.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "open-source",
+        "geopolitics",
+        "llm",
+        "agents"
+      ],
+      "type": "ai_news",
+      "sourceName": "VentureBeat",
+      "sourceUrl": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control",
+      "id": "18aac48e189f",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "GPT-6.3 Astra Can Now Work Autonomously for 24 Hours on a Single Prompt",
+      "summary": "Persistent Mode in the Responses API lets Astra run a task for up to 24 hours, checking its own progress and trying alternate approaches without a new prompt. OpenAI reports 78.5% accuracy on hard math research problems in persistent mode versus 67.3% at maximum reasoning effort without it. For developers, this collapses what was previously an orchestration problem — nightly refactor sweeps, deep research pipelines, long CI-style jobs — into a single API call, which shifts where you draw the boundary between your code and the model.",
+      "estimatedReadSeconds": 65,
+      "difficulty": "beginner",
+      "tags": [
+        "agents",
+        "api",
+        "openai"
+      ],
+      "type": "ai_news",
+      "sourceName": "SmartScope",
+      "sourceUrl": "https://smartscope.blog/en/blog/gpt-6-3-astra-persistent-mode-up-24-2026/",
+      "id": "b01b3141be8a",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "Where AI-Heavy Teams Actually Spend Their Time: More Incidents, Not Less Work",
+      "summary": "The Pragmatic Engineer's reporting on teams where AI generates 50–80% of merged code found that senior engineers are spending more time on incident response than on new features — consistent with the Faros telemetry from 22,000 developers showing AI adoption tripling incident rates. The underlying mechanism is specific: AI accelerates execution but not comprehension of the system, so the people who understand the whole still do, they just spend a larger share of their hours on fires the AI started. This is the piece to send when someone argues that AI output volume means you need fewer engineers.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "engineering",
+        "ai",
+        "productivity"
+      ],
+      "type": "blog",
+      "sourceName": "The Pragmatic Engineer",
+      "sourceUrl": "https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what",
+      "id": "bb58b0154f0b",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "Cloudflare Bought the Open-Source Secrets Manager Built for AI Agents — and Killed the Paid Tier",
+      "summary": "Varlock, which manages API keys and credentials specifically for agentic workflows, was acquired by Cloudflare and folded into Cloudflare Secrets Store. The team dropped plans for a hosted paid product and the library stays MIT. The architectural signal is worth noting: Cloudflare is betting that secrets management for AI agents belongs in the network layer rather than as an application-level add-on — the same reasoning that put TLS termination and DDoS mitigation there rather than in app code. That framing has implications for where you put credential handling in an agentic pipeline.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "intermediate",
+      "tags": [
+        "security",
+        "agents",
+        "cloudflare"
+      ],
+      "type": "ai_news",
+      "sourceName": "Dataconomy",
+      "sourceUrl": "https://dataconomy.com/2026/12/03/cloudflare-acquires-varlock-to-protect-secrets-from-ai/",
+      "id": "28b2da8bd39f",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "z-index Only Works on Positioned Elements",
+      "summary": "Setting z-index on a statically positioned element does nothing — the property is silently ignored. You need to give the element a position other than the default `static` before the browser will honour any z-index value.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "css",
+        "layout",
+        "stacking"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "The browser maintains a stacking context for each positioned element (relative, absolute, fixed, or sticky). An element with `position: static` never enters that context, so z-index has nothing to act on and is discarded without warning. This is why endlessly raising z-index sometimes fixes nothing — the element itself is the problem, not the number. Adding `position: relative` with no offset is the minimal fix that changes stacking without affecting layout.",
+      "code": "/* z-index silently ignored — element is static */\n.tooltip {\n  z-index: 999; /* does nothing */\n}\n\n/* Works — element now participates in stacking */\n.tooltip {\n  position: relative; /* or absolute/fixed/sticky */\n  z-index: 999;\n}\n\n/* Same rule applies to children: a child can't\n   exceed the z-index of a stacking context ancestor */",
+      "id": "64593af6a49f",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "useRef Holds Mutable Values Without Triggering Re-renders",
+      "summary": "useRef isn't just for DOM nodes — it's how you store any value that should survive re-renders but whose changes should not cause a re-render. The object it returns stays the same across the component's lifetime; only `.current` changes.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "hooks",
+        "state"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "Every time you call useState, React schedules a re-render when the value changes. useRef gives you a plain object `{ current: value }` that React never watches — writing to `.current` is a direct mutation with no side effects on the render cycle. This makes it the right tool for things like interval IDs, the previous value of a prop, or a flag that tracks whether the component has mounted. Because the ref object itself is stable, it's also safe to put inside a useEffect dependency array without causing infinite loops.",
+      "code": "import { useEffect, useRef } from 'react';\n\nfunction useDebounce(callback, delay) {\n  const timerRef = useRef(null);\n\n  return (...args) => {\n    clearTimeout(timerRef.current);       // safe across renders\n    timerRef.current = setTimeout(() => { // mutation, no re-render\n      callback(...args);\n    }, delay);\n  };\n}\n// timerRef.current holds the latest ID without\n// useState's render overhead or stale-closure risk.",
+      "id": "244da27ac17d",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "require() Returns the Same Object Every Time — Mutations Are Shared",
+      "summary": "Node.js evaluates a module file once, stores the export in require.cache, and returns that exact object on every subsequent require(). Mutating it in one file silently changes what every other importer sees.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "node",
+        "modules",
+        "caching"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "When Node.js first resolves a module path it runs the file and caches the resulting export object keyed to the absolute path. Every later require() call with that path skips the file entirely and returns the cached reference. Because the export is a plain JavaScript object, assigning a property on it is visible to all importers — this is how database client singletons work, but it also means you can accidentally share mutable state across files without realising it. Resetting the cache (delete require.cache[key]) is occasionally used in tests to force a fresh load.",
+      "code": "// config.js\nmodule.exports = { debug: false };\n\n// a.js\nconst config = require('./config');\nconfig.debug = true; // mutates the cached export\n\n// b.js — loaded after a.js\nconst config = require('./config');\nconsole.log(config.debug); // true — same object, not a copy",
+      "id": "30a18fa3376e",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "A Generator Expression Produces Values One at a Time and Holds Almost Nothing in Memory",
+      "summary": "Parentheses instead of brackets create a generator object that yields one element per iteration rather than materialising the full sequence. The loop body runs on demand, not up front.",
+      "estimatedReadSeconds": 85,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "memory",
+        "generators"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "A list comprehension evaluates every element immediately and allocates a list large enough to hold them all. A generator expression instead creates a small iterator object that stores only the loop variable and its current position — the actual computation is deferred until something calls next(). This matters when processing large query result sets or file streams: a generator lets you pipeline each row through your logic without ever holding the whole dataset in memory. Passing a generator to any function that accepts an iterable (sum, max, csv.writer) works transparently.",
+      "code": "import sys\n\nsquares_list = [x * x for x in range(100_000)]\nsquares_gen  = (x * x for x in range(100_000))\n\nprint(sys.getsizeof(squares_list))  # ~824,456 bytes\nprint(sys.getsizeof(squares_gen))   #       208 bytes",
+      "id": "961ddf8d590c",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "Optional.orElse() Evaluates Its Argument Eagerly — orElseGet() Is the Lazy Version",
+      "summary": "orElse(value) receives an already-computed value because Java evaluates arguments before the method runs, so the fallback executes unconditionally. orElseGet(() -> value) wraps the fallback in a Supplier that only runs when the Optional is empty.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "optional",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "This is a consequence of Java's strict evaluation order: by the time Optional.orElse() is called, whatever expression you passed has already been evaluated and its result handed to the method. If the Optional is non-empty the result is thrown away unused. orElseGet() sidesteps this by accepting a lambda — the lambda body is only invoked when the Optional is empty. The difference is irrelevant for a constant default but significant when the fallback involves a database query, an HTTP call, or object construction with notable cost.",
+      "code": "Optional<User> user = findById(id);\n\n// BAD: queryDatabase() runs on every call,\n//      even when user is present.\nUser u1 = user.orElse(queryDatabase());\n\n// GOOD: lambda executes only when user is empty.\nUser u2 = user.orElseGet(() -> queryDatabase());",
+      "id": "49bb0900aca6",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "Concurrent Writes to a Go Map Cause a Runtime Panic, Not Silent Corruption",
+      "summary": "Go's map implementation detects a concurrent write racing with any other access and immediately crashes the program with a fatal error. This is intentional — it surfaces data races that would otherwise be non-deterministic.",
+      "estimatedReadSeconds": 95,
+      "difficulty": "beginner",
+      "tags": [
+        "go",
+        "concurrency",
+        "maps"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "Unlike most data races, which silently corrupt data, the Go runtime has a lightweight sentinel built into the map type that tracks in-flight writes. If a second goroutine touches the same map while a write is in progress, the runtime panics with 'concurrent map read and map write' — fast feedback instead of a Heisenbug. Multiple concurrent reads with no writes are safe. For maps that are written infrequently, sync.RWMutex lets many readers proceed in parallel while writers take exclusive access; sync.Map is optimised for high-read, low-write or append-only patterns.",
+      "code": "var mu sync.RWMutex\ncache := make(map[string]string)\n\n// goroutine writing\nmu.Lock()\ncache[\"key\"] = \"value\"\nmu.Unlock()\n\n// goroutine reading\nmu.RLock()\nval := cache[\"key\"]\nmu.RUnlock()\nfmt.Println(val)",
+      "id": "c1e20a5a92e1",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "A Composite Index Is Only Usable from the Left — Column Order Decides Which Queries It Serves",
+      "summary": "An index on (a, b) can be used for queries that filter on a alone or on (a, b) together, but it cannot serve a filter on b alone. The index is physically sorted by a first, then b within each a value.",
+      "estimatedReadSeconds": 105,
+      "difficulty": "beginner",
+      "tags": [
+        "sql",
+        "indexes",
+        "database"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Think of a composite index as a phone book sorted by last name then first name: you can binary-search for everyone named Smith, or for John Smith specifically, but you cannot binary-search for every John without scanning the whole book. The database query planner can use any left-anchored prefix of the index columns in order, and stops as soon as it encounters a column that is absent from the WHERE clause. Adding a highly selective column at the front of an existing index can make it useful for far more queries, while appending it to the end may help only queries that already filter on the earlier columns.",
+      "code": "-- Index ordered (status, created_at)\nCREATE INDEX idx_orders ON orders (status, created_at);\n\n-- Uses index: leading column present\nSELECT * FROM orders WHERE status = 'pending';\n\n-- Uses index: full prefix match\nSELECT * FROM orders\nWHERE  status = 'pending'\n  AND  created_at > now() - interval '1 day';\n\n-- Cannot use index: leading column absent\nSELECT * FROM orders\nWHERE  created_at > now() - interval '1 day';",
+      "id": "c8a6f53f1d5a",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "Optimistic Locking Detects Conflicts at Write Time Instead of Holding a Lock at Read Time",
+      "summary": "Optimistic locking reads a row without acquiring a database lock, then verifies at update time that no other writer changed it in the meantime using a version column. If the version has changed, the update affects zero rows and the caller retries.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "sql",
+        "concurrency",
+        "locking"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "The standard implementation adds an integer version column to the table. Your SELECT reads the row and its current version; your UPDATE includes WHERE version = that_version and bumps the version on success. If a concurrent writer committed between your read and write, the version will have advanced and your WHERE clause matches nothing — you detect the conflict from the affected-row count and retry the whole operation. This avoids the throughput cost of SELECT FOR UPDATE (pessimistic locking) for workloads where simultaneous edits to the same row are rare. Use pessimistic locking when conflicts are frequent or when retrying is expensive or semantically tricky.",
+      "code": "-- Read row; remember version\nSELECT id, balance, version\nFROM   accounts\nWHERE  id = 42;\n-- suppose version = 7\n\n-- Write succeeds only if nobody else changed it\nUPDATE accounts\nSET    balance = balance - 100,\n       version = version + 1\nWHERE  id = 42\n  AND  version = 7;\n\n-- affected rows = 0 → conflict → retry",
+      "id": "ebe85b819a6d",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "You use a setTimeout inside a useEffect. When the callback fires two seconds later, it logs the initial value of a state variable, not the current one. Why?",
+      "summary": "Tests whether the candidate understands that React hooks create closures that capture state values at render time, not live references.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "closures",
+        "hooks"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "When a React component renders, its function body executes and creates a fresh closure. Any callback defined during that render — including one passed to setTimeout — captures the state values as they existed at that moment, not a live reference to React's internal state. When the timeout fires later, it reads the value that was captured, which is now stale if the user changed state between renders. This is fundamental to how JavaScript closures work: they close over the value of a variable at the time the closure is created. The standard fix is to store the latest value in a useRef, whose mutable .current property always reflects the newest state across renders. You can also use the functional updater form of setState (setCount(prev => prev + 1)) when you need the latest value inside a state update, but that only helps when setting state, not when reading it for display or logging.",
+      "followUps": [
+        "How does storing the value in a useRef solve the problem, and what is the tradeoff compared to restarting the timeout whenever the dependency changes?",
+        "If you add the state variable to useEffect's dependency array and clear/restart the timeout on every render, what performance or behavioral issue could that introduce?",
+        "Does this same stale-closure problem affect class components? Why or why not?"
+      ],
+      "id": "e807b7a820dd",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "You require the same module from two different files. You expect the module's top-level code to run twice, but it only runs once. Why?",
+      "summary": "Tests understanding of Node's module caching via require.cache and the singleton-like behavior it creates.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "node",
+        "modules",
+        "caching"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": true,
+      "body": "Node.js caches every module after the first time it loads. When require() is called, Node resolves the file path and checks require.cache for a matching key. If it finds one, it returns the cached module.exports object immediately without executing the file again. This means top-level side effects — database connections, console.log calls, variable initialization — run exactly once per process no matter how many files import the module. This caching is what makes it safe to require a configuration or logger module from dozens of files without re-running initialization each time. The cache key is the fully resolved file path, so requiring the same package from two different node_modules directories would actually load it twice, which is a common source of subtle bugs in monorepos with duplicate dependencies.",
+      "followUps": [
+        "If two files require the same module and both mutate the object it exports, what will each file see?",
+        "How would you force a module to re-execute its top-level code, and in what scenario might that be useful?",
+        "How does ES module caching differ from CommonJS require caching in terms of what gets cached and when bindings update?"
+      ],
+      "id": "53e80cee16d4",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "Your web app stores user sessions in server memory. You add a second server behind a load balancer and users randomly get logged out. Why?",
+      "summary": "Tests whether the candidate understands why in-memory state breaks in a multi-server deployment and can propose solutions with real tradeoffs.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "system-design",
+        "sessions",
+        "scaling"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "In-memory sessions live in a single process's heap. When a load balancer routes a user's next request to a different server, that server has no record of the session and treats the user as unauthenticated. The simplest fix is to move sessions to an external store like Redis that all servers share, so any server can look up any session. Sticky sessions — where the load balancer pins each user to one server via a cookie or IP hash — also work, but they create uneven load distribution and lose all pinned sessions when a server restarts or is removed. A third approach is to use signed, stateless tokens like JWTs stored in cookies, which carry the session payload themselves and need no server-side lookup at all. Each approach trades off operational complexity, read latency, and resilience during failover.",
+      "followUps": [
+        "What are the downsides of JWTs compared to server-side sessions, especially around revocation?",
+        "If you move sessions to Redis and Redis goes down, what happens and how would you mitigate it?",
+        "How would you handle session storage if your application needs to scale across multiple data centers?"
+      ],
+      "id": "2dfa87c5d966",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "replace vs replaceAll on a Dot",
+      "summary": "String.replace does literal substitution while replaceAll compiles its first argument as a regex, so an unescaped dot replaces every character.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "java",
+        "strings",
+        "regex"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "String s = \"a.b.c\";\nSystem.out.println(s.replace(\".\", \"-\"));\nSystem.out.println(s.replaceAll(\".\", \"-\"));",
+      "options": [
+        {
+          "label": "a-b-c\na-b-c"
+        },
+        {
+          "label": "-----\n-----"
+        },
+        {
+          "label": "a-b-c\n-----"
+        },
+        {
+          "label": "a.b.c\na-b-c"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "String.replace(CharSequence, CharSequence) performs a literal match, so only the actual dot characters are replaced, producing \"a-b-c\". String.replaceAll(String, String) compiles its first argument as a regular expression, and the regex dot matches any single character. All five characters in \"a.b.c\" are replaced, producing \"-----\". To match a literal dot with replaceAll you would need \"\\\\.\".",
+      "id": "42ecb2dd1a9c",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "all() and any() on Empty and Falsy Lists",
+      "summary": "all returns True on an empty iterable (vacuous truth) and short-circuits on the first falsy element, while any returns False on empty and short-circuits on the first truthy one.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "builtins",
+        "truthiness"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "print(all([]))\nprint(any([]))\nprint(all([0, 1, 2]))\nprint(any([0, 1, 2]))",
+      "options": [
+        {
+          "label": "True\nFalse\nFalse\nTrue"
+        },
+        {
+          "label": "False\nFalse\nFalse\nTrue"
+        },
+        {
+          "label": "True\nFalse\nTrue\nTrue"
+        },
+        {
+          "label": "False\nFalse\nTrue\nTrue"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "all() on an empty iterable returns True because there is no element that is falsy—this is known as vacuous truth. any() on an empty iterable returns False because no truthy element exists. For [0, 1, 2], all() encounters 0, which is falsy, and immediately returns False. any() finds 1, which is truthy, and immediately returns True.",
+      "id": "526d4176a96e",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "Mutating a []byte Converted From a String",
+      "summary": "Converting a Go string to []byte always copies the underlying data because strings are immutable, so mutating the byte slice leaves the original string unchanged.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "strings",
+        "slices"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    s := \"hello\"\n    b := []byte(s)\n    b[0] = 'H'\n    fmt.Println(s)\n    fmt.Println(string(b))\n}",
+      "options": [
+        {
+          "label": "Hello\nHello"
+        },
+        {
+          "label": "hello\nHello"
+        },
+        {
+          "label": "Compilation error"
+        },
+        {
+          "label": "panic: runtime error"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Go strings are immutable, so the conversion []byte(s) must allocate a new backing array and copy the bytes into it. Mutating b[0] changes only that independent copy, leaving the original string s as \"hello\". The reverse conversion string(b) also copies, producing the new string \"Hello\" from the modified slice.",
+      "id": "e6438ddbfd95",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
+    {
+      "title": "Object.assign Shallow-Copies Nested Objects",
+      "summary": "Object.assign copies top-level properties by value for primitives but by reference for objects, so mutations to shared nested objects are visible from both sides.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "intermediate",
+      "tags": [
+        "javascript",
+        "objects",
+        "shallow-copy"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "const a = { x: { y: 1 }, z: 10 };\nconst b = Object.assign({}, a);\nb.x.y = 2;\nb.z = 20;\nconsole.log(a.x.y, a.z);",
+      "options": [
+        {
+          "label": "1 10"
+        },
+        {
+          "label": "2 20"
+        },
+        {
+          "label": "2 10"
+        },
+        {
+          "label": "1 20"
+        }
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Object.assign performs a shallow copy: top-level properties are duplicated, but nested objects are copied by reference, not cloned. Because b.x and a.x point to the same inner object, setting b.x.y = 2 is visible through a.x.y. However, z holds a primitive, so b gets its own copy of the number 10, and reassigning b.z to 20 has no effect on a.z.",
+      "id": "25e994df7ead",
+      "publishedAt": "2026-12-18T10:30:06.360Z"
+    },
     {
       "title": "GPT-6 Cyber Rewrote Its NGINX Exploit Mid-Run When the First Route Hit Contention",
       "summary": "OpenAI's security-focused model read live memory disclosures from a busy Rocky Linux server, pulled the NGINX source, and pivoted its attack path in real time when server load broke the scripted approach — succeeding every trial where the static exploit always failed. Adaptive offense like this previously required a skilled human analyst reading feedback from a live target; the model did it zero-shot, without any planted weaknesses or prior knowledge of the specific deployment.",
