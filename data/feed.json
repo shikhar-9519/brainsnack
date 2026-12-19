@@ -1,6 +1,331 @@
 {
-  "generatedAt": "2026-12-18T10:43:10.137Z",
+  "generatedAt": "2026-12-19T11:26:37.426Z",
   "cards": [
+    {
+      "title": "event.target vs event.currentTarget — They're Different Elements",
+      "summary": "event.target is the element the user actually interacted with. event.currentTarget is the element your listener is attached to. When you nest elements inside a button, they are never the same thing.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "browser",
+        "events",
+        "react"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "When you click an icon nested inside a `<button>`, the browser fires the event on the icon first, then bubbles it up. `event.target` points to that icon — the deepest element that was hit. `event.currentTarget` always points to whichever element the `addEventListener` or React `onClick` is on, no matter how deep the click originated. The confusion bites hardest when you check `event.target.id` or `event.target.dataset` and get the child's data instead of the button's.",
+      "code": "function Toolbar() {\n  function handleClick(e) {\n    // e.currentTarget is always the <button>\n    console.log('listener on:', e.currentTarget.dataset.action);\n\n    // e.target might be the <svg> or <span> inside it\n    console.log('clicked element:', e.target.tagName);\n  }\n\n  return (\n    <button data-action=\"save\" onClick={handleClick}>\n      <svg aria-hidden=\"true\" /> {/* target when icon is clicked */}\n      <span>Save</span>\n    </button>\n  );\n}",
+      "id": "c9f0fa56a187",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "`structuredClone` Is the Native Deep Clone — JSON Tricks Have Hidden Traps",
+      "summary": "`JSON.parse(JSON.stringify(obj))` silently drops `undefined` values, turns `Date` objects into strings, and throws on circular references. `structuredClone`, built into every modern browser and Node 17+, handles all three correctly.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "javascript",
+        "browser",
+        "data"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "`JSON.stringify` serialises only JSON-legal values, so anything outside that — `undefined`, `Date`, `Map`, `Set`, `RegExp`, functions — either vanishes or gets mangled. `structuredClone` uses the same algorithm browsers use to pass data between workers, so it preserves `Date` as a real `Date`, copies `Map` and `Set` entries, and throws a meaningful error on functions rather than silently dropping them. The one thing it cannot clone is a function, which is usually what you want — cloning functions rarely makes sense.",
+      "code": "const original = {\n  name: 'Alice',\n  born: new Date('1990-01-01'),\n  scores: new Map([['math', 95]]),\n  nickname: undefined,\n};\n\n// JSON round-trip mangles everything\nconst bad = JSON.parse(JSON.stringify(original));\nconsole.log(bad.born);     // string, not Date\nconsole.log(bad.scores);   // {} — Map is gone\nconsole.log('nickname' in bad); // false — key dropped\n\n// structuredClone preserves them\nconst good = structuredClone(original);\nconsole.log(good.born instanceof Date); // true\nconsole.log(good.scores.get('math'));   // 95",
+      "id": "f631ea658d56",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "setImmediate Always Fires Before setTimeout(fn, 0) Inside an I/O Callback",
+      "summary": "Node's event loop phases make the ordering deterministic once you're inside an I/O callback. The timers phase has already passed for that tick, so setImmediate consistently wins over setTimeout(fn, 0).",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "node",
+        "event-loop",
+        "async",
+        "timers"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "Node's event loop runs in phases: timers → pending callbacks → I/O poll → check → close. setTimeout registers a callback in the timers phase, which runs at the top of each loop iteration. setImmediate registers in the check phase, right after I/O poll. Scheduled from the top level, the two race non-deterministically because the 0 ms delay is clamped to roughly 1 ms by OS timer resolution. But inside an I/O callback the timers phase for that tick is already over, so setImmediate always fires first.",
+      "code": "const fs = require('fs');\n\n// Top level — order is non-deterministic\nsetTimeout(() => console.log('timeout'), 0);\nsetImmediate(() => console.log('immediate'));\n\n// Inside an I/O callback — setImmediate always first\nfs.readFile(__filename, () => {\n  setTimeout(() => console.log('timeout'), 0);\n  setImmediate(() => console.log('immediate')); // always wins\n});",
+      "id": "26d60439e911",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "Floats Cannot Represent Most Decimal Fractions Exactly — Use Decimal for Money",
+      "summary": "Python's float is a 64-bit IEEE 754 binary number, and values like 0.1 have no exact binary representation. decimal.Decimal stores numbers in base-10, so arithmetic rounds the way humans expect and two values that look equal actually compare equal.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "precision",
+        "decimal"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "Binary floats can only represent fractions whose denominator is a power of 2. 0.1 in binary is a repeating pattern, so Python stores the nearest 64-bit approximation and each operation compounds the error. decimal.Decimal encodes digits as base-10 integers with an explicit exponent, making 0.1 exactly 0.1. Always pass decimal literals as strings when constructing a Decimal — passing a float bakes the rounding error in before Decimal even sees it.",
+      "code": "# float: silent rounding error\nprint(0.1 + 0.2)                # 0.30000000000000004\nprint(0.1 + 0.2 == 0.3)         # False\n\nfrom decimal import Decimal, getcontext\ngetcontext().prec = 28\n\na = Decimal('0.10')  # string — exact\nb = Decimal('0.20')\nprint(a + b)                     # 0.30\nprint(a + b == Decimal('0.30'))  # True",
+      "id": "3752c851e06e",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "thenApply Wraps a Value; thenCompose Flattens a Nested Future",
+      "summary": "When your thenApply callback returns a CompletableFuture, the outer stage wraps it in another CompletableFuture, leaving you with a doubly-nested type you have to unwrap manually. thenCompose expects exactly that shape and flattens it automatically, the way flatMap works on streams.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "async",
+        "completablefuture"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "thenApply is map: it takes the completed value, runs your function, and boxes whatever the function returns into a new stage. If that return value is already a CompletableFuture<T>, you end up with CompletableFuture<CompletableFuture<T>>. thenCompose is flatMap: it expects the function to return a CompletableFuture<T> and removes one layer of wrapping, handing you a plain CompletableFuture<T>. The rule is simple — synchronous transform uses thenApply; async step that returns its own future uses thenCompose.",
+      "code": "CompletableFuture<String> getUserId() {\n    return CompletableFuture.supplyAsync(() -> \"u42\");\n}\nCompletableFuture<User> fetchUser(String id) {\n    return CompletableFuture.supplyAsync(() -> db.find(id));\n}\n\n// Wrong — yields CF<CF<User>>\nCompletableFuture<CompletableFuture<User>> nested =\n    getUserId().thenApply(id -> fetchUser(id));\n\n// Correct — yields CF<User>\nCompletableFuture<User> flat =\n    getUserId().thenCompose(id -> fetchUser(id));",
+      "id": "1bbe78e4b119",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "A Goroutine Blocked on a Channel Nobody Writes to Leaks for the Process Lifetime",
+      "summary": "Go's garbage collector cannot reclaim a goroutine that is alive and waiting — only goroutines that can exit are eligible. A goroutine blocked on a channel receive with no sender and no closer accumulates its stack silently with no built-in warning.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "beginner",
+      "tags": [
+        "go",
+        "goroutines",
+        "memory"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "Unlike heap objects, goroutines are GC roots: they hold their own stack and are considered live as long as they are scheduled. A goroutine waiting on a receive can only exit if something sends on the channel or closes it. When the channel is local to a caller that has already returned, neither ever happens. The goroutine's stack (starting at ~2 KB, growing on demand) and everything it references stay allocated indefinitely. The standard fix is to give every goroutine an exit path by selecting on a context.Context Done channel alongside the work channel.",
+      "code": "// Leak: ch goes out of scope; goroutine blocks forever\nfunc leaky() {\n    ch := make(chan int)\n    go func() { fmt.Println(<-ch) }()\n}\n\n// Fix: select on ctx.Done so the goroutine can always exit\nfunc safe(ctx context.Context, ch <-chan int) {\n    go func() {\n        select {\n        case v := <-ch:\n            fmt.Println(v)\n        case <-ctx.Done():\n            return\n        }\n    }()\n}",
+      "id": "b8770e32a4f4",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "Databases Write to a Sequential Log Before Touching Data Pages",
+      "summary": "A write-ahead log records every intended change as an append before the engine modifies its actual data files. On crash the log is replayed to recover committed work, which is why sequential disk writes are cheaper and why disabling fsync trades durability for throughput.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "system_design",
+        "database",
+        "durability"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "Updating a random data page requires a seek anywhere on disk — slow. Appending to a sequential log is much faster because the write head never moves back. The database can acknowledge a commit the moment the log record lands safely on disk, then flush data pages to their final locations lazily during periodic checkpoints. If the process crashes between commit and checkpoint, the WAL replays on restart to close the gap. Setting synchronous_commit = off in PostgreSQL skips the fsync on the WAL write, risking only the last ~600 ms of commits — a deliberate trade-off for high-write, low-stakes workloads like analytics events.",
+      "code": "-- PostgreSQL: durability vs throughput via WAL fsync\n\n-- Default: WAL flushed to disk before client gets ACK (safe)\nSET synchronous_commit = on;\nINSERT INTO payments (amount) VALUES (99.99);\n\n-- Async: ACK sent before fsync; crash can lose ~600 ms of commits\nSET synchronous_commit = off;\nINSERT INTO events (payload) VALUES ('click');\n\n-- How often accumulated dirty pages are written to data files\nSHOW checkpoint_timeout; -- default 5min",
+      "id": "2a8a18a0b390",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "A React component re-renders even though the props you pass to it haven't changed. What causes this and how do you prevent it?",
+      "summary": "Tests whether the candidate understands that React re-renders children whenever a parent re-renders, and that preventing it requires both React.memo and stable prop references.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "rendering",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "When a parent component re-renders, React re-renders all of its children by default — it does not check whether props changed. Even if you pass the same values, objects and functions are recreated each render, so they are new references every time. Wrapping the child in `React.memo` makes it skip re-rendering when its props are shallowly equal, but that only helps if the references are actually stable. If you pass an inline object like `style={{ color: 'red' }}` or an arrow function, a new reference is created every render and `memo` sees it as changed. Use `useMemo` to stabilize object and array props and `useCallback` to stabilize function props. The key insight is that React's model is re-render everything top-down by default, and opting out requires effort on both sides: `memo` on the child and stable references from the parent.",
+      "followUps": [
+        "What is the difference between React.memo and useMemo?",
+        "If you wrap every component in React.memo, what are the downsides?",
+        "How does React decide whether to re-render a component versus unmount and remount it?"
+      ],
+      "id": "c5b219aeded8",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "You iterate over a dictionary and delete keys inside the loop. Python raises a RuntimeError. Why does this happen and how do you fix it?",
+      "summary": "Tests understanding of why mutating a collection during iteration is unsafe and what the standard workarounds are.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "dictionaries",
+        "iteration"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": true,
+      "body": "Python's dictionary iterator tracks the dictionary's internal version counter. When you add or remove a key, the counter changes and the iterator detects the mismatch, raising `RuntimeError: dictionary changed size during iteration`. This is intentional — if Python allowed it, the iterator could skip entries or visit them twice as the internal hash table shifts. The simplest fix is to iterate over a snapshot of the keys: `for key in list(d):` creates a separate list that is unaffected when the original dict changes. Alternatively, build a new dictionary with a comprehension that filters out the unwanted keys, which is often cleaner in production code. The same guard applies to sets, but lists do allow mutation during iteration — they just produce surprising results like skipped elements. In general, prefer creating a new collection over mutating one in place during a loop.",
+      "followUps": [
+        "Why does Python allow you to mutate a list during iteration but raises an error for dictionaries?",
+        "What happens if you add keys to a dictionary during iteration instead of deleting them?"
+      ],
+      "id": "9cad11face65",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "Your signup endpoint sends a confirmation email, but the response takes three seconds because the email service is slow. How do you fix this?",
+      "summary": "Tests whether the candidate can identify synchronous I/O as the bottleneck and knows the standard pattern of offloading slow work to a background job queue.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "system-design",
+        "queues",
+        "async-processing"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "The signup handler is doing work synchronously that the user does not need to wait for. The standard fix is to move the email send to a background job. The handler writes a message to a queue — RabbitMQ, SQS, or even a database-backed job table — returns a 201 to the client immediately, and a separate worker picks up the message and sends the email. This decouples the response time from the email service's latency entirely. You need to handle the case where the worker fails, typically with automatic retries and a dead-letter queue for messages that fail repeatedly. If your stack is simple and you do not want a full message broker, you can fire the work in an in-process background task, but you risk losing the job if the server crashes before it completes. The queue approach is the standard answer because it survives restarts, scales workers independently from web servers, and gives you visibility into failed jobs.",
+      "followUps": [
+        "What happens if the queue itself is unavailable when the signup request comes in?",
+        "How would you guarantee the email is sent exactly once — not zero times and not twice?",
+        "When would you choose a database-backed job table over a dedicated message broker like RabbitMQ?"
+      ],
+      "id": "976277a8378f",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "round() on Half-Values in Python 3",
+      "summary": "Python 3's built-in round() uses banker's rounding (round half to even), which produces results that surprise developers expecting the \"always round .5 up\" rule they learned in school.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "rounding",
+        "builtins"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "results = [round(0.5), round(1.5), round(2.5), round(3.5)]\nprint(results)",
+      "options": [
+        {
+          "label": "[1, 2, 3, 4]"
+        },
+        {
+          "label": "[0, 2, 2, 4]"
+        },
+        {
+          "label": "[0, 1, 2, 3]"
+        },
+        {
+          "label": "[0.0, 2.0, 2.0, 4.0]"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Python 3 uses banker's rounding (IEEE 754 \"round half to even\"). When a value is exactly halfway between two integers, it rounds to the nearest even number: 0.5→0, 1.5→2, 2.5→2, 3.5→4. This minimizes cumulative rounding bias over many operations. Option A reflects the \"always round up\" rule taught in school, option C reflects truncation, and option D has the right values but the wrong return type — round() returns an int when called with no second argument.",
+      "id": "995235e277ae",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "len() vs for-range on a UTF-8 String in Go",
+      "summary": "Go strings are byte slices, so len() returns the byte count while for-range iterates over Unicode code points (runes), producing different counts for any string containing multi-byte characters.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "utf8",
+        "strings"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    s := \"café\"\n    count := 0\n    for range s {\n        count++\n    }\n    fmt.Println(count, len(s))\n}",
+      "options": [
+        {
+          "label": "4 4"
+        },
+        {
+          "label": "4 5"
+        },
+        {
+          "label": "5 5"
+        },
+        {
+          "label": "5 4"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "In Go, len(s) returns the number of bytes in the string, not the number of characters. The string \"café\" contains four runes, but the 'é' character (U+00E9) is encoded as two bytes in UTF-8, giving a byte length of 5. A for-range loop over a string decodes one rune per iteration, so it iterates exactly 4 times. Option A assumes len also counts runes; option C assumes both measure bytes; option D swaps the two counts.",
+      "id": "96d6c96a5013",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "for-in vs for-of on an Array",
+      "summary": "for-in enumerates an array's property keys as strings, while for-of iterates the array's values — a distinction that catches developers who assume for-in gives indices as numbers or values directly.",
+      "estimatedReadSeconds": 70,
+      "difficulty": "beginner",
+      "tags": [
+        "javascript",
+        "iteration",
+        "arrays"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "const arr = ['a', 'b', 'c'];\nconst keys = [], vals = [];\nfor (const x in arr) keys.push(x);\nfor (const x of arr) vals.push(x);\nconsole.log(keys);\nconsole.log(vals);",
+      "options": [
+        {
+          "label": "[ '0', '1', '2' ]\n[ 'a', 'b', 'c' ]"
+        },
+        {
+          "label": "[ 'a', 'b', 'c' ]\n[ 'a', 'b', 'c' ]"
+        },
+        {
+          "label": "[ 0, 1, 2 ]\n[ 'a', 'b', 'c' ]"
+        },
+        {
+          "label": "[ 'a', 'b', 'c' ]\n[ 0, 1, 2 ]"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "for-in iterates over an object's enumerable property keys, and in JavaScript all property keys are strings — so array indices come out as '0', '1', '2', not numbers. for-of uses the iterable protocol and yields array values directly. Option B assumes for-in also yields values; option C gets the iteration targets right but assumes keys are numbers; option D swaps which loop does what.",
+      "id": "68e82935a6bb",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
+    {
+      "title": "Overloaded Method Resolution with null",
+      "summary": "When null is passed to an overloaded Java method, the compiler picks the most specific applicable type in the inheritance hierarchy rather than defaulting to Object.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "overloading",
+        "method-resolution"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    static String greet(Object o) { return \"Object\"; }\n    static String greet(String s) { return \"String\"; }\n\n    public static void main(String[] args) {\n        System.out.println(greet(null));\n    }\n}",
+      "options": [
+        {
+          "label": "String"
+        },
+        {
+          "label": "Object"
+        },
+        {
+          "label": "Compilation error: ambiguous method call"
+        },
+        {
+          "label": "NullPointerException at runtime"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Java's overload resolution (JLS §15.12.2) selects the most specific applicable method at compile time. Since null is assignable to both Object and String, and String is a subclass of Object, greet(String) is more specific and wins. A compilation error would only occur if two equally specific types (like String and Integer) competed. No NullPointerException is thrown because the method never dereferences its parameter — overload selection happens entirely at compile time based on declared types.",
+      "id": "faa21df17a92",
+      "publishedAt": "2026-12-19T10:43:15.968Z"
+    },
     {
       "title": "Ten Dormant Neurons Are All It Takes to Backdoor an Open-Weight Model",
       "summary": "Microsoft Research demonstrated that an attacker with only inference-level compute — no training rig — can surgically rewrite fewer than ten rarely-firing neurons in an open-weight model to implant a sleeper behaviour that activates on a trigger token while passing every standard safety evaluation unchanged. The practical consequence: any team importing weights they did not produce themselves now has a supply-chain threat that standard benchmarking cannot detect, making weight auditing before deployment a real security step rather than a theoretical one.",
