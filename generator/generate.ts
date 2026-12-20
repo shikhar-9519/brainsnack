@@ -271,14 +271,15 @@ async function main(): Promise<void> {
 
   const generatedAt = new Date().toISOString();
 
-  const research = await researchNews();
-
-  const news = await section('news', () => generateBatch(
+  // Research lives inside the news section: a research call that times out
+  // costs the news cards only, instead of killing the run before any of the
+  // other sections get to go.
+  const news = await section('news', async () => generateBatch(
     'news and blog cards',
     Model.FAST,
     Effort.LOW,
     LinkBatch,
-    newsPrompt(COUNTS.news, research, [
+    newsPrompt(COUNTS.news, await researchNews(), [
       ...coveredTitles(history, CardType.AI_NEWS),
       ...coveredTitles(history, CardType.BLOG),
     ]),

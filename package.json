@@ -214,7 +214,9 @@
     "package": "npm run build && npx @vscode/vsce package --no-dependencies",
     "publish:vsce": "npm run package && npx --yes @vscode/vsce publish --packagePath brainsnack-$npm_package_version.vsix",
     "publish:ovsx": "npm run package && npx --yes ovsx publish brainsnack-$npm_package_version.vsix",
-    "build:icon": "node scripts/build-icon.mjs"
+    "build:icon": "node scripts/build-icon.mjs",
+    "approve:all": "tsx generator/approveAll.ts",
+    "pipeline": "sh scripts/generate.sh"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -222,16 +224,17 @@
     "@types/react-dom": "^19.0.0",
     "@types/vscode": "^1.90.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.34.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.0",
-    "vite": "^6.0.0",
-    "sharp": "^0.34.0"
+    "vite": "^6.0.0"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/ibm-plex-serif": "^5.3.0",
+    "goodcatch": "^1.0.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "zod": "^3.24.0"

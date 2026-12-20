@@ -8,3 +8,4 @@ feed.json
 data/*
 !data/feed.json
 admin/dist/
+.DS_Store

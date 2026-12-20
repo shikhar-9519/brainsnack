@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs a launchd agent that runs the generator twice a day.
+# Installs a launchd agent that generates, approves and publishes once a day.
 #
 # launchd rather than cron: with StartCalendarInterval a run missed because the
 # Mac was asleep fires on wake, whereas cron silently skips it. A laptop closed
@@ -11,12 +11,12 @@ LABEL="dev.brainsnack.generate"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 LOG_DIR="$PROJECT_DIR/data/logs"
 
-# 23:00 by default. launchd does not wake a sleeping Mac — a missed run fires
-# whenever the machine next wakes, which for a 02:00 schedule is usually the
-# moment the working day starts. At 23:00 the laptop is typically still awake,
-# so the run actually happens on schedule, and the rolling five-hour usage
-# window has reset well before morning either way.
-RUN_HOUR="${BRAINSNACK_RUN_HOUR:-23}"
+# 16:00 by default. launchd does not wake a sleeping Mac — a missed run fires
+# whenever the machine next wakes, so the hour wants to be one where the laptop
+# is reliably open. 16:00 is still inside the working day, which also means a
+# failed run is visible in the logs the same evening rather than discovered the
+# next morning with the feed a day stale.
+RUN_HOUR="${BRAINSNACK_RUN_HOUR:-16}"
 
 mkdir -p "$HOME/Library/LaunchAgents" "$LOG_DIR"
 
@@ -68,7 +68,7 @@ launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
 
 echo "Installed $LABEL"
-echo "  runs daily at ${RUN_HOUR}:00"
+echo "  runs daily at ${RUN_HOUR}:00 — generate, approve all, publish"
 echo "  logs   $LOG_DIR/generate.log"
 echo ""
 echo "Run once now:     launchctl kickstart gui/$(id -u)/$LABEL"
