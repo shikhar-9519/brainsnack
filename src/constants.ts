@@ -34,7 +34,13 @@ export const Command = {
 } as const;
 
 /** Marks hook entries this extension owns, so install/uninstall is idempotent. */
-export const HOOK_MARKER = '#brainsnack';
+/**
+ * Matched as a substring, not an exact token. The command carries it as an
+ * `x-brainsnack` header rather than a trailing `#` comment, because `#` only
+ * starts a comment in POSIX shells — in PowerShell it is a syntax error.
+ * Matching the bare word keeps hooks written by earlier versions recognisable.
+ */
+export const HOOK_MARKER = 'brainsnack';
 
 /**
  * The marker used before the project was renamed. Still recognised on removal

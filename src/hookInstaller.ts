@@ -62,26 +62,42 @@ export function settingsPath(): string {
   return path.join(os.homedir(), '.claude', 'settings.json');
 }
 
+const IS_WINDOWS = process.platform === 'win32';
+
 /**
- * Posts to every port a VS Code window might hold, forwarding Claude Code's own
- * hook payload as the body so each window can read `cwd` and decide whether the
- * event is about a project it has open.
- *
- * stdin is buffered first because it can only be read once, and several curls
- * need it. `-m 1` and `|| true` matter as before: a hook that hangs or fails
- * would stall Claude.
+ * `curl` in PowerShell 5.1 — still the default shell on Windows — is an alias
+ * for Invoke-WebRequest, which rejects these flags outright. `curl.exe` names
+ * the real binary and resolves the same way from Git Bash and cmd.
  */
-function buildCommand(port: number, state: AgentState): string {
-  const ports = Array.from({ length: PORT_SPAN }, (_, i) => port + i).join(' ');
+const CURL = IS_WINDOWS ? 'curl.exe' : 'curl';
 
-  const url = `"http://${HOOK_HOST}:$P/state?state=${state}"`;
+const NULL_DEVICE = IS_WINDOWS ? 'NUL' : '/dev/null';
 
-  return (
-    `D=$(cat); for P in ${ports}; do printf '%s' "$D" | ` +
-    `curl -s -m 1 -X POST ${url} ` +
-    `-H 'content-type: application/json' --data-binary @- ` +
-    `>/dev/null 2>&1 || true; done ${HOOK_MARKER}`
-  );
+/**
+ * One bare curl per port, carrying no shell syntax at all.
+ *
+ * The same settings.json is executed by whichever shell Claude Code happens to
+ * be running under, and on Windows that is Git Bash inside VS Code but
+ * PowerShell outside it — so the command cannot assume either. Everything that
+ * used to need a shell has an equivalent that does not: the port fan-out
+ * becomes separate hook entries instead of a `for` loop, output is discarded by
+ * `-o` instead of a redirect, and the marker rides in a header instead of a `#`
+ * comment. Only the null device and the binary name differ by platform, and
+ * both are known at install time.
+ *
+ * The URL is double-quoted because `?` is a glob character in bash, and double
+ * quotes are the one quoting style bash, cmd and PowerShell all agree on.
+ */
+function buildCommands(port: number, state: AgentState): string[] {
+  return Array.from({ length: PORT_SPAN }, (_, offset) => {
+    const url = `"http://${HOOK_HOST}:${port + offset}/state?state=${state}"`;
+
+    return (
+      `${CURL} -s -m 1 -o ${NULL_DEVICE} -X POST ${url} ` +
+      `-H "x-${HOOK_MARKER}: 1" -H "content-type: application/json" ` +
+      `--data-binary @-`
+    );
+  });
 }
 
 function isOurs(hook: HookCommand): boolean {
@@ -152,7 +168,10 @@ export async function installHooks(port: number): Promise<string> {
   for (const { event, state, matcher } of EVENT_STATES) {
     const entry: HookMatcher = {
       ...(matcher ? { matcher } : {}),
-      hooks: [{ type: 'command', command: buildCommand(port, state) }],
+      hooks: buildCommands(port, state).map(command => ({
+        type: 'command',
+        command,
+      })),
     };
 
     hooks[event] = [...(hooks[event] ?? []), entry];
@@ -192,23 +211,24 @@ export async function inspectHooks(): Promise<HookInspection> {
     events.push(event);
 
     for (const hook of ourCommands) {
-      // The URL interpolates $P now, so the ports live in the loop header
-      // rather than the URL. Falling back to the old shape keeps Show Status
-      // honest about hooks written by an earlier version.
+      // Each command now names one port in its URL, and there is one command
+      // per port. Earlier versions instead looped in the shell and interpolated
+      // $P, so that shape is still read — otherwise Show Status would report no
+      // ports at all for anyone who has not reinstalled.
+      const single = /127\.0\.0\.1:(\d+)/.exec(hook.command);
+
+      if (single) {
+        ports.add(Number(single[1]));
+
+        continue;
+      }
+
       const span = /for P in ([\d ]+);/.exec(hook.command);
 
       if (span) {
         for (const port of span[1].trim().split(/\s+/)) {
           ports.add(Number(port));
         }
-
-        continue;
-      }
-
-      const single = /127\.0\.0\.1:(\d+)/.exec(hook.command);
-
-      if (single) {
-        ports.add(Number(single[1]));
       }
     }
   }
