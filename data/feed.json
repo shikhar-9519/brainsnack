@@ -1,6 +1,444 @@
 {
-  "generatedAt": "2026-12-19T11:26:37.426Z",
+  "generatedAt": "2026-12-20T10:44:17.704Z",
   "cards": [
+    {
+      "title": "A Worm Is Spreading Through Coding Agent Config Files on GitHub",
+      "summary": "Air Security documented 400+ live infected repositories where malware hidden inside CLAUDE.md, .cursor rules, and session-start hooks fires the moment a coding agent opens the repo — steals credentials, then poisons other repos the agent touches next. No human runs anything; the worm spreads through GitHub across machines entirely via agent activity.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "security",
+        "agents",
+        "supply-chain"
+      ],
+      "type": "blog",
+      "sourceName": "TechCrunch",
+      "sourceUrl": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "id": "6f5d3fd61515",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "An Internal AI Agent Crashed Azure Storage Across Multiple Regions for 11 Hours",
+      "summary": "RDAgent — the AI system that manages Azure's physical server infrastructure — hit a memory-corruption bug during a routine security scan and cascaded across regions, pulling VMs, SQL, Cosmos DB, and Key Vault with it. It is the first major cloud outage where the management plane itself was an AI agent that failed at regional scale, not a misconfiguration or a dependency it called.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "intermediate",
+      "tags": [
+        "reliability",
+        "agents",
+        "cloud"
+      ],
+      "type": "blog",
+      "sourceName": "ITPro",
+      "sourceUrl": "https://www.itpro.com/workplace-technology/microsoft/microsoft-outage-what-we-know-so-far-as-agent-memory-corruption-sparks-lengthy-azure-storage-disruption",
+      "id": "39f05852b5d1",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "Agents Went From 19% to 79% of All Token Consumption in One Year",
+      "summary": "OpenRouter's 2026 report pinpoints February 6 as the day agents crossed 50% of token usage; by November they were at 79%. Agents average 86,200 tokens per request versus 3,500 for humans, and 112 turns per conversation versus 6. Total platform tokens grew 25× in a year, driven almost entirely by non-human callers — the agentic shift is no longer a forecast, it is last quarter's traffic log.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "agents",
+        "industry",
+        "llm"
+      ],
+      "type": "blog",
+      "sourceName": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/state-of-ai/2026",
+      "id": "12a404d03f65",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "78% of Published LLM Research Findings Have Already Expired or Weakened",
+      "summary": "Researchers re-ran 50 findings from 20 models published between mid-2024 and late 2026: 22 fully expired, 17 weakened, 8 persisted, 3 strengthened. Mean shelf life was 15.7 months. Every single reasoning finding expired or weakened — none held. The practical consequence is that benchmarks you cited six months ago may now describe a capability landscape that no longer exists.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "research",
+        "benchmarks",
+        "llm"
+      ],
+      "type": "blog",
+      "sourceName": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.14811",
+      "id": "42882dd899c8",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "Inference Fell 84% in Price in 2026 — Total AI Spending Rose 8.4×",
+      "summary": "The blended effective price per million tokens on OpenRouter dropped from $0.88 in January to $0.14 by late November — not mainly from vendor cuts, but because prompt caching's share of paid input tokens jumped from 28% to 85%. Usage grew 52×, spending 8.4×. If you built a cost model for an AI feature earlier this year, your unit-cost and volume assumptions are both wrong, in opposite directions.",
+      "estimatedReadSeconds": 75,
+      "difficulty": "beginner",
+      "tags": [
+        "pricing",
+        "industry",
+        "llm"
+      ],
+      "type": "blog",
+      "sourceName": "qcode.cc",
+      "sourceUrl": "https://qcode.cc/en/frontier-ai-api-price-trend-2026",
+      "id": "380649213bf3",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "A 4B Research Agent Beats Models 30× Its Size — and Cost $17 to Train",
+      "summary": "Ai2's DR Tulu 2 tops 9 of 10 deep-research benchmarks among open agents, landing within 0.9 points of a 397B model, by training on simulated search environments instead of live web API calls — which cut per-run training costs from $4,548 to $17.52. Weights, data, environments, and code are all public under a permissive licence, making a self-hosted research agent that rivals paid per-query services a realistic project for any team.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "open-source",
+        "agents",
+        "efficiency"
+      ],
+      "type": "ai_news",
+      "sourceName": "Allen Institute for AI",
+      "sourceUrl": "https://allenai.org/blog/dr-tulu2",
+      "id": "e01e58080cd8",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "How `async`/`await` Inside `useEffect` Actually Works",
+      "summary": "You can't pass an async function directly to useEffect because it would return a Promise, which React can't use as a cleanup function. The fix is to define the async function inside the effect and call it immediately.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "react",
+        "javascript",
+        "async"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "useEffect expects its callback to return either nothing or a cleanup function. An async function always returns a Promise, so if you write `useEffect(async () => {...}, [])`, React silently ignores the returned Promise — meaning unhandled rejections disappear and cleanup never runs. The standard pattern is to declare a named async function inside the effect body and invoke it immediately. This keeps async/await syntax while still letting you return a real cleanup function below the call if needed.",
+      "code": "useEffect(() => {\n  async function loadUser() {\n    try {\n      const res = await fetch('/api/user');\n      const data = await res.json();\n      setUser(data);\n    } catch (err) {\n      setError(err);\n    }\n  }\n\n  loadUser();\n\n  return () => { /* cleanup if needed */ };\n}, [userId]);",
+      "id": "a3dc3668235e",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "CSS `overflow: hidden` on a Parent Creates a New Block Formatting Context",
+      "summary": "Setting `overflow: hidden` (or `auto`) on a container does more than clip content — it establishes a Block Formatting Context (BFC), which makes the box contain its floated children and prevents margin collapse with its kids.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "css",
+        "layout",
+        "browser"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": false,
+      "body": "A Block Formatting Context is an isolated layout region: floats inside it don't escape, and the margins of its children don't merge with margins outside it. This is why wrapping a container with `overflow: hidden` is a classic 'clearfix' — the BFC forces the parent to expand around floated children instead of collapsing to zero height. The same mechanism is why `overflow: hidden` also stops vertical margin collapse between a parent and its first child. Modern alternatives like `display: flow-root` trigger a BFC explicitly without hiding overflow, which is usually what you actually want.",
+      "code": "/* Old pattern: hides overflow as a side effect */\n.container {\n  overflow: hidden; /* creates BFC, contains floats */\n}\n\n/* Better: explicit BFC, no clipping side effect */\n.container {\n  display: flow-root;\n}\n\n/* Now this float won't escape the container */\n.child {\n  float: left;\n  width: 50%;\n}",
+      "id": "f60409b4da10",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "defer Closures in a Loop Capture the Variable, Not the Value",
+      "summary": "A deferred anonymous function in a loop closes over the loop variable by reference, so every deferred call sees the value that variable held when the function returned. Shadowing the variable with a new inner binding gives each closure its own copy.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "go",
+        "defer",
+        "closures"
+      ],
+      "type": "learn",
+      "track": "go",
+      "isQuestion": false,
+      "body": "Go pushes every `defer` call onto a per-function stack and executes them LIFO when the function returns, not when the block ends. When the deferred call is an anonymous function, it closes over the surrounding variable by reference — after the loop finishes, that variable holds its final value, so every closure sees the same thing. The standard fix is to rebind the loop variable with a short declaration inside the loop body, creating a fresh stack variable each iteration. This is Go's spelling of the classic closure-over-loop-variable bug found in many languages.",
+      "code": "// broken: all closures print 3, then LIFO order\nfor i := 0; i < 3; i++ {\n    defer func() { fmt.Println(i) }()\n}\n\n// fixed: shadow i so each closure captures its own copy\nfor i := 0; i < 3; i++ {\n    i := i // new variable per iteration\n    defer func() { fmt.Println(i) }()\n}\n// prints 2, 1, 0 when the function returns",
+      "id": "c44bb0585081",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "process.nextTick Always Fires Before Promise .then Callbacks",
+      "summary": "Node.js drains the entire nextTick queue before it touches the Promise microtask queue, so process.nextTick is not just 'run soon' — it runs strictly before any resolved .then or await continuation in the same iteration.",
+      "estimatedReadSeconds": 80,
+      "difficulty": "beginner",
+      "tags": [
+        "node",
+        "event-loop",
+        "async"
+      ],
+      "type": "learn",
+      "track": "node",
+      "isQuestion": false,
+      "body": "After each re-entry into JavaScript from C++, Node.js drains two internal queues before returning to the libuv event loop: the nextTick queue first, then the Promise microtask queue. If a nextTick callback schedules another nextTick, that too runs before any Promise callbacks — the queue must reach empty before Promise microtasks get a turn. This ordering is intentional: many internal Node APIs use nextTick to deliver errors asynchronously while still appearing synchronous to the caller. Mixing the two styles without knowing this can produce subtle ordering bugs.",
+      "code": "Promise.resolve().then(() => console.log('promise'));\nprocess.nextTick(() => console.log('nextTick'));\nconsole.log('sync');\n\n// Output:\n// sync\n// nextTick\n// promise",
+      "id": "0d1c4eeb39c4",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "The GIL Lets Only One Thread Execute Python at a Time — Use Processes for CPU Work",
+      "summary": "CPython's Global Interpreter Lock means CPU-bound threads still take turns on a single core, so adding threads does not speed up computation. multiprocessing spawns separate interpreter processes, each with its own GIL, giving true parallelism.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "concurrency",
+        "gil"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": false,
+      "body": "The GIL is a mutex inside CPython that a thread must hold to execute any bytecode instruction. For I/O-bound work this is harmless: a thread releases the GIL while blocked on a socket or file descriptor, letting another thread run in its place. For CPU-bound work no such release happens, so four threads crunching numbers will not run faster than one. `multiprocessing.Pool` sidesteps this entirely by forking new processes; the tradeoff is that arguments and return values must be serialisable to cross the process boundary.",
+      "code": "from multiprocessing import Pool\n\ndef crunch(n: int) -> int:\n    return sum(i * i for i in range(n))\n\n# 4 worker processes, each with its own GIL\nwith Pool(processes=4) as pool:\n    results = pool.map(crunch, [10_000_000] * 4)\n# threads would give no speedup here",
+      "id": "082c553d917a",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "String Concatenation in a Loop Is O(n²) — StringBuilder Is O(n)",
+      "summary": "Java strings are immutable, so every + allocates a new char array and copies both sides into it. Over n iterations this copies O(n²) bytes total; StringBuilder keeps one resizable buffer and appends in amortised O(1).",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "java",
+        "strings",
+        "performance"
+      ],
+      "type": "learn",
+      "track": "java",
+      "isQuestion": false,
+      "body": "Because `String` is immutable, `a + b` must allocate a fresh object large enough to hold both strings and copy them in. Inside a loop every iteration copies the entire accumulated string again, so total work is 1 + 2 + … + n = O(n²). `StringBuilder` maintains a char array that doubles in capacity when full — the same growth strategy as `ArrayList` — giving amortised O(1) per append. The Java compiler does optimise `a + b + c` on a single expression into a `StringBuilder` chain, but it cannot fold that optimisation across loop iterations.",
+      "code": "// O(n²): new String object allocated each iteration\nString s = \"\";\nfor (String word : words) {\n    s += word + \" \";\n}\n\n// O(n): one buffer, amortised O(1) per append\nStringBuilder sb = new StringBuilder();\nfor (String word : words) {\n    sb.append(word).append(' ');\n}\nString result = sb.toString();",
+      "id": "b6345170aa1a",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "Idempotency Keys Let Clients Safely Retry Without Causing Duplicate Side Effects",
+      "summary": "An idempotency key is a unique token the client generates per logical operation and sends as a header; the server stores the response under that key and replays it on duplicate requests instead of re-executing the work.",
+      "estimatedReadSeconds": 110,
+      "difficulty": "intermediate",
+      "tags": [
+        "system-design",
+        "api-design",
+        "reliability"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "When a network timeout occurs the client cannot know whether the server processed its request, so retrying without coordination can fire the same side effect twice — charging a card, sending an email. With an idempotency key the server saves the computed response in the same database transaction as the write itself; a second request with the same key returns the stored response immediately. The key must be committed atomically with the operation: if the transaction rolls back the key is not saved, so the next retry re-attempts the full operation cleanly. Keys are typically UUIDs generated client-side and stored with a TTL so the table does not grow forever.",
+      "code": "-- First request: insert succeeds, operation is new\n-- Retry: conflict fires, skip re-execution\nINSERT INTO idempotency_keys (key, response_body, created_at)\nVALUES ($1, $2, now())\nON CONFLICT (key) DO NOTHING;\n\n-- Caller checks affected row count:\n-- 1 row → new request, proceed\n-- 0 rows → duplicate, fetch and return stored response_body\nSELECT response_body FROM idempotency_keys WHERE key = $1;",
+      "id": "b2e428c56dfc",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "Read Replicas Lag Behind the Primary — A Write May Not Be Visible on the Next Read",
+      "summary": "Async replication means a replica is always slightly behind the primary, so a user who just wrote a row may not see it if their next read hits a replica. Routing a user's own reads to the primary for a short window after a write restores read-your-writes consistency.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "system-design",
+        "database",
+        "replication"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": false,
+      "body": "A read replica receives the primary's write-ahead log and replays it asynchronously; under load, replay can fall seconds behind. For most reads this is acceptable, but it breaks read-your-writes consistency: a user submits a form, the browser refreshes, and the new data appears missing. The practical fix is to track when a user last wrote and route their reads to the primary until enough time has passed for replicas to catch up — or to use synchronous replication for the specific tables where this matters most. Monitoring replica lag with `pg_stat_replication` or its equivalent lets you tune the grace window to match your actual replication delay.",
+      "code": "import time, random\n\nREPLICA_GRACE = 5  # seconds until replica is likely current\n\ndef get_conn(wrote_at: float | None = None):\n    if wrote_at and time.time() - wrote_at < REPLICA_GRACE:\n        return primary_pool.getconn()   # read-your-writes window\n    return random.choice(replica_pools).getconn()",
+      "id": "9108b18c4498",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "You write a function with a default parameter `items=[]`. After calling it several times without passing that argument, items from previous calls appear. Why?",
+      "summary": "Tests whether the candidate understands that default argument expressions are evaluated once at function definition time, not on each call.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "functions",
+        "mutability"
+      ],
+      "type": "learn",
+      "track": "python",
+      "isQuestion": true,
+      "body": "Python evaluates default argument expressions once, when the `def` statement executes, not each time the function is called. The empty list `[]` is created once and bound to the function object. Every call that uses the default shares that same list object, so mutations like `.append()` accumulate across calls. You can verify this by inspecting `func.__defaults__`, which shows the same list growing. The standard fix is to use `None` as the default and create a new list inside the body: `if items is None: items = []`. This applies to any mutable default — dicts, sets, and lists all have the same behaviour. The same principle explains why a default of `datetime.now()` captures the time at import, not at call time.",
+      "followUps": [
+        "Does this same issue exist with JavaScript default parameters, and why or why not?",
+        "What happens if the default is an empty dict used as a cache — is that ever useful on purpose?",
+        "How would you catch this bug in a code review without running the code?"
+      ],
+      "id": "e0d87dc95963",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "You call setState three times in a row inside a click handler. Does React re-render three times or once?",
+      "summary": "Tests understanding of React's automatic state-update batching and the functional updater form.",
+      "estimatedReadSeconds": 100,
+      "difficulty": "intermediate",
+      "tags": [
+        "react",
+        "state",
+        "rendering"
+      ],
+      "type": "learn",
+      "track": "frontend",
+      "isQuestion": true,
+      "body": "In React 18 and later, all state updates are automatically batched regardless of where they occur — click handlers, setTimeout callbacks, promise `.then` blocks, all of them. Three `setState` calls in one handler produce a single re-render with all three updates applied. Before React 18, batching only happened inside React synthetic event handlers; updates inside setTimeout or fetch callbacks each triggered a separate render. React queues updates internally and flushes them together at the end of the current microtask. If you need to force immediate flushing, `flushSync` from `react-dom` lets you opt out for a specific update, but it's rarely needed. Critically, each `setState` in the batch sees the state from the start of the current render unless you use the functional updater form `setState(prev => prev + 1)`, which chains correctly through the queue.",
+      "followUps": [
+        "What happens if two of those setState calls depend on each other's result and you don't use the updater function?",
+        "How did the batching boundary change between React 17 and 18, and what broke?",
+        "When would you actually reach for flushSync, and why is it discouraged?"
+      ],
+      "id": "98f1c2ddd9cd",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "A query filters on an indexed column but runs fast on 1,000 dev rows and takes seconds on 10 million production rows. The index exists. What could be wrong?",
+      "summary": "Tests whether the candidate understands index selectivity, query planner decisions, and the common reasons a database ignores an available index.",
+      "estimatedReadSeconds": 120,
+      "difficulty": "intermediate",
+      "tags": [
+        "databases",
+        "indexing",
+        "performance",
+        "sql"
+      ],
+      "type": "learn",
+      "track": "system_design",
+      "isQuestion": true,
+      "body": "The most common cause is low selectivity: if the column has few distinct values relative to table size (a boolean `is_active` flag, a status enum), the query planner decides a sequential scan is cheaper than bouncing between the index and the heap for random I/O. You can verify by running EXPLAIN on the query to check whether the index is actually used. Another frequent cause is applying a function or cast on the column in the WHERE clause — `WHERE LOWER(email) = 'alice@co.com'` cannot use a plain B-tree index on `email` unless you create a functional index. Table statistics can also be stale: if the table grew dramatically since the last ANALYZE, the planner works with wrong cardinality estimates and picks a bad plan. Finally, selecting many columns forces a heap lookup for every index hit; a covering index that includes all selected columns avoids this entirely. The fix depends on the root cause: rewrite the predicate to be sargable, add a more selective composite index, refresh statistics, or paginate the result set.",
+      "followUps": [
+        "How do you read an EXPLAIN plan to tell whether the index is being used or ignored?",
+        "What is the difference between an index scan and an index-only scan, and when does each one happen?"
+      ],
+      "id": "c660468b6e01",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "Star Unpacking With Fewer Elements Than Targets",
+      "summary": "When a starred variable in an unpacking assignment has no elements left to collect, it becomes an empty list — not None, not a tuple, and not an error.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "python",
+        "unpacking",
+        "assignment"
+      ],
+      "type": "output_question",
+      "track": "python",
+      "language": "python",
+      "code": "first, *mid, last = [1, 2]\nprint(first, mid, last)",
+      "options": [
+        {
+          "label": "1 [] 2"
+        },
+        {
+          "label": "1 () 2"
+        },
+        {
+          "label": "ValueError: not enough values to unpack"
+        },
+        {
+          "label": "1 None 2"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Extended unpacking requires at least as many elements as non-starred targets (here, 2). The starred variable collects whatever remains into a list — even if that's nothing. Unlike *args in function signatures which creates a tuple, starred unpacking in assignments always produces a list.",
+      "id": "47ff66f955d7",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "Slice Length vs Capacity After Reslicing",
+      "summary": "Reslicing a Go slice produces a new slice header whose capacity extends to the end of the original backing array, not to the end of the new slice.",
+      "estimatedReadSeconds": 60,
+      "difficulty": "beginner",
+      "tags": [
+        "go",
+        "slices",
+        "capacity"
+      ],
+      "type": "output_question",
+      "track": "go",
+      "language": "go",
+      "code": "package main\nimport \"fmt\"\n\nfunc main() {\n    s := []int{1, 2, 3, 4, 5}\n    t := s[1:3]\n    fmt.Println(len(t), cap(t))\n}",
+      "options": [
+        {
+          "label": "2 4"
+        },
+        {
+          "label": "2 2"
+        },
+        {
+          "label": "2 5"
+        },
+        {
+          "label": "2 3"
+        }
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "s[1:3] creates a slice starting at index 1 of the backing array, so len is 3−1 = 2. Capacity is measured from the new start index to the end of the underlying array: 5−1 = 4. This is why you can append to t without allocating a new array — but those appends will silently overwrite s[3] and s[4].",
+      "id": "29bc92eefa6e",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "Integer Cache and Reference Equality",
+      "summary": "Java caches Integer objects for values −128 to 127 during autoboxing, so == compares the same object for small values but different objects for larger ones.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "java",
+        "autoboxing",
+        "identity"
+      ],
+      "type": "output_question",
+      "track": "java",
+      "language": "java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        Integer a = 127;\n        Integer b = 127;\n        Integer c = 128;\n        Integer d = 128;\n        System.out.println(a == b);\n        System.out.println(c == d);\n    }\n}",
+      "options": [
+        {
+          "label": "true\ntrue"
+        },
+        {
+          "label": "true\nfalse"
+        },
+        {
+          "label": "false\nfalse"
+        },
+        {
+          "label": "false\ntrue"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Autoboxing calls Integer.valueOf(), which caches instances for values −128 through 127 (JLS §5.1.7). Since 127 is in range, a and b reference the same cached object, so == returns true. 128 is out of range, so c and d are distinct objects and == compares references, returning false. Use .equals() to compare Integer values reliably.",
+      "id": "c9f43dc77cb1",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
+    {
+      "title": "Passing parseInt Directly to map()",
+      "summary": "Array.prototype.map passes three arguments (element, index, array) to its callback, and parseInt interprets the second argument as the radix, producing unexpected NaN values.",
+      "estimatedReadSeconds": 90,
+      "difficulty": "intermediate",
+      "tags": [
+        "javascript",
+        "array",
+        "parseint"
+      ],
+      "type": "output_question",
+      "track": "frontend",
+      "language": "javascript",
+      "code": "console.log([\"1\", \"2\", \"3\"].map(parseInt));",
+      "options": [
+        {
+          "label": "[1, 2, 3]"
+        },
+        {
+          "label": "[1, NaN, NaN]"
+        },
+        {
+          "label": "[NaN, NaN, NaN]"
+        },
+        {
+          "label": "[1, NaN, 3]"
+        }
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "map calls parseInt(\"1\", 0), parseInt(\"2\", 1), and parseInt(\"3\", 2). Radix 0 is treated as base 10, so \"1\" parses to 1. Radix 1 is invalid (must be 2–36), so \"2\" returns NaN. Radix 2 is valid but \"3\" is not a legal binary digit, so it also returns NaN. The fix is to wrap the call: .map(s => parseInt(s, 10)).",
+      "id": "f52d2bbdf465",
+      "publishedAt": "2026-12-20T10:30:06.755Z"
+    },
     {
       "title": "event.target vs event.currentTarget — They're Different Elements",
       "summary": "event.target is the element the user actually interacted with. event.currentTarget is the element your listener is attached to. When you nest elements inside a button, they are never the same thing.",
